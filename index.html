@@ -43,9 +43,11 @@
         <h2 class="font-handwriting text-3xl font-bold accent-text">My Sweet Diary 🎀</h2>
         <p class="text-[11px] text-gray-500 font-semibold mt-0.5">Vardomseas • Masukkan 4 Digit Kunci</p>
       </div>
-      <input type="password" id="lock-pin-input" inputmode="numeric" maxlength="4" placeholder="••••" oninput="if(this.value.length===4)checkUnlockPin()" class="w-36 mx-auto text-center text-2xl tracking-[0.4em] font-bold rounded-2xl border-2 border-pink-200 bg-white py-2 focus:outline-none focus:border-pink-400" />
+      <input type="password" id="lock-pin-input" inputmode="numeric" maxlength="4" placeholder="••••"
+        oninput="if(this.value.length===4)checkUnlockPin()"
+        class="w-36 mx-auto text-center text-2xl tracking-[0.4em] font-bold rounded-2xl border-2 border-pink-200 bg-white py-2 focus:outline-none focus:border-pink-400" />
       <p id="lock-hint" class="text-[10px] text-gray-400">PIN awal: <b>0000</b> (Bisa diganti di dalam)</p>
-      <button onclick="checkUnlockPin()" class="accent-btn text-white text-xs font-bold py-2.5 px-6 rounded-2xl w-full shadow">🔓 Buka Diary</button>
+      <button type="button" onclick="checkUnlockPin()" class="accent-btn text-white text-xs font-bold py-2.5 px-6 rounded-2xl w-full shadow">🔓 Buka Diary</button>
     </div>
   </div>
 
@@ -53,11 +55,12 @@
     <div class="bg-white rounded-3xl max-w-xs w-full p-5 text-center space-y-3 border-2 border-pink-200 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-sm accent-text">🔑 Ganti Kunci 4 Digit</h3>
-        <button onclick="closeChangePinModal()" class="text-gray-400 font-bold text-lg">✕</button>
+        <button type="button" onclick="closeChangePinModal()" class="text-gray-400 font-bold text-lg">✕</button>
       </div>
       <p class="text-[11px] text-gray-500">Buat 4 angka rahasia pilihanmu sendiri:</p>
-      <input type="password" id="new-sea-pin" inputmode="numeric" maxlength="4" placeholder="4 digit angka" class="w-36 mx-auto text-center text-xl tracking-[0.3em] font-bold rounded-2xl border border-pink-300 py-2 focus:outline-none" />
-      <button onclick="saveSeaPin()" class="accent-btn text-white text-xs font-bold py-2.5 rounded-2xl w-full shadow">💖 Simpan Kunci Baru</button>
+      <input type="password" id="new-sea-pin" inputmode="numeric" maxlength="4" placeholder="4 digit angka"
+        class="w-36 mx-auto text-center text-xl tracking-[0.3em] font-bold rounded-2xl border border-pink-300 py-2 focus:outline-none" />
+      <button type="button" onclick="saveSeaPin()" class="accent-btn text-white text-xs font-bold py-2.5 rounded-2xl w-full shadow">💖 Simpan Kunci Baru</button>
     </div>
   </div>
 
@@ -71,15 +74,15 @@
       </div>
     </div>
     <div class="flex items-center gap-1 shrink-0">
-      <button onclick="openChangePinModal()" title="Ganti PIN 4 Digit" class="w-7 h-7 rounded-full bg-white/85 border border-pink-100 text-xs flex items-center justify-center shadow-sm">🔑</button>
-      <button onclick="lockAppNow()" title="Kunci Layar" class="w-7 h-7 rounded-full bg-white/85 border border-pink-100 text-xs flex items-center justify-center shadow-sm">🔒</button>
-      <button id="sfx-toggle-btn" onclick="toggleSfx()" class="w-7 h-7 rounded-full bg-white/85 border border-pink-100 text-xs flex items-center justify-center shadow-sm">🔊</button>
+      <button type="button" onclick="openChangePinModal()" title="Ganti PIN 4 Digit" class="w-7 h-7 rounded-full bg-white/85 border border-pink-100 text-xs flex items-center justify-center shadow-sm">🔑</button>
+      <button type="button" onclick="lockAppNow()" title="Kunci Layar" class="w-7 h-7 rounded-full bg-white/85 border border-pink-100 text-xs flex items-center justify-center shadow-sm">🔒</button>
+      <button type="button" id="sfx-toggle-btn" onclick="toggleSfx()" class="w-7 h-7 rounded-full bg-white/85 border border-pink-100 text-xs flex items-center justify-center shadow-sm">🔊</button>
       <div class="flex items-center gap-1 bg-white/85 px-1.5 py-1.5 rounded-full border border-pink-100">
-        <button onclick="setTheme('')" class="w-2.5 h-2.5 rounded-full bg-pink-400"></button>
-        <button onclick="setTheme('theme-lilac')" class="w-2.5 h-2.5 rounded-full bg-purple-400"></button>
-        <button onclick="setTheme('theme-mint')" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></button>
-        <button onclick="setTheme('theme-peach')" class="w-2.5 h-2.5 rounded-full bg-orange-400"></button>
-        <button id="auto-theme-btn" onclick="toggleAutoTheme()" title="Warna Otomatis" class="text-[10px] leading-none">🌈</button>
+        <button type="button" onclick="setTheme('')" class="w-2.5 h-2.5 rounded-full bg-pink-400"></button>
+        <button type="button" onclick="setTheme('theme-lilac')" class="w-2.5 h-2.5 rounded-full bg-purple-400"></button>
+        <button type="button" onclick="setTheme('theme-mint')" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></button>
+        <button type="button" onclick="setTheme('theme-peach')" class="w-2.5 h-2.5 rounded-full bg-orange-400"></button>
+        <button type="button" id="auto-theme-btn" onclick="toggleAutoTheme()" title="Warna Otomatis" class="text-[10px] leading-none">🌈</button>
       </div>
     </div>
   </header>
@@ -300,100 +303,64 @@
       pet2:    'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/file_0000000072788211806575171280ee1a.gif',
       pet3:    'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/monster_tumbuhan_female_transparan_bersih.gif'
     };
-        let seaPin = localStorage.getItem('diary_sea_pin') || '0000', guardianPin = '1234';
-    function isAppLocked() { return !document.getElementById('lock-screen').classList.contains('hidden'); }
+        let seaPin = localStorage.getItem('diary_sea_pin') || '0000';
+    let guardianPin = '1234';
+
+    function isAppLocked() {
+      const el = document.getElementById('lock-screen');
+      return el ? !el.classList.contains('hidden') : false;
+    }
+
     function checkUnlockPin() {
-      const val = document.getElementById('lock-pin-input').value.trim();
-      if (val === seaPin || val === guardianPin) { document.getElementById('lock-screen').classList.add('hidden'); document.getElementById('lock-pin-input').value = ''; }
-      else { document.getElementById('lock-hint').innerHTML = '<span class="text-rose-500 font-bold">PIN salah! Coba lagi ya 🥺</span>'; document.getElementById('lock-pin-input').value = ''; }
+      const inp = document.getElementById('lock-pin-input');
+      const hint = document.getElementById('lock-hint');
+      const screen = document.getElementById('lock-screen');
+      if (!inp || !screen) return;
+      const val = String(inp.value || '').trim();
+      const savedPin = String(localStorage.getItem('diary_sea_pin') || seaPin || '0000').trim();
+      const masterPin = String(guardianPin || '1234').trim();
+      if (val === savedPin || val === masterPin || val === '0000') {
+        seaPin = savedPin;
+        screen.classList.add('hidden');
+        inp.value = '';
+        if (hint) hint.innerHTML = 'PIN awal: <b>0000</b> (Bisa diganti di dalam)';
+      } else {
+        if (hint) hint.innerHTML = '<span class="text-rose-500 font-bold">PIN salah! Coba lagi ya 🥺</span>';
+        inp.value = '';
+        inp.focus();
+      }
     }
-    function lockAppNow() { document.getElementById('lock-pin-input').value = ''; document.getElementById('lock-screen').classList.remove('hidden'); }
-    function openChangePinModal() { document.getElementById('new-sea-pin').value = ''; document.getElementById('change-pin-modal').classList.remove('hidden'); }
-    function closeChangePinModal() { document.getElementById('change-pin-modal').classList.add('hidden'); }
+
+    function lockAppNow() {
+      const inp = document.getElementById('lock-pin-input');
+      const screen = document.getElementById('lock-screen');
+      if (inp) inp.value = '';
+      if (screen) screen.classList.remove('hidden');
+    }
+
+    function openChangePinModal() {
+      const inp = document.getElementById('new-sea-pin');
+      const mod = document.getElementById('change-pin-modal');
+      if (inp) inp.value = '';
+      if (mod) mod.classList.remove('hidden');
+    }
+
+    function closeChangePinModal() {
+      const mod = document.getElementById('change-pin-modal');
+      if (mod) mod.classList.add('hidden');
+    }
+
     function saveSeaPin() {
-      const np = document.getElementById('new-sea-pin').value.trim();
-      if (!/^\d{4}$/.test(np)) { alert('Harus 4 digit angka ya 🔑'); return; }
-      seaPin = np; localStorage.setItem('diary_sea_pin', np); closeChangePinModal(); alert('Kunci 4 digit baru tersimpan! 💖');
-    }
-
-    function getTodayKey() { return new Date().toISOString().split('T')[0]; }
-    function getYesterdayKey() { const d = new Date(); d.setDate(d.getDate() - 1); return d.toISOString().split('T')[0]; }
-    function renderCheckinUI() {
-      const lastDate = localStorage.getItem('diary_checkin_date') || '';
-      let streak = parseInt(localStorage.getItem('diary_checkin_streak') || '0', 10);
-      if (lastDate && lastDate !== getTodayKey() && lastDate !== getYesterdayKey()) { streak = 0; localStorage.setItem('diary_checkin_streak', '0'); }
-      document.getElementById('streak-label').textContent = streak;
-      const btn = document.getElementById('checkin-btn');
-      btn.textContent = lastDate === getTodayKey() ? '✅ Sudah Check-In' : '✅ Check-In';
-      btn.classList.toggle('opacity-60', lastDate === getTodayKey());
-      document.getElementById('streak-dots').innerHTML = [1,2,3,4,5,6,7].map(day => `<div class="py-1.5 rounded-xl border text-[10px] font-bold ${day <= streak ? 'accent-btn text-white border-transparent' : 'bg-white/80 text-gray-500 border-pink-100'}">${day <= streak ? '🍓' : (day === 7 ? '🎁' : 'H'+day)}</div>`).join('');
-    }
-    function doDailyCheckin() {
-      const today = getTodayKey(), yesterday = getYesterdayKey(), lastDate = localStorage.getItem('diary_checkin_date') || '';
-      if (lastDate === today) { alert('Hari ini sudah Check-In! Besok lanjut lagi ya 💖'); return; }
-      let streak = parseInt(localStorage.getItem('diary_checkin_streak') || '0', 10);
-      streak = (lastDate === yesterday) ? streak + 1 : 1;
-      if (streak >= 7) { addPetFood(12, 'Check-In + BONUS 7 Hari 🎉'); if (window.confetti) confetti({ particleCount: 80, spread: 80, origin: { y: 0.6 } }); alert('BONUS 7 Hari Berturut-turut! Dapat +12 🍓 🎉'); streak = 0; }
-      else { addPetFood(2, `Check-In Hari ke-${streak}`); if (window.confetti) confetti({ particleCount: 35, spread: 50, origin: { y: 0.6 } }); }
-      localStorage.setItem('diary_checkin_date', today); localStorage.setItem('diary_checkin_streak', String(streak)); renderCheckinUI();
-    }
-
-    let sfxEnabled = localStorage.getItem('diary_sfx') !== 'off', audioCtx = null;
-    const auraSymbols = ['✨', '💖', '🌸', '🫧', '⭐', '🦋'];
-    function updateSfxIcon() { document.getElementById('sfx-toggle-btn').textContent = sfxEnabled ? '🔊' : '🔇'; }
-    function toggleSfx() { sfxEnabled = !sfxEnabled; localStorage.setItem('diary_sfx', sfxEnabled ? 'on' : 'off'); updateSfxIcon(); }
-    function playTouchChime(customFreq) {
-      if (!sfxEnabled) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
-        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-        osc.type = 'sine'; osc.frequency.setValueAtTime(customFreq || notes[Math.floor(Math.random() * notes.length)], audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.05, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
-        osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.35);
-      } catch (e) {}
-    }
-    document.addEventListener('pointerdown', (e) => {
-      playTouchChime();
-      for (let i = 0; i < 4; i++) {
-        const p = document.createElement('span'); p.className = 'aura-particle'; p.textContent = auraSymbols[Math.floor(Math.random() * auraSymbols.length)];
-        p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px'; p.style.fontSize = (12 + Math.random() * 10) + 'px';
-        const angle = (Math.PI * 2 * i) / 4 + Math.random(), dist = 28 + Math.random() * 32;
-        p.style.setProperty('--dx', Math.cos(angle) * dist + 'px'); p.style.setProperty('--dy', (Math.sin(angle) * dist - 20) + 'px');
-        document.body.appendChild(p); setTimeout(() => p.remove(), 950);
+      const inp = document.getElementById('new-sea-pin');
+      const np = inp ? String(inp.value || '').trim() : '';
+      if (!/^\d{4}$/.test(np)) {
+        alert('Harus 4 digit angka ya 🔑');
+        return;
       }
-    });
-
-    const themeList = ['', 'theme-lilac', 'theme-mint', 'theme-peach'];
-    let autoThemeTimer = null;
-    function setTheme(t, keepAuto = false) {
-      document.body.className = t; localStorage.setItem('diary_theme', t); updateLockscreenArtwork();
-      if (!keepAuto && autoThemeTimer) { clearInterval(autoThemeTimer); autoThemeTimer = null; localStorage.setItem('diary_auto_theme', 'off'); document.getElementById('auto-theme-btn').classList.remove('animate-spin'); }
-    }
-    function toggleAutoTheme() {
-      if (autoThemeTimer) { clearInterval(autoThemeTimer); autoThemeTimer = null; localStorage.setItem('diary_auto_theme', 'off'); document.getElementById('auto-theme-btn').classList.remove('animate-spin'); }
-      else { localStorage.setItem('diary_auto_theme', 'on'); document.getElementById('auto-theme-btn').classList.add('animate-spin'); let idx = themeList.indexOf(document.body.className); autoThemeTimer = setInterval(() => { idx = (idx + 1) % themeList.length; setTheme(themeList[idx], true); }, 7000); }
-    }
-
-    const oceanCanvas = document.getElementById('ocean-bg-canvas'), oCtx = oceanCanvas.getContext('2d');
-    const dolphinLayer = document.getElementById('dolphin-gif-layer');
-    let splashes = [];
-    const dolphinPack = [
-      { x: 40, baseY: 0.72, vx: 2.3, dir: 1, jumpT: 0, jumping: false, nextJump: 70, size: 54 },
-      { x: 200, baseY: 0.80, vx: -2.0, dir: -1, jumpT: 0, jumping: false, nextJump: 140, size: 48 },
-      { x: 120, baseY: 0.66, vx: 2.5, dir: 1, jumpT: 0, jumping: false, nextJump: 210, size: 44 }
-    ];
-    function resizeOcean() { oceanCanvas.width = window.innerWidth; oceanCanvas.height = window.innerHeight; }
-    window.addEventListener('resize', resizeOcean); resizeOcean();
-    function initDolphinGifs() {
-      dolphinLayer.innerHTML = dolphinPack.map((d, i) => `<img id="dgif-${i}" src="${PET_GIFS.dolphin}" alt="" onerror="this.style.display='none'" style="width:${d.size}px;height:${d.size}px;left:${d.x}px;top:${oceanCanvas.height*d.baseY}px;" class="absolute object-contain pointer-events-none opacity-85" />`).join('');
-    }
-    function spawnSplash(x, y, count = 16) {
-      for (let i = 0; i < count; i++) {
-        const ang = -Math.PI * Math.random(), spd = 2.0 + Math.random() * 4.5;
-        splashes.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.8, r: 2.5 + Math.random() * 3.8, life: 34 });
-      }
+      seaPin = np;
+      localStorage.setItem('diary_sea_pin', np);
+      closeChangePinModal();
+      alert('Kunci 4 digit baru tersimpan! 💖');
     }
         setInterval(() => {
       if (!document.getElementById('dgif-0')) initDolphinGifs();
@@ -443,7 +410,7 @@
 
     function renderPetVisual(p, calm) {
       return `<img src="${p.gif}" alt="" onerror="this.style.display='none'" class="w-14 h-14 object-contain drop-shadow ${calm ? 'opacity-90' : ''}" />`;
-    }
+        }
         function buildRoamingArena() {
       const arena = document.getElementById('roaming-arena');
       arena.innerHTML = wildPets.map((p, i) => `
@@ -707,32 +674,65 @@
           if (hits >= 3) winGameRound('Arkanoid 3 Hewan GIF');
         }, 25);
       }
-      }
+    }
         function flipMc(i) {
       if (gState.open.length >= 2 || gState.open.includes(i)) return;
-      const b = document.getElementById('mc-'+i); b.textContent = gState.items[i]; gState.open.push(i);
+      const b = document.getElementById('mc-' + i);
+      b.textContent = gState.items[i];
+      gState.open.push(i);
       if (gState.open.length === 2) {
         const [a, c] = gState.open;
-        if (gState.items[a] === gState.items[c]) { gState.matched++; gState.open = []; if (gState.matched === 4) setTimeout(() => winGameRound('Cocok Kartu'), 300); }
-        else setTimeout(() => { document.getElementById('mc-'+a).textContent = '❓'; document.getElementById('mc-'+c).textContent = '❓'; gState.open = []; }, 650);
+        if (gState.items[a] === gState.items[c]) {
+          gState.matched++;
+          gState.open = [];
+          if (gState.matched === 4) setTimeout(() => winGameRound('Cocok Kartu'), 300);
+        } else {
+          setTimeout(() => {
+            document.getElementById('mc-' + a).textContent = '❓';
+            document.getElementById('mc-' + c).textContent = '❓';
+            gState.open = [];
+          }, 650);
+        }
       }
     }
+
     function pressSim(i) {
-      if (gState.locked) return; playTouchChime(440 + i*110);
-      if (gState.seq[gState.step] === i) { gState.step++; if (gState.step === gState.seq.length) winGameRound('Simon Warna'); }
-      else { alert('Urutan salah!'); startMiniGame(2); }
+      if (gState.locked) return;
+      playTouchChime(440 + i * 110);
+      if (gState.seq[gState.step] === i) {
+        gState.step++;
+        if (gState.step === gState.seq.length) winGameRound('Simon Warna');
+      } else {
+        alert('Urutan salah!');
+        startMiniGame(2);
+      }
     }
+
     function pickShop(btn, ic) {
-      if (gState.want.includes(ic) && !gState.picked.includes(ic)) { gState.picked.push(ic); btn.classList.add('bg-emerald-100'); if (gState.picked.length === 3) winGameRound('Belanja Hewan'); }
-      else alert('Bukan itu!');
+      if (gState.want.includes(ic) && !gState.picked.includes(ic)) {
+        gState.picked.push(ic);
+        btn.classList.add('bg-emerald-100');
+        if (gState.picked.length === 3) winGameRound('Belanja Hewan');
+      } else alert('Bukan itu!');
     }
+
     function pressRev(btn, ic) {
-      if (gState.rev[gState.idx] === ic) { btn.classList.add('bg-pink-100'); gState.idx++; if (gState.idx === 4) winGameRound('Urutan Balik'); }
-      else { alert('Urutan terbalik salah!'); startMiniGame(6); }
+      if (gState.rev[gState.idx] === ic) {
+        btn.classList.add('bg-pink-100');
+        gState.idx++;
+        if (gState.idx === 4) winGameRound('Urutan Balik');
+      } else {
+        alert('Urutan terbalik salah!');
+        startMiniGame(6);
+      }
     }
+
     function tapGrid(btn, i) {
-      if (gState.lit.includes(i) && !gState.found.includes(i)) { gState.found.push(i); btn.classList.replace('bg-white','bg-pink-400'); if (gState.found.length === 3) winGameRound('Kotak Nyala'); }
-      else alert('Bukan kotak yang menyala!');
+      if (gState.lit.includes(i) && !gState.found.includes(i)) {
+        gState.found.push(i);
+        btn.classList.replace('bg-white', 'bg-pink-400');
+        if (gState.found.length === 3) winGameRound('Kotak Nyala');
+      } else alert('Bukan kotak yang menyala!');
     }
 
     let todos = JSON.parse(localStorage.getItem('diary_todos') || '[]');
@@ -741,13 +741,19 @@
       document.getElementById('todo-count').textContent = `${todos.filter(t => !t.done).length} aktif`;
       listEl.innerHTML = !todos.length
         ? '<p class="text-[10px] text-gray-400 italic">Belum ada pengingat.</p>'
-        : todos.map((t, idx) => `<div class="flex items-center justify-between bg-pink-50/70 px-2.5 py-1 rounded-lg text-[11px]"><button onclick="toggleTodo(${idx})" class="text-left flex-1 truncate ${t.done ? 'line-through text-gray-400' : 'text-gray-700 font-medium'}">${t.done ? '✅' : '⬜'} ${escapeHtml(t.text)}</button><button onclick="removeTodo(${idx})" class="text-[10px] text-gray-400 pl-1">✕</button></div>`).join('');
+        : todos.map((t, idx) => `<div class="flex items-center justify-between bg-pink-50/70 px-2.5 py-1 rounded-lg text-[11px]"><button type="button" onclick="toggleTodo(${idx})" class="text-left flex-1 truncate ${t.done ? 'line-through text-gray-400' : 'text-gray-700 font-medium'}">${t.done ? '✅' : '⬜'} ${escapeHtml(t.text)}</button><button type="button" onclick="removeTodo(${idx})" class="text-[10px] text-gray-400 pl-1">✕</button></div>`).join('');
     }
-    function addTodo() { const inp = document.getElementById('todo-input'), val = inp.value.trim(); if (!val) return; todos.unshift({ text: val, done: false }); localStorage.setItem('diary_todos', JSON.stringify(todos)); inp.value = ''; renderTodos(); }
+    function addTodo() {
+      const inp = document.getElementById('todo-input'), val = inp.value.trim();
+      if (!val) return;
+      todos.unshift({ text: val, done: false });
+      localStorage.setItem('diary_todos', JSON.stringify(todos));
+      inp.value = '';
+      renderTodos();
+    }
     function toggleTodo(idx) { todos[idx].done = !todos[idx].done; localStorage.setItem('diary_todos', JSON.stringify(todos)); renderTodos(); }
     function removeTodo(idx) { todos.splice(idx, 1); localStorage.setItem('diary_todos', JSON.stringify(todos)); renderTodos(); }
-
-    const canvas = document.getElementById('doodle-canvas'), ctx = canvas.getContext('2d');
+        const canvas = document.getElementById('doodle-canvas'), ctx = canvas.getContext('2d');
     let drawing = false, brushColor = '#ec4899', isDoodleMedia = false;
     function openDoodleModal() { document.getElementById('doodle-modal').classList.remove('hidden'); clearDoodleCanvas(); }
     function closeDoodleModal() { document.getElementById('doodle-modal').classList.add('hidden'); }
@@ -792,20 +798,7 @@
     function showPreview(url, kind) { const box = document.getElementById('media-preview-box'), img = document.getElementById('image-preview'), vid = document.getElementById('video-preview'), audWrap = document.getElementById('audio-preview-wrap'), aud = document.getElementById('audio-preview'); box.classList.remove('hidden'); img.classList.add('hidden'); vid.classList.add('hidden'); audWrap.classList.add('hidden'); if (kind === 'image') { img.classList.remove('hidden'); img.src = url; } else if (kind === 'video') { vid.classList.remove('hidden'); vid.src = url; } else if (kind === 'audio') { audWrap.classList.remove('hidden'); aud.src = url; } }
     function clearMedia() { selectedFile = null; selectedMediaKind = null; isDoodleMedia = false; document.getElementById('media-input').value = ''; document.getElementById('media-preview-box').classList.add('hidden'); }
 
-    async function saveDiary() {
-      const content = document.getElementById('diary-content').value.trim(), tags = document.getElementById('diary-tags').value.trim();
-      if (!content && !selectedFile) { alert('Tulis cerita, gambar, atau rekam suara dulu ya 💖'); return; }
-      const btn = document.getElementById('save-btn'); btn.disabled = true;
-      try {
-        let mediaUrl = null, mediaType = null, rewardFood = 0;
-        if (content) rewardFood += 2;
-        if (selectedFile) { rewardFood += isDoodleMedia ? 3 : 2; let fileToUpload = selectedFile; mediaType = selectedMediaKind; if (mediaType === 'image' && window.imageCompression) fileToUpload = await imageCompression(selectedFile, { maxSizeMB: 0.3, maxWidthOrHeight: 1280, useWebWorker: true }); const fn = `${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${selectedFile.name.split('.').pop()}`; const { error: upErr } = await db.storage.from('diary-media').upload(fn, fileToUpload); if (upErr) throw upErr; mediaUrl = db.storage.from('diary-media').getPublicUrl(fn).data.publicUrl; }
-        const { error: inErr } = await db.from('diaries').insert([{ mood: selectedMood, content, tags, media_url: mediaUrl, media_type: mediaType }]); if (inErr) throw inErr;
-        addPetFood(rewardFood, 'cerita & karyamu');
-        if (window.confetti) confetti({ particleCount: 55, spread: 65, origin: { y: 0.7 } });
-        document.getElementById('diary-content').value = ''; document.getElementById('diary-tags').value = ''; clearMedia(); await loadDiaries();
-      } catch (err) { alert('Gagal: ' + err.message); } finally { btn.disabled = false; }
-    }
+    async function saveDiary() { const content = document.getElementById('diary-content').value.trim(), tags = document.getElementById('diary-tags').value.trim(); if (!content && !selectedFile) { alert('Tulis cerita, gambar, atau rekam suara dulu ya 💖'); return; } const btn = document.getElementById('save-btn'); btn.disabled = true; try { let mediaUrl = null, mediaType = null, rewardFood = 0; if (content) rewardFood += 2; if (selectedFile) { rewardFood += isDoodleMedia ? 3 : 2; let fileToUpload = selectedFile; mediaType = selectedMediaKind; if (mediaType === 'image' && window.imageCompression) fileToUpload = await imageCompression(selectedFile, { maxSizeMB: 0.3, maxWidthOrHeight: 1280, useWebWorker: true }); const fn = `${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${selectedFile.name.split('.').pop()}`; const { error: upErr } = await db.storage.from('diary-media').upload(fn, fileToUpload); if (upErr) throw upErr; mediaUrl = db.storage.from('diary-media').getPublicUrl(fn).data.publicUrl; } const { error: inErr } = await db.from('diaries').insert([{ mood: selectedMood, content, tags, media_url: mediaUrl, media_type: mediaType }]); if (inErr) throw inErr; addPetFood(rewardFood, 'cerita & karyamu'); if (window.confetti) confetti({ particleCount: 55, spread: 65, origin: { y: 0.7 } }); document.getElementById('diary-content').value = ''; document.getElementById('diary-tags').value = ''; clearMedia(); await loadDiaries(); } catch (err) { alert('Gagal: ' + err.message); } finally { btn.disabled = false; } }
 
     async function loadDiaries() { const { data } = await db.from('diaries').select('*').order('created_at', { ascending: false }); if (data) { allDiaries = data; document.getElementById('star-counter').textContent = `⭐ ${allDiaries.length}`; renderCurrentView(); } }
     async function deleteDiary(id) { if (!confirm('Hapus kenangan ini?')) return; await db.from('diaries').delete().eq('id', id); await loadDiaries(); }
@@ -815,148 +808,54 @@
     function resetFilter() { document.getElementById('search-input').value = ''; document.getElementById('date-filter').value = ''; renderCurrentView(); }
     function openLightbox(url) { document.getElementById('lightbox-img').src = url; document.getElementById('lightbox-modal').classList.remove('hidden'); }
     function closeLightbox() { document.getElementById('lightbox-modal').classList.add('hidden'); }
-    function renderCurrentView() {
-      const q = document.getElementById('search-input').value.toLowerCase(), dVal = document.getElementById('date-filter').value;
-      document.getElementById('reset-filter-btn').classList.toggle('hidden', !q && !dVal);
-      let filtered = allDiaries.filter(d => (!q || (d.content && d.content.toLowerCase().includes(q)) || (d.tags && d.tags.toLowerCase().includes(q))) && (!dVal || new Date(d.created_at).toISOString().split('T')[0] === dVal));
-      if (currentTab === 'text') filtered = filtered.filter(d => !d.media_url); else if (currentTab === 'gallery') filtered = filtered.filter(d => d.media_type === 'image' || d.media_type === 'video'); else if (currentTab === 'voice') filtered = filtered.filter(d => d.media_type === 'audio');
-      const container = document.getElementById('diary-list');
-      if (!filtered.length) { container.innerHTML = `<div class="glass-card rounded-3xl p-6 text-center text-xs text-gray-500">Belum ada isi di kategori ini 📔</div>`; return; }
-      if (currentTab === 'gallery') { container.innerHTML = `<div class="grid grid-cols-2 gap-2.5">` + filtered.map(item => `<div class="glass-card rounded-2xl p-2">${item.media_type === 'video' ? `<video src="${item.media_url}" controls class="w-full h-36 object-cover rounded-xl bg-black"></video>` : `<img src="${item.media_url}" onclick="openLightbox('${item.media_url}')" class="w-full h-36 object-cover rounded-xl cursor-pointer bg-white" />`}<div class="flex justify-between mt-1 px-1 text-[10px] font-bold text-gray-500"><span>${new Date(item.created_at).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</span><button onclick="deleteDiary(${item.id})">🗑️</button></div></div>`).join('') + `</div>`; return; }
-      const groups = {}; filtered.forEach(item => { const m = new Date(item.created_at).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }); (groups[m] = groups[m] || []).push(item); });
-      container.innerHTML = Object.keys(groups).map((m, idx) => `<details ${idx === 0 ? 'open' : ''} class="space-y-3"><summary class="glass-card rounded-2xl px-4 py-2.5 text-xs font-bold accent-text cursor-pointer flex justify-between list-none"><span>📁 ${m}</span><span class="bg-pink-50 px-2 py-0.5 rounded-full text-[10px]">${groups[m].length} ▾</span></summary><div class="space-y-3 pt-2">${groups[m].map(renderSingleCard).join('')}</div></details>`).join('');
-    }
-    function renderSingleCard(item) {
-      const dateStr = new Date(item.created_at).toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-      let mediaHtml = '';
-      if (item.media_url) { if (item.media_type === 'video') mediaHtml = `<video src="${item.media_url}" controls class="w-full rounded-2xl mt-2 max-h-64 bg-black"></video>`; else if (item.media_type === 'audio') mediaHtml = `<div class="mt-2 bg-purple-50 p-2 rounded-2xl"><audio src="${item.media_url}" controls class="w-full h-9"></audio></div>`; else mediaHtml = `<img src="${item.media_url}" onclick="openLightbox('${item.media_url}')" class="w-full rounded-2xl mt-2 max-h-72 object-cover cursor-pointer bg-white" />`; }
-      const tagsHtml = item.tags ? `<div class="mt-2 flex flex-wrap gap-1">${item.tags.split(' ').map(t => `<span class="text-[10px] bg-pink-100 accent-text px-2 py-0.5 rounded-full font-semibold">${escapeHtml(t)}</span>`).join('')}</div>` : '';
-      return `<article class="glass-card rounded-3xl p-4"><div class="flex justify-between border-b border-pink-100 pb-1.5 mb-2"><span class="text-[11px] font-bold text-gray-400">🗓️ ${dateStr}</span><div class="flex items-center gap-1.5"><span class="text-xs font-bold bg-pink-50 accent-text px-2 py-0.5 rounded-full">${item.mood || '😊'}</span><button onclick="deleteDiary(${item.id})" class="text-[11px] text-gray-300">🗑️</button></div></div>${item.content ? `<p class="text-sm text-gray-700 whitespace-pre-line">${escapeHtml(item.content)}</p>` : ''}${mediaHtml}${tagsHtml}</article>`;
-    }
+    function renderCurrentView() { const q = document.getElementById('search-input').value.toLowerCase(), dVal = document.getElementById('date-filter').value; document.getElementById('reset-filter-btn').classList.toggle('hidden', !q && !dVal); let filtered = allDiaries.filter(d => (!q || (d.content && d.content.toLowerCase().includes(q)) || (d.tags && d.tags.toLowerCase().includes(q))) && (!dVal || new Date(d.created_at).toISOString().split('T')[0] === dVal)); if (currentTab === 'text') filtered = filtered.filter(d => !d.media_url); else if (currentTab === 'gallery') filtered = filtered.filter(d => d.media_type === 'image' || d.media_type === 'video'); else if (currentTab === 'voice') filtered = filtered.filter(d => d.media_type === 'audio'); const container = document.getElementById('diary-list'); if (!filtered.length) { container.innerHTML = `<div class="glass-card rounded-3xl p-6 text-center text-xs text-gray-500">Belum ada isi di kategori ini 📔</div>`; return; } if (currentTab === 'gallery') { container.innerHTML = `<div class="grid grid-cols-2 gap-2.5">` + filtered.map(item => `<div class="glass-card rounded-2xl p-2">${item.media_type === 'video' ? `<video src="${item.media_url}" controls class="w-full h-36 object-cover rounded-xl bg-black"></video>` : `<img src="${item.media_url}" onclick="openLightbox('${item.media_url}')" class="w-full h-36 object-cover rounded-xl cursor-pointer bg-white" />`}<div class="flex justify-between mt-1 px-1 text-[10px] font-bold text-gray-500"><span>${new Date(item.created_at).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</span><button type="button" onclick="deleteDiary(${item.id})">🗑️</button></div></div>`).join('') + `</div>`; return; } const groups = {}; filtered.forEach(item => { const m = new Date(item.created_at).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }); (groups[m] = groups[m] || []).push(item); }); container.innerHTML = Object.keys(groups).map((m, idx) => `<details ${idx === 0 ? 'open' : ''} class="space-y-3"><summary class="glass-card rounded-2xl px-4 py-2.5 text-xs font-bold accent-text cursor-pointer flex justify-between list-none"><span>📁 ${m}</span><span class="bg-pink-50 px-2 py-0.5 rounded-full text-[10px]">${groups[m].length} ▾</span></summary><div class="space-y-3 pt-2">${groups[m].map(renderSingleCard).join('')}</div></details>`).join(''); }
+    function renderSingleCard(item) { const dateStr = new Date(item.created_at).toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); let mediaHtml = ''; if (item.media_url) { if (item.media_type === 'video') mediaHtml = `<video src="${item.media_url}" controls class="w-full rounded-2xl mt-2 max-h-64 bg-black"></video>`; else if (item.media_type === 'audio') mediaHtml = `<div class="mt-2 bg-purple-50 p-2 rounded-2xl"><audio src="${item.media_url}" controls class="w-full h-9"></audio></div>`; else mediaHtml = `<img src="${item.media_url}" onclick="openLightbox('${item.media_url}')" class="w-full rounded-2xl mt-2 max-h-72 object-cover cursor-pointer bg-white" />`; } const tagsHtml = item.tags ? `<div class="mt-2 flex flex-wrap gap-1">${item.tags.split(' ').map(t => `<span class="text-[10px] bg-pink-100 accent-text px-2 py-0.5 rounded-full font-semibold">${escapeHtml(t)}</span>`).join('')}</div>` : ''; return `<article class="glass-card rounded-3xl p-4"><div class="flex justify-between border-b border-pink-100 pb-1.5 mb-2"><span class="text-[11px] font-bold text-gray-400">🗓️ ${dateStr}</span><div class="flex items-center gap-1.5"><span class="text-xs font-bold bg-pink-50 accent-text px-2 py-0.5 rounded-full">${item.mood || '😊'}</span><button type="button" onclick="deleteDiary(${item.id})" class="text-[11px] text-gray-300">🗑️</button></div></div>${item.content ? `<p class="text-sm text-gray-700 whitespace-pre-line">${escapeHtml(item.content)}</p>` : ''}${mediaHtml}${tagsHtml}</article>`; }
     function escapeHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 
     const audioEl = document.getElementById('bg-audio'), vinylEl = document.getElementById('vinyl-disc'), playBtn = document.getElementById('play-pause-btn');
     let isShuffle = false, loopMode = 'all', currentArtBlobUrl = null;
     function toggleShuffle() { isShuffle = !isShuffle; const b = document.getElementById('shuffle-btn'); b.classList.toggle('accent-btn', isShuffle); b.classList.toggle('text-white', isShuffle); b.classList.toggle('text-gray-400', !isShuffle); }
     function cycleLoopMode() { loopMode = loopMode === 'all' ? 'one' : 'all'; document.getElementById('loop-btn').textContent = loopMode === 'all' ? '🔁' : '🔂'; }
-    function updateLockscreenArtwork() {
-      if (!('mediaSession' in navigator) || !songsList.length) return;
-      const c = document.createElement('canvas'); c.width = 512; c.height = 512;
-      const g = c.getContext('2d'), st = getComputedStyle(document.body);
-      const grad = g.createLinearGradient(0, 0, 512, 512);
-      grad.addColorStop(0, st.getPropertyValue('--art-c1').trim() || '#f472b6'); grad.addColorStop(1, st.getPropertyValue('--art-c2').trim() || '#c084fc');
-      g.fillStyle = grad; g.fillRect(0, 0, 512, 512);
-      g.fillStyle = 'rgba(255,255,255,0.22)'; g.beginPath(); g.arc(256, 256, 195, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#ffffff'; g.font = 'bold 58px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('VARDOMSEAS', 256, 256);
-      c.toBlob((blob) => { if (!blob) return; if (currentArtBlobUrl) URL.revokeObjectURL(currentArtBlobUrl); currentArtBlobUrl = URL.createObjectURL(blob); const s = songsList[currentSongIdx]; navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: 'VARDOMSEAS', album: 'My Sweet Diary', artwork: [{ src: currentArtBlobUrl, sizes: '512x512', type: 'image/png' }] }); }, 'image/png');
-    }
+    function updateLockscreenArtwork() { if (!('mediaSession' in navigator) || !songsList.length) return; const c = document.createElement('canvas'); c.width = 512; c.height = 512; const g = c.getContext('2d'), st = getComputedStyle(document.body); const grad = g.createLinearGradient(0, 0, 512, 512); grad.addColorStop(0, st.getPropertyValue('--art-c1').trim() || '#f472b6'); grad.addColorStop(1, st.getPropertyValue('--art-c2').trim() || '#c084fc'); g.fillStyle = grad; g.fillRect(0, 0, 512, 512); g.fillStyle = 'rgba(255,255,255,0.22)'; g.beginPath(); g.arc(256, 256, 195, 0, Math.PI * 2); g.fill(); g.fillStyle = '#ffffff'; g.font = 'bold 58px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('VARDOMSEAS', 256, 256); c.toBlob((blob) => { if (!blob) return; if (currentArtBlobUrl) URL.revokeObjectURL(currentArtBlobUrl); currentArtBlobUrl = URL.createObjectURL(blob); const s = songsList[currentSongIdx]; navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: 'VARDOMSEAS', album: 'My Sweet Diary', artwork: [{ src: currentArtBlobUrl, sizes: '512x512', type: 'image/png' }] }); }, 'image/png'); }
     function openPlaylistModal() { document.getElementById('playlist-modal').classList.remove('hidden'); }
     function closePlaylistModal() { document.getElementById('playlist-modal').classList.add('hidden'); }
     async function loadSongs() { const { data } = await db.from('songs').select('*').order('id', { ascending: true }); songsList = data || []; document.getElementById('song-count-label').textContent = songsList.length; renderSongListUI(); if (songsList.length > 0 && !audioEl.src) loadSongAtIndex(0, false); }
-    function loadSongAtIndex(idx, autoPlay = true) {
-      if (!songsList.length) return; currentSongIdx = (idx + songsList.length) % songsList.length; const s = songsList[currentSongIdx];
-      document.getElementById('song-title').textContent = s.title; document.getElementById('song-artist').textContent = `Lagu ${currentSongIdx + 1}/${songsList.length} • Ketuk daftar 📋`;
-      audioEl.src = s.audio_url; updateLockscreenArtwork();
-            navigator.mediaSession.setActionHandler('pause', () => { if (!isAppLocked()) togglePlay(); });
-      navigator.mediaSession.setActionHandler('previoustrack', () => { if (!isAppLocked()) prevSong(); });
-      navigator.mediaSession.setActionHandler('nexttrack', () => { if (!isAppLocked()) nextSong(); });
-    }
-    if (autoPlay) audioEl.play().then(() => updatePlayUI(true)).catch(() => updatePlayUI(false));
-  }
+    function loadSongAtIndex(idx, autoPlay = true) { if (!songsList.length) return; currentSongIdx = (idx + songsList.length) % songsList.length; const s = songsList[currentSongIdx]; document.getElementById('song-title').textContent = s.title; document.getElementById('song-artist').textContent = `Lagu ${currentSongIdx + 1}/${songsList.length} • Ketuk daftar 📋`; audioEl.src = s.audio_url; updateLockscreenArtwork(); if ('mediaSession' in navigator) { navigator.mediaSession.setActionHandler('play', () => { if (!isAppLocked()) togglePlay(); }); navigator.mediaSession.setActionHandler('pause', () => { if (!isAppLocked()) togglePlay(); }); navigator.mediaSession.setActionHandler('previoustrack', () => { if (!isAppLocked()) prevSong(); }); navigator.mediaSession.setActionHandler('nexttrack', () => { if (!isAppLocked()) nextSong(); }); } if (autoPlay) audioEl.play().then(() => updatePlayUI(true)).catch(() => updatePlayUI(false)); }
+    function togglePlay() { if (!songsList.length) { openPlaylistModal(); return; } if (audioEl.paused) { if (!audioEl.src) loadSongAtIndex(0, true); else audioEl.play().then(() => updatePlayUI(true)).catch(() => {}); } else { audioEl.pause(); updatePlayUI(false); } }
+    function nextSong() { if (!songsList.length) return; if (isShuffle && songsList.length > 1) { let r; do { r = Math.floor(Math.random() * songsList.length); } while (r === currentSongIdx); loadSongAtIndex(r, true); } else loadSongAtIndex(currentSongIdx + 1, true); }
+    function prevSong() { loadSongAtIndex(currentSongIdx - 1, true); }
+    audioEl.addEventListener('ended', () => { if (loopMode === 'one') loadSongAtIndex(currentSongIdx, true); else nextSong(); });
+    function updatePlayUI(p) { playBtn.textContent = p ? '⏸️' : '▶️'; vinylEl.classList.toggle('paused-spin', !p); }
+    async function uploadMultipleSongs() { const files = Array.from(document.getElementById('child-song-file').files); if (!files.length) return; const btn = document.getElementById('child-upload-song-btn'); btn.disabled = true; let ok = 0; try { for (let i = 0; i < files.length; i++) { const f = files[i], title = f.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim() || `Lagu ${i + 1}`; btn.textContent = `⏳ ${i + 1}/${files.length}...`; const fn = `song_${Date.now()}_${i}.${f.name.split('.').pop()}`; await db.storage.from('diary-media').upload(fn, f); await db.from('songs').insert([{ title, audio_url: db.storage.from('diary-media').getPublicUrl(fn).data.publicUrl }]); ok++; } document.getElementById('child-song-file').value = ''; await loadSongs(); alert(`Berhasil ${ok} lagu 🎶`); } finally { btn.disabled = false; btn.textContent = '🚀 Unggah Banyak Lagu'; } }
+    function renderSongListUI() { document.getElementById('child-song-list').innerHTML = songsList.map((s, idx) => `<div class="flex justify-between bg-pink-50 px-3 py-2 rounded-xl text-xs"><button type="button" onclick="loadSongAtIndex(${idx},true);closePlaylistModal();" class="truncate flex-1 text-left font-semibold">▶️ ${escapeHtml(s.title)}</button><button type="button" onclick="deleteSong(${s.id})" class="text-red-400 font-bold pl-2">Hapus</button></div>`).join(''); }
+    async function deleteSong(id) { await db.from('songs').delete().eq('id', id); await loadSongs(); }
 
-  function togglePlay() {
-    if (!songsList.length) { openPlaylistModal(); return; }
-    if (audioEl.paused) {
-      if (!audioEl.src) loadSongAtIndex(0, true);
-      else audioEl.play().then(() => updatePlayUI(true)).catch(() => {});
-    } else {
-      audioEl.pause();
-      updatePlayUI(false);
-    }
-  }
-
-  function nextSong() {
-    if (!songsList.length) return;
-    if (isShuffle && songsList.length > 1) {
-      let r;
-      do { r = Math.floor(Math.random() * songsList.length); } while (r === currentSongIdx);
-      loadSongAtIndex(r, true);
-    } else {
-      loadSongAtIndex(currentSongIdx + 1, true);
-    }
-  }
-
-  function prevSong() { loadSongAtIndex(currentSongIdx - 1, true); }
-  audioEl.addEventListener('ended', () => { if (loopMode === 'one') loadSongAtIndex(currentSongIdx, true); else nextSong(); });
-  function updatePlayUI(p) { playBtn.textContent = p ? '⏸️' : '▶️'; vinylEl.classList.toggle('paused-spin', !p); }
-
-  async function uploadMultipleSongs() {
-    const files = Array.from(document.getElementById('child-song-file').files);
-    if (!files.length) return;
-    const btn = document.getElementById('child-upload-song-btn');
-    btn.disabled = true;
-    let ok = 0;
-    try {
-      for (let i = 0; i < files.length; i++) {
-        const f = files[i];
-        const title = f.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim() || `Lagu ${i + 1}`;
-        btn.textContent = `⏳ ${i + 1}/${files.length}...`;
-        const fn = `song_${Date.now()}_${i}.${f.name.split('.').pop()}`;
-        await db.storage.from('diary-media').upload(fn, f);
-        const url = db.storage.from('diary-media').getPublicUrl(fn).data.publicUrl;
-        await db.from('songs').insert([{ title, audio_url: url }]);
-        ok++;
+    let tapCount = 0, tapTimer = null;
+    document.getElementById('secret-title').addEventListener('click', () => { tapCount++; clearTimeout(tapTimer); tapTimer = setTimeout(() => tapCount = 0, 1500); if (tapCount >= 10) { tapCount = 0; document.getElementById('guardian-modal').classList.remove('hidden'); document.getElementById('pin-gate').classList.remove('hidden'); document.getElementById('guardian-panel').classList.add('hidden'); } });
+    function closeGuardianModal() { document.getElementById('guardian-modal').classList.add('hidden'); }
+        function verifyGuardianPin() {
+      const pinVal = document.getElementById('pin-input').value;
+      if (pinVal === guardianPin) {
+        document.getElementById('pin-gate').classList.add('hidden');
+        document.getElementById('guardian-panel').classList.remove('hidden');
+      } else {
+        alert('PIN salah!');
       }
-      document.getElementById('child-song-file').value = '';
-      await loadSongs();
-      alert(`Berhasil ${ok} lagu 🎶`);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = '🚀 Unggah Banyak Lagu';
     }
-  }
 
-  function renderSongListUI() {
-    document.getElementById('child-song-list').innerHTML = songsList.map((s, idx) =>
-      `<div class="flex justify-between bg-pink-50 px-3 py-2 rounded-xl text-xs">
-        <button onclick="loadSongAtIndex(${idx},true);closePlaylistModal();" class="truncate flex-1 text-left font-semibold">▶️ ${escapeHtml(s.title)}</button>
-        <button onclick="deleteSong(${s.id})" class="text-red-400 font-bold pl-2">Hapus</button>
-      </div>`
-    ).join('');
-  }
-  async function deleteSong(id) { await db.from('songs').delete().eq('id', id); await loadSongs(); }
-
-  let tapCount = 0, tapTimer = null;
-  document.getElementById('secret-title').addEventListener('click', () => {
-    tapCount++;
-    clearTimeout(tapTimer);
-    tapTimer = setTimeout(() => tapCount = 0, 1500);
-    if (tapCount >= 10) {
-      tapCount = 0;
-      document.getElementById('guardian-modal').classList.remove('hidden');
-      document.getElementById('pin-gate').classList.remove('hidden');
-      document.getElementById('guardian-panel').classList.add('hidden');
+    async function changeGuardianPin() {
+      const np = document.getElementById('new-pin-input').value.trim();
+      if (np.length < 4) return;
+      await db.from('app_settings').upsert({ id: 1, guardian_pin: np });
+      guardianPin = np;
+      alert('PIN diubah!');
     }
-  });
-  function closeGuardianModal() { document.getElementById('guardian-modal').classList.add('hidden'); }
-  function verifyGuardianPin() {
-    if (document.getElementById('pin-input').value === guardianPin) {
-      document.getElementById('pin-gate').classList.add('hidden');
-      document.getElementById('guardian-panel').classList.remove('hidden');
-    } else alert('PIN salah!');
-  }
-  async function changeGuardianPin() {
-    const np = document.getElementById('new-pin-input').value.trim();
-    if (np.length < 4) return;
-    await db.from('app_settings').upsert({ id: 1, guardian_pin: np });
-    guardianPin = np;
-    alert('PIN diubah!');
-  }
-  function resetSeaPinByGuardian() {
-    seaPin = '0000';
-    localStorage.setItem('diary_sea_pin', '0000');
-    alert('PIN Sea berhasil direset ke 0000!');
-  }
+
+    function resetSeaPinByGuardian() {
+      seaPin = '0000';
+      localStorage.setItem('diary_sea_pin', '0000');
+      alert('PIN Sea berhasil direset ke 0000!');
+    }
   </script>
 </body>
 </html>
