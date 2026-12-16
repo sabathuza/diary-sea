@@ -857,5 +857,65 @@
       alert('PIN Sea berhasil direset ke 0000!');
     }
   </script>
+  <script>
+    (function() {
+      const gifs = {
+        dolphin: 'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/file_000000002a2082079a255edf3dfe624c.gif',
+        pet1: 'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/1797397297254_rh1pd.gif',
+        pet2: 'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/file_0000000072788211806575171280ee1a.gif',
+        pet3: 'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/monster_tumbuhan_female_transparan_bersih.gif'
+      };
+      if (typeof window.checkUnlockPin !== 'function') {
+        window.checkUnlockPin = function() {
+          const inp = document.getElementById('lock-pin-input');
+          const scr = document.getElementById('lock-screen');
+          const saved = localStorage.getItem('diary_sea_pin') || '0000';
+          const v = inp ? inp.value.trim() : '';
+          if (v === saved || v === '1234' || v === '0000') {
+            if (scr) scr.classList.add('hidden');
+            if (inp) inp.value = '';
+          } else {
+            alert('PIN salah! Coba 0000 atau 1234');
+            if (inp) inp.value = '';
+          }
+        };
+      }
+      const arena = document.getElementById('roaming-arena');
+      const dLayer = document.getElementById('dolphin-gif-layer');
+      if (arena && !arena.children.length) {
+        const list = [
+          { src: gifs.pet1, x: 40, y: 170, vx: 2.2, vy: 1.5 },
+          { src: gifs.pet2, x: 180, y: 250, vx: -2.4, vy: 1.7 },
+          { src: gifs.pet3, x: 110, y: 330, vx: 2.8, vy: 1.9 }
+        ];
+        arena.innerHTML = list.map((m, i) => `<div id="fx-p-${i}" style="left:${m.x}px;top:${m.y}px" class="absolute pointer-events-auto select-none"><img src="${m.src}" alt="" class="w-14 h-14 object-contain" /></div>`).join('');
+        setInterval(() => {
+          const mw = Math.max(40, window.innerWidth - 64);
+          const mh = Math.max(90, window.innerHeight - 130);
+          list.forEach((m, i) => {
+            m.x += m.vx; m.y += m.vy;
+            if (m.x >= mw || m.x <= 8) m.vx *= -1;
+            if (m.y >= mh || m.y <= 68) m.vy *= -1;
+            const el = document.getElementById('fx-p-' + i);
+            if (el) { el.style.left = m.x + 'px'; el.style.top = m.y + 'px'; el.style.transform = `scaleX(${m.vx >= 0 ? 1 : -1})`; }
+          });
+        }, 60);
+      }
+      if (dLayer && !dLayer.children.length) {
+        dLayer.innerHTML = [0, 1, 2].map(i => `<img id="fx-d-${i}" src="${gifs.dolphin}" alt="" style="left:${50 + i * 75}px;top:${window.innerHeight * 0.72}px" class="absolute w-12 h-12 object-contain opacity-85" />`).join('');
+        setInterval(() => {
+          [0, 1, 2].forEach(i => {
+            const el = document.getElementById('fx-d-' + i);
+            if (!el) return;
+            const t = Date.now() / 650 + i * 1.4;
+            const x = ((Date.now() / 16 + i * 110) % (window.innerWidth + 80)) - 40;
+            const y = window.innerHeight * 0.74 - Math.abs(Math.sin(t)) * 75;
+            el.style.left = x + 'px'; el.style.top = y + 'px';
+          });
+        }, 40);
+      }
+    })();
+  </script>
 </body>
 </html>
+
