@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>My Sweet Diary ✨</title>
+  <title>My Sweet Diary • Vardomseas ✨</title>
   <meta name="theme-color" content="#fbcfe8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -16,59 +16,98 @@
   <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #fff1f2 0%, #fce7f3 50%, #f3e8ff 100%);
+      --accent: #db2777;
+      --accent-soft: #fbcfe8;
+      --btn-grad: linear-gradient(to right, #ec4899, #fb7185);
+    }
+    body.theme-lilac {
+      --bg-grad: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #fce7f3 100%);
+      --accent: #7c3aed;
+      --accent-soft: #ddd6fe;
+      --btn-grad: linear-gradient(to right, #8b5cf6, #c084fc);
+    }
+    body.theme-mint {
+      --bg-grad: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #e0f2fe 100%);
+      --accent: #059669;
+      --accent-soft: #a7f3d0;
+      --btn-grad: linear-gradient(to right, #10b981, #34d399);
+    }
+    body.theme-peach {
+      --bg-grad: linear-gradient(135deg, #fff7ed 0%, #ffedd5 50%, #ffe4e6 100%);
+      --accent: #ea580c;
+      --accent-soft: #fed7aa;
+      --btn-grad: linear-gradient(to right, #f97316, #fb7185);
+    }
     body {
       font-family: 'Quicksand', sans-serif;
-      background: linear-gradient(135deg, #fff1f2 0%, #fce7f3 50%, #f3e8ff 100%);
+      background: var(--bg-grad);
       min-height: 100vh;
       color: #4a3b47;
-      padding-bottom: 105px;
+      padding-bottom: 110px;
+      transition: background 0.4s ease;
       -webkit-tap-highlight-color: transparent;
     }
     .font-handwriting { font-family: 'Caveat', cursive; }
+    .accent-text { color: var(--accent); }
+    .accent-btn { background: var(--btn-grad); }
     .glass-card {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(251, 207, 232, 0.8);
-      box-shadow: 0 8px 24px rgba(244, 114, 182, 0.08);
+      border: 1.5px solid var(--accent-soft);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
     }
     .spin-slow { animation: spin 6s linear infinite; }
     .paused-spin { animation-play-state: paused; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
-    .mood-btn.active { background-color: #fbcfe8; border-color: #ec4899; transform: scale(1.1); }
+    .mood-btn.active { background-color: var(--accent-soft); border-color: var(--accent); transform: scale(1.08); }
     ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-thumb { background: #f9a8d4; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: var(--accent-soft); border-radius: 10px; }
   </style>
 </head>
-<body class="selection:bg-pink-200">
-  <header class="sticky top-0 z-30 glass-card rounded-b-3xl px-5 py-4 mb-5 flex items-center justify-between">
+<body>
+  <header class="sticky top-0 z-30 glass-card rounded-b-3xl px-5 py-3.5 mb-5 flex items-center justify-between">
     <div id="secret-title" class="cursor-pointer select-none">
-      <h1 class="font-handwriting text-3xl font-bold text-pink-600 tracking-wide flex items-center gap-2">My Sweet Diary <span>🎀</span></h1>
-      <p id="today-date" class="text-xs font-semibold text-pink-400"></p>
+      <div class="flex items-baseline gap-2">
+        <h1 class="font-handwriting text-3xl font-bold accent-text tracking-wide">My Sweet Diary 🎀</h1>
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/80 accent-text border border-pink-200">Vardomseas</span>
+      </div>
+      <p id="today-date" class="text-[11px] font-semibold text-gray-500"></p>
     </div>
-    <span class="text-[11px] bg-pink-100 text-pink-600 px-2.5 py-1 rounded-full font-semibold">✨ Terhubung</span>
+    <!-- Pilihan Tema Warna -->
+    <div class="flex items-center gap-1.5 bg-white/70 px-2 py-1.5 rounded-full border border-pink-100">
+      <button onclick="setTheme('')" title="Pink" class="w-4 h-4 rounded-full bg-pink-400 border border-white shadow-sm"></button>
+      <button onclick="setTheme('theme-lilac')" title="Lilac" class="w-4 h-4 rounded-full bg-purple-400 border border-white shadow-sm"></button>
+      <button onclick="setTheme('theme-mint')" title="Mint" class="w-4 h-4 rounded-full bg-emerald-400 border border-white shadow-sm"></button>
+      <button onclick="setTheme('theme-peach')" title="Peach" class="w-4 h-4 rounded-full bg-orange-400 border border-white shadow-sm"></button>
+    </div>
   </header>
 
   <main class="max-w-lg mx-auto px-4 space-y-5">
+    <!-- Pesan Hangat Orang Tua -->
     <section class="glass-card rounded-3xl p-4 relative overflow-hidden">
       <div class="flex items-start gap-3">
         <div class="w-10 h-10 rounded-2xl bg-pink-100 flex items-center justify-center text-xl shrink-0">💌</div>
         <div>
-          <h2 class="text-xs font-bold uppercase tracking-wider text-pink-500 mb-1">Pesan Hangat Untukmu</h2>
+          <h2 class="text-xs font-bold uppercase tracking-wider accent-text mb-1">Pesan Hangat Untukmu</h2>
           <p id="guardian-note-display" class="text-sm font-medium text-gray-700 leading-relaxed">Memuat pesan spesial...</p>
         </div>
       </div>
     </section>
 
-    <section class="bg-gradient-to-r from-purple-100 via-pink-100 to-rose-100 border border-pink-200 rounded-3xl p-4 shadow-sm">
+    <!-- Kata Harian -->
+    <section class="glass-card rounded-3xl p-4 shadow-sm">
       <div class="flex items-center justify-between mb-1.5">
-        <span id="daily-quote-badge" class="text-[11px] font-bold bg-white/80 text-purple-600 px-2.5 py-0.5 rounded-full">✨ Kata Hari Ini</span>
-        <button onclick="nextQuote()" class="text-xs font-bold text-pink-600 hover:underline">Ganti Kata 🔄</button>
+        <span id="daily-quote-badge" class="text-[11px] font-bold bg-pink-50 accent-text px-2.5 py-0.5 rounded-full">✨ Kata Hari Ini</span>
+        <button onclick="nextQuote()" class="text-xs font-bold accent-text hover:underline">Ganti Kata 🔄</button>
       </div>
       <p id="daily-quote-text" class="text-sm font-semibold text-gray-700 italic leading-relaxed whitespace-pre-line mt-2"></p>
     </section>
 
+    <!-- Form Tulis Diary -->
     <section class="glass-card rounded-3xl p-5">
-      <h2 class="font-bold text-base text-pink-600 mb-3 flex items-center gap-1.5"><span>✍️</span> Ceritakan Harimu</h2>
+      <h2 class="font-bold text-base accent-text mb-3 flex items-center gap-1.5"><span>✍️</span> Ceritakan Harimu</h2>
       <div class="mb-3">
         <p class="text-xs font-semibold text-gray-500 mb-2">Bagaimana perasaanmu hari ini?</p>
         <div class="flex justify-between gap-1.5" id="mood-selector">
@@ -87,72 +126,86 @@
         <video id="video-preview" controls class="hidden w-full max-h-60"></video>
       </div>
       <div class="flex items-center gap-2">
-        <label class="flex-1 cursor-pointer bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold text-xs py-3 px-3 rounded-2xl text-center transition flex items-center justify-center gap-1.5">
+        <label class="flex-1 cursor-pointer bg-pink-100 hover:bg-pink-200 accent-text font-bold text-xs py-3 px-3 rounded-2xl text-center transition flex items-center justify-center gap-1.5">
           <span>📸</span> Foto / Video
           <input type="file" id="media-input" accept="image/*,video/*" class="hidden" onchange="handleMediaSelect(event)" />
         </label>
-        <button type="button" id="save-btn" onclick="saveDiary()" class="flex-[1.4] bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 text-white font-bold text-xs py-3 px-4 rounded-2xl shadow-md shadow-pink-200 transition flex items-center justify-center gap-1.5">
+        <button type="button" id="save-btn" onclick="saveDiary()" class="flex-[1.4] accent-btn text-white font-bold text-xs py-3 px-4 rounded-2xl shadow-md transition flex items-center justify-center gap-1.5">
           <span>💖</span> Simpan Kenangan
         </button>
       </div>
     </section>
 
+    <!-- Pencarian & Filter Tanggal -->
     <div class="flex items-center gap-2">
-      <input type="text" id="search-input" onkeyup="filterDiaries()" placeholder="🔍 Cari kenangan atau #tagar..." class="w-full glass-card rounded-2xl px-4 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-pink-300" />
+      <input type="text" id="search-input" onkeyup="filterDiaries()" placeholder="🔍 Cari cerita atau #tagar..." class="flex-1 glass-card rounded-2xl px-3.5 py-2.5 text-xs focus:outline-none" />
+      <input type="date" id="date-filter" onchange="filterDiaries()" class="glass-card rounded-2xl px-2.5 py-2 text-xs text-gray-600 focus:outline-none" />
+      <button onclick="resetFilter()" id="reset-filter-btn" class="hidden glass-card rounded-2xl px-2.5 py-2 text-xs font-bold accent-text">✕</button>
     </div>
 
+    <!-- Daftar Kenangan -->
     <section class="space-y-4">
-      <h3 class="font-bold text-sm text-pink-600 px-1">📖 Album Kenanganku</h3>
+      <h3 class="font-bold text-sm accent-text px-1">📖 Album Kenanganku</h3>
       <div id="diary-list" class="space-y-4">
         <p class="text-center text-xs text-gray-400 py-6">Memuat buku kenangan...</p>
       </div>
     </section>
+
+    <!-- Footer Vardomseas -->
+    <footer class="text-center pt-4 pb-2">
+      <p class="text-[11px] font-semibold text-gray-400">Made with 💖 by <span class="accent-text font-bold">Vardomseas</span></p>
+    </footer>
   </main>
 
-  <!-- MINI PLAYER DENGAN TOMBOL PLAYLIST ANAK -->
+  <!-- Mini Player -->
   <div class="fixed bottom-3 left-3 right-3 max-w-lg mx-auto z-40">
-    <div class="glass-card rounded-full px-3.5 py-2 shadow-lg border-2 border-pink-200 flex items-center justify-between gap-2">
+    <div class="glass-card rounded-full px-3.5 py-2 shadow-lg flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 overflow-hidden">
-        <div id="vinyl-disc" class="w-9 h-9 rounded-full bg-gradient-to-tr from-pink-500 to-purple-400 flex items-center justify-center text-white text-base shrink-0 spin-slow paused-spin shadow">🎵</div>
+        <div id="vinyl-disc" class="w-9 h-9 rounded-full accent-btn flex items-center justify-center text-white text-base shrink-0 spin-slow paused-spin shadow">🎵</div>
         <div class="overflow-hidden">
           <p id="song-title" class="text-xs font-bold text-gray-800 truncate">Belum ada lagu</p>
-          <p id="song-artist" class="text-[10px] font-medium text-pink-500 truncate">Tekan + Lagu untuk pilih musik</p>
+          <p id="song-artist" class="text-[10px] font-medium accent-text truncate">Tekan + Lagu untuk pilih musik</p>
         </div>
       </div>
       <div class="flex items-center gap-1 shrink-0">
         <button onclick="openPlaylistModal()" class="px-2.5 py-1.5 rounded-full bg-purple-100 text-purple-700 text-[10px] font-bold">+ Lagu</button>
-        <button onclick="prevSong()" class="w-7 h-7 rounded-full bg-pink-50 text-pink-600 flex items-center justify-center text-xs">⏮️</button>
-        <button onclick="togglePlay()" id="play-pause-btn" class="w-9 h-9 rounded-full bg-pink-500 text-white flex items-center justify-center text-xs shadow">▶️</button>
-        <button onclick="nextSong()" class="w-7 h-7 rounded-full bg-pink-50 text-pink-600 flex items-center justify-center text-xs">⏭️</button>
+        <button onclick="prevSong()" class="w-7 h-7 rounded-full bg-pink-50 accent-text flex items-center justify-center text-xs">⏮️</button>
+        <button onclick="togglePlay()" id="play-pause-btn" class="w-9 h-9 rounded-full accent-btn text-white flex items-center justify-center text-xs shadow">▶️</button>
+        <button onclick="nextSong()" class="w-7 h-7 rounded-full bg-pink-50 accent-text flex items-center justify-center text-xs">⏭️</button>
       </div>
     </div>
     <audio id="bg-audio" preload="auto"></audio>
   </div>
-    <!-- MODAL PLAYLIST MUSIK (BISA DIAKSES ANAK & ORANG TUA) -->
+    <!-- Modal Playlist (Multi-Upload Lagu & Judul Otomatis) -->
   <div id="playlist-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full max-h-[85vh] overflow-y-auto p-5 shadow-2xl border-2 border-purple-200 space-y-4">
       <div class="flex items-center justify-between border-b border-purple-100 pb-3">
-        <h3 class="font-bold text-purple-600 text-base">🎶 Daftar Lagu Favoritku</h3>
+        <div>
+          <h3 class="font-bold text-purple-600 text-base">🎶 Daftar Lagu Favoritku</h3>
+          <p class="text-[10px] text-gray-400">Vardomseas Music Box • Bisa pilih banyak lagu sekaligus</p>
+        </div>
         <button onclick="closePlaylistModal()" class="text-gray-400 hover:text-gray-600 font-bold text-lg">✕</button>
       </div>
-      <div class="bg-purple-50/70 p-3.5 rounded-2xl space-y-2">
-        <label class="text-xs font-bold text-purple-700 block">Tambah Lagu Baru dari HP</label>
-        <input type="text" id="child-song-title" placeholder="Judul Lagu (contoh: Lagu Tidur Lucu)" class="w-full rounded-xl border border-purple-200 p-2 text-xs bg-white" />
-        <input type="file" id="child-song-file" accept="audio/*" class="w-full text-xs text-gray-600" />
-        <button id="child-upload-song-btn" onclick="uploadSongFromChild()" class="bg-purple-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl w-full shadow">✨ Simpan ke Playlist</button>
+      <div class="bg-purple-50/70 p-3.5 rounded-2xl space-y-2.5">
+        <label class="text-xs font-bold text-purple-700 block">Pilih Banyak File Lagu MP3 Sekaligus:</label>
+        <input type="file" id="child-song-file" accept="audio/*" multiple class="w-full text-xs text-gray-600 bg-white p-2 rounded-xl border border-purple-200" />
+        <p class="text-[10px] text-purple-600">✨ Judul lagu akan terisi otomatis sesuai nama file-nya!</p>
+        <button id="child-upload-song-btn" onclick="uploadMultipleSongs()" class="bg-purple-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl w-full shadow">🚀 Unggah Semua ke Playlist</button>
       </div>
       <div>
-        <p class="text-xs font-bold text-gray-600 mb-2">Pilih Lagu untuk Diputar:</p>
+        <div class="flex items-center justify-between mb-2">
+          <p class="text-xs font-bold text-gray-600">Daftar Putar (<span id="song-count-label">0</span> Lagu):</p>
+        </div>
         <div id="child-song-list" class="space-y-2 max-h-52 overflow-y-auto"></div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL RAHASIA PENGAWAS (ORANG TUA) -->
+  <!-- Modal Pengawas (Orang Tua) -->
   <div id="guardian-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full max-h-[88vh] overflow-y-auto p-5 shadow-2xl border-2 border-pink-200">
       <div class="flex items-center justify-between border-b border-pink-100 pb-3 mb-4">
-        <h3 class="font-bold text-pink-600 text-base">🛡️ Ruang Pengawas (Orang Tua)</h3>
+        <h3 class="font-bold text-pink-600 text-base">🛡️ Ruang Pengawas • Vardomseas</h3>
         <button onclick="closeGuardianModal()" class="text-gray-400 hover:text-gray-600 font-bold text-lg">✕</button>
       </div>
       <div id="pin-gate" class="space-y-3 py-4 text-center">
@@ -190,7 +243,15 @@
       { type: "💖 Penyemangat", text: "Kamu itu unik, berharga, dan sangat disayangi. Jangan lupa minum air putih hari ini ya!" },
       { type: "🌼 Sajak Alam", text: "Bunga mekar tak pernah terburu-buru,\nIa tumbuh tenang menyambut mentari.\nBegitu juga kamu di hari ini,\nTersenyumlah, semua akan baik-baik saja." },
       { type: "🤣 Tebak-tebakan", text: "Kucing apa yang paling romantis?\nKucingta padamu selamanya~ Meow!" },
-      { type: "🌈 Afirmasi Positif", text: "Kalau lupa sesuatu hari ini, jangan panik ya. Buku diary ini selalu siap jadi pengingat terbaikmu!" }
+      { type: "🌈 Afirmasi Positif", text: "Kalau lupa sesuatu hari ini, jangan panik ya. Buku diary ini selalu siap jadi pengingat terbaikmu!" },
+      { type: "🦋 Puisi Bintang", text: "Bintang kecil tidak iri pada bulan,\nIa tetap bersinar dengan caranya sendiri.\nKamu juga istimewa apa adanya." },
+      { type: "🍭 Pantun Ceria", text: "Jalan-jalan ke kota Tua,\nJangan lupa membeli pita.\nSenyummu manis semanis gula,\nBikin hari jadi ceria!" },
+      { type: "🧸 Pelukan Hangat", text: "Hari yang melelahkan pun pasti berakhir. Tarik napas dalam-dalam, kamu sudah melakukan yang terbaik hari ini." },
+      { type: "🍓 Humor Manis", text: "Buah apa yang paling rajin bangun pagi?\nApel pagi!" },
+      { type: "✨ Pengingat Kecil", text: "Setiap foto dan tulisan kecilmu di sini adalah harta karun kenangan yang indah di masa depan." },
+      { type: "🌷 Sajak Pagi", text: "Embun pagi menyapa daun,\nMentari hangat membawa harapan.\nSemoga harimu penuh tawa,\nDan cerita seru yang tak terlupakan." },
+      { type: "🐰 Pantun Lucu", text: "Ada kelinci makan pepaya,\nMakannya pelan di bawah tangga.\nKalau hari ini kamu bahagia,\nJangan lupa tulis di sini ya!" },
+      { type: "💫 Semangat Baru", text: "Tidak perlu menjadi sempurna untuk merasa bangga pada dirimu sendiri hari ini." }
     ];
 
     let currentQuoteIndex = new Date().getDate() % dailyQuotes.length;
@@ -202,6 +263,9 @@
     let guardianPin = '1234';
 
     window.addEventListener('DOMContentLoaded', async () => {
+      const savedTheme = localStorage.getItem('diary_theme') || '';
+      if (savedTheme) document.body.className = savedTheme;
+
       const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
       document.getElementById('today-date').textContent = new Date().toLocaleDateString('id-ID', options);
       renderQuote();
@@ -209,6 +273,11 @@
       await loadDiaries();
       await loadSongs();
     });
+
+    function setTheme(themeClass) {
+      document.body.className = themeClass;
+      localStorage.setItem('diary_theme', themeClass);
+    }
 
     function renderQuote() {
       const q = dailyQuotes[currentQuoteIndex];
@@ -307,10 +376,16 @@
       if (data) { allDiaries = data; renderDiaries(allDiaries); }
     }
 
+    async function deleteDiary(id) {
+      if (!confirm('Hapus catatan kenangan ini?')) return;
+      await db.from('diaries').delete().eq('id', id);
+      await loadDiaries();
+    }
+
     function renderDiaries(list) {
       const container = document.getElementById('diary-list');
       if (list.length === 0) {
-        container.innerHTML = `<div class="glass-card rounded-3xl p-8 text-center"><div class="text-4xl mb-2">📔</div><p class="text-xs font-semibold text-gray-500">Belum ada catatan kenangan.<br/>Yuk mulai tulis cerita pertamamu di atas!</p></div>`;
+        container.innerHTML = `<div class="glass-card rounded-3xl p-8 text-center"><div class="text-4xl mb-2">📔</div><p class="text-xs font-semibold text-gray-500">Belum ada catatan kenangan yang cocok.<br/>Yuk mulai tulis cerita barumu di atas!</p></div>`;
         return;
       }
       container.innerHTML = list.map(item => {
@@ -321,14 +396,28 @@
             ? `<video src="${item.media_url}" controls class="w-full rounded-2xl mt-3 max-h-72 bg-black"></video>`
             : `<img src="${item.media_url}" loading="lazy" class="w-full rounded-2xl mt-3 max-h-80 object-cover border border-pink-100" />`;
         }
-        const tagsHtml = item.tags ? `<div class="mt-2.5 flex flex-wrap gap-1">${item.tags.split(' ').map(t => `<span class="text-[11px] bg-pink-100/80 text-pink-600 px-2 py-0.5 rounded-full font-semibold">${t}</span>`).join('')}</div>` : '';
-        return `<article class="glass-card rounded-3xl p-4 transition"><div class="flex items-center justify-between border-b border-pink-100/80 pb-2 mb-2.5"><span class="text-[11px] font-bold text-gray-400">🗓️ ${dateStr}</span><span class="text-xs font-bold bg-pink-50 text-pink-600 px-2.5 py-0.5 rounded-full border border-pink-200">${item.mood || '😊'}</span></div>${item.content ? `<p class="text-sm text-gray-700 leading-relaxed whitespace-pre-line">${escapeHtml(item.content)}</p>` : ''}${mediaHtml}${tagsHtml}</article>`;
+        const tagsHtml = item.tags ? `<div class="mt-2.5 flex flex-wrap gap-1">${item.tags.split(' ').map(t => `<span class="text-[11px] bg-pink-100/80 accent-text px-2 py-0.5 rounded-full font-semibold">${escapeHtml(t)}</span>`).join('')}</div>` : '';
+        return `<article class="glass-card rounded-3xl p-4 transition"><div class="flex items-center justify-between border-b border-pink-100/80 pb-2 mb-2.5"><span class="text-[11px] font-bold text-gray-400">🗓️ ${dateStr}</span><div class="flex items-center gap-1.5"><span class="text-xs font-bold bg-pink-50 accent-text px-2.5 py-0.5 rounded-full border border-pink-200">${item.mood || '😊'}</span><button onclick="deleteDiary(${item.id})" class="text-[11px] text-gray-300 hover:text-red-400 px-1" title="Hapus">🗑️</button></div></div>${item.content ? `<p class="text-sm text-gray-700 leading-relaxed whitespace-pre-line">${escapeHtml(item.content)}</p>` : ''}${mediaHtml}${tagsHtml}</article>`;
       }).join('');
     }
 
     function filterDiaries() {
       const q = document.getElementById('search-input').value.toLowerCase();
-      renderDiaries(allDiaries.filter(d => (d.content && d.content.toLowerCase().includes(q)) || (d.tags && d.tags.toLowerCase().includes(q)) || (d.mood && d.mood.toLowerCase().includes(q))));
+      const dVal = document.getElementById('date-filter').value;
+      document.getElementById('reset-filter-btn').classList.toggle('hidden', !q && !dVal);
+
+      renderDiaries(allDiaries.filter(d => {
+        const matchText = !q || (d.content && d.content.toLowerCase().includes(q)) || (d.tags && d.tags.toLowerCase().includes(q)) || (d.mood && d.mood.toLowerCase().includes(q));
+        const itemDate = new Date(d.created_at).toISOString().split('T')[0];
+        const matchDate = !dVal || itemDate === dVal;
+        return matchText && matchDate;
+      }));
+    }
+
+    function resetFilter() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('date-filter').value = '';
+      filterDiaries();
     }
 
     function escapeHtml(text) {
@@ -338,7 +427,7 @@
     }
 
     // ==========================================
-    // PEMUTAR MUSIK & PLAYLIST (BISA UNTUK ANAK)
+    // MULTI-UPLOAD LAGU & JUDUL OTOMATIS
     // ==========================================
     const audioEl = document.getElementById('bg-audio');
     const vinylEl = document.getElementById('vinyl-disc');
@@ -348,9 +437,9 @@
     function closePlaylistModal() { document.getElementById('playlist-modal').classList.add('hidden'); }
 
     async function loadSongs() {
-      const { data, error } = await db.from('songs').select('*').order('id', { ascending: true });
-      if (error) console.error('Error loadSongs:', error);
+      const { data } = await db.from('songs').select('*').order('id', { ascending: true });
       songsList = data || [];
+      document.getElementById('song-count-label').textContent = songsList.length;
       renderSongListUI();
       if (songsList.length > 0 && !audioEl.src) {
         loadSongAtIndex(0, false);
@@ -365,7 +454,7 @@
       currentSongIdx = (idx + songsList.length) % songsList.length;
       const song = songsList[currentSongIdx];
       document.getElementById('song-title').textContent = song.title;
-      document.getElementById('song-artist').textContent = `Lagu ${currentSongIdx + 1} dari ${songsList.length} 💖`;
+      document.getElementById('song-artist').textContent = `Lagu ${currentSongIdx + 1} dari ${songsList.length} • Vardomseas`;
       audioEl.src = song.audio_url;
       if (autoPlay) {
         audioEl.play().then(() => updatePlayUI(true)).catch(() => updatePlayUI(false));
@@ -376,7 +465,7 @@
       if (songsList.length === 0) { openPlaylistModal(); return; }
       if (audioEl.paused) {
         if (!audioEl.src) loadSongAtIndex(0, true);
-        else audioEl.play().then(() => updatePlayUI(true)).catch(e => alert('Klik lagi untuk memutar lagu: ' + e.message));
+        else audioEl.play().then(() => updatePlayUI(true)).catch(e => alert('Klik lagi untuk memutar: ' + e.message));
       } else {
         audioEl.pause();
         updatePlayUI(false);
@@ -393,31 +482,55 @@
       else vinylEl.classList.add('paused-spin');
     }
 
-    async function uploadSongFromChild() {
-      const titleInput = document.getElementById('child-song-title');
-      const fileInput = document.getElementById('child-song-file');
-      const file = fileInput.files[0];
-      if (!file) { alert('Pilih file lagu MP3/audio dari HP dulu ya 🎵'); return; }
-      const title = titleInput.value.trim() || file.name.replace(/\.[^/.]+$/, "");
-      const btn = document.getElementById('child-upload-song-btn');
-      btn.disabled = true; btn.textContent = '⏳ Sedang mengunggah lagu...';
-      try {
-        const ext = file.name.split('.').pop();
-        const fileName = `song_${Date.now()}.${ext}`;
-        const { error: upErr } = await db.storage.from('diary-media').upload(fileName, file);
-        if (upErr) throw upErr;
-        const { data: pub } = db.storage.from('diary-media').getPublicUrl(fileName);
-        const { error: dbErr } = await db.from('songs').insert([{ title: title, audio_url: pub.publicUrl }]);
-        if (dbErr) throw dbErr;
+    function cleanFileNameToTitle(filename) {
+      return filename
+        .replace(/\.[^/.]+$/, "") // hapus ekstensi .mp3/.m4a/dll
+        .replace(/[_-]+/g, " ")    // ubah _ atau - menjadi spasi
+        .replace(/\s+/g, " ")      // rapikan spasi ganda
+        .trim();
+    }
 
-        titleInput.value = ''; fileInput.value = '';
+    async function uploadMultipleSongs() {
+      const fileInput = document.getElementById('child-song-file');
+      const files = Array.from(fileInput.files);
+      if (files.length === 0) {
+        alert('Pilih satu atau banyak file lagu MP3 dulu ya 🎵');
+        return;
+      }
+
+      const btn = document.getElementById('child-upload-song-btn');
+      btn.disabled = true;
+      let successCount = 0;
+
+      try {
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          const autoTitle = cleanFileNameToTitle(file.name) || `Lagu ${i + 1}`;
+          btn.textContent = `⏳ Mengunggah ${i + 1} dari ${files.length}: ${autoTitle}...`;
+
+          const ext = file.name.split('.').pop();
+          const fileName = `song_${Date.now()}_${i}.${ext}`;
+          const { error: upErr } = await db.storage.from('diary-media').upload(fileName, file);
+          if (upErr) throw upErr;
+
+          const { data: pub } = db.storage.from('diary-media').getPublicUrl(fileName);
+          const { error: dbErr } = await db.from('songs').insert([{ title: autoTitle, audio_url: pub.publicUrl }]);
+          if (dbErr) throw dbErr;
+
+          successCount++;
+        }
+
+        fileInput.value = '';
         await loadSongs();
-        loadSongAtIndex(songsList.length - 1, true);
-        alert('Hore! Lagu "' + title + '" berhasil ditambahkan dan diputar 🎶');
+        if (songsList.length > 0 && audioEl.paused) {
+          loadSongAtIndex(songsList.length - successCount, true);
+        }
+        alert(`Yeay! ${successCount} lagu berhasil ditambahkan otomatis ke playlist 🎶`);
       } catch (err) {
-        alert('Gagal mengunggah lagu: ' + err.message);
+        alert(`Berhasil ${successCount} lagu, lalu berhenti karena: ` + err.message);
       } finally {
-        btn.disabled = false; btn.textContent = '✨ Simpan ke Playlist';
+        btn.disabled = false;
+        btn.textContent = '🚀 Unggah Semua ke Playlist';
       }
     }
 
@@ -432,7 +545,7 @@
           <button onclick="loadSongAtIndex(${idx}, true); closePlaylistModal();" class="text-left flex-1 truncate font-semibold text-gray-700 pr-2">
             ▶️ ${escapeHtml(s.title)}
           </button>
-          <button onclick="deleteSong(${s.id})" class="text-red-400 hover:text-red-600 font-bold text-[11px] px-1.5">Hapus</button>
+                    <button onclick="deleteSong(${s.id})" class="text-red-400 hover:text-red-600 font-bold text-[11px] px-1.5">Hapus</button>
         </div>
       `).join('');
     }
