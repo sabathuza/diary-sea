@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>My Sweet Diary • Vardomseas ✨</title>
   <meta name="theme-color" content="#fbcfe8" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Sweet Diary" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎀</text></svg>" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -20,17 +17,22 @@
     body.theme-mint { --bg-grad: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #e0f2fe 100%); --accent: #059669; --accent-soft: #a7f3d0; --btn-grad: linear-gradient(to right, #10b981, #34d399); --art-c1: #10b981; --art-c2: #38bdf8; }
     body.theme-peach { --bg-grad: linear-gradient(135deg, #fff7ed 0%, #ffedd5 50%, #ffe4e6 100%); --accent: #ea580c; --accent-soft: #fed7aa; --btn-grad: linear-gradient(to right, #f97316, #fb7185); --art-c1: #f97316; --art-c2: #fb7185; }
     body { font-family: 'Quicksand', sans-serif; background: var(--bg-grad); min-height: 100vh; color: #4a3b47; padding-bottom: 135px; transition: background 0.8s ease; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+    body.aiming-food { cursor: crosshair; }
     .font-handwriting { font-family: 'Caveat', cursive; }
     .accent-text { color: var(--accent); }
     .accent-btn { background: var(--btn-grad); }
-    .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); border: 1.5px solid var(--accent-soft); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04); }
+    .glass-card { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(10px); border: 1.5px solid var(--accent-soft); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04); }
     .spin-slow { animation: spin 6s linear infinite; }
     .paused-spin { animation-play-state: paused; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
-    @keyframes waddle { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-4px) rotate(4deg); } }
-    .pet-waddle { animation: waddle 0.55s ease-in-out infinite; }
-    @keyframes angryShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px) rotate(-8deg); } 75% { transform: translateX(5px) rotate(8deg); } }
-    .pet-angry { animation: angryShake 0.35s ease 2; }
+    @keyframes limbSwingA { 0%, 100% { transform: rotate(-28deg); } 50% { transform: rotate(28deg); } }
+    @keyframes limbSwingB { 0%, 100% { transform: rotate(28deg); } 50% { transform: rotate(-28deg); } }
+    @keyframes wingFlap { 0%, 100% { transform: rotate(-24deg) scaleY(1); } 50% { transform: rotate(26deg) scaleY(0.75); } }
+    @keyframes shakeWild { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(-4px, -2px) rotate(-7deg); } 75% { transform: translate(4px, 2px) rotate(7deg); } }
+    .limb-a { transform-origin: top center; animation: limbSwingA 0.35s ease-in-out infinite; }
+    .limb-b { transform-origin: top center; animation: limbSwingB 0.35s ease-in-out infinite; }
+    .wing-flap { transform-origin: center; animation: wingFlap 0.25s ease-in-out infinite; }
+    .wild-shake { animation: shakeWild 0.28s ease-in-out infinite; }
     .mood-btn.active { background-color: var(--accent-soft); border-color: var(--accent); transform: scale(1.06); }
     .tab-btn.active { background: var(--btn-grad); color: white; border-color: transparent; }
     .aura-particle { position: fixed; pointer-events: none; z-index: 9999; user-select: none; animation: floatAura 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
@@ -40,6 +42,8 @@
   </style>
 </head>
 <body>
+  <canvas id="ocean-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75"></canvas>
+
   <div id="lock-screen" class="fixed inset-0 z-50 bg-pink-50/95 backdrop-blur-md flex items-center justify-center p-4">
     <div class="glass-card rounded-3xl max-w-xs w-full p-6 text-center space-y-4 shadow-2xl">
       <div class="w-14 h-14 mx-auto rounded-2xl accent-btn text-white text-2xl flex items-center justify-center shadow">🔒</div>
@@ -75,6 +79,7 @@
       </div>
     </div>
     <div class="flex items-center gap-1 shrink-0">
+      <button onclick="toggleOceanLayer()" id="ocean-toggle-btn" title="Air Lumba-Lumba" class="w-7 h-7 rounded-full bg-white/85 border border-pink-100 text-xs flex items-center justify-center shadow-sm">🐬</button>
       <button onclick="openChangePinModal()" title="Ganti PIN 4 Digit" class="w-7 h-7 rounded-full bg-white/85 border border-pink-100 text-xs flex items-center justify-center shadow-sm">🔑</button>
       <button onclick="lockAppNow()" title="Kunci Layar" class="w-7 h-7 rounded-full bg-white/85 border border-pink-100 text-xs flex items-center justify-center shadow-sm">🔒</button>
       <button id="sfx-toggle-btn" onclick="toggleSfx()" class="w-7 h-7 rounded-full bg-white/85 border border-pink-100 text-xs flex items-center justify-center shadow-sm">🔊</button>
@@ -87,7 +92,7 @@
       </div>
     </div>
   </header>
-    <main class="max-w-lg mx-auto px-4 space-y-4">
+    <main class="relative z-10 max-w-lg mx-auto px-4 space-y-4">
     <section class="glass-card rounded-3xl p-3.5 space-y-2.5">
       <div class="flex items-center justify-between">
         <div>
@@ -101,34 +106,33 @@
 
     <section class="glass-card rounded-3xl p-3.5 space-y-2.5">
       <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <button id="pet-avatar" onclick="petAction('love')" class="w-12 h-12 rounded-2xl bg-pink-50 border border-pink-200 text-3xl flex items-center justify-center shrink-0 select-none">🐱</button>
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span id="pet-name" class="text-xs font-bold accent-text">Mochi</span>
-              <span id="pet-trait-badge" class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-pink-100 accent-text">💖 Penurut</span>
-              <button onclick="cyclePetType()" class="text-[10px] text-gray-400 bg-white px-1.5 py-0.5 rounded-full border">Ganti Hewan 🔄</button>
-            </div>
-            <p id="pet-status" class="text-[10px] text-gray-600 font-medium truncate mt-0.5">Siap menemani harimu 💖</p>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-xs font-bold accent-text">🐾 Kawanan Hewan Liar & Gemoy</span>
+            <span id="calm-mode-badge" class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⚡ Aktif Mengganggu</span>
           </div>
+          <p id="pet-status" class="text-[10px] text-gray-600 font-medium mt-0.5">Klik 🍓 lalu klik tepat ke badan hewan untuk memberi makan!</p>
         </div>
         <button onclick="openGameHub()" class="shrink-0 accent-btn text-white font-bold text-[10px] px-3 py-2.5 rounded-2xl shadow text-center leading-tight">
           <div class="text-base">🎮</div>
           <div>10 Game<br/>Ingatan</div>
         </button>
       </div>
-      <div class="bg-pink-50/60 rounded-2xl p-2.5 border border-pink-100 space-y-1.5">
+
+      <div id="pet-roster-pills" class="grid grid-cols-3 gap-1.5"></div>
+
+      <div class="bg-pink-50/70 rounded-2xl p-2.5 border border-pink-100 space-y-1.5">
         <div class="flex items-center justify-between text-[10px] font-bold">
-          <span class="text-gray-600">Level Kejinakan: <span id="tame-label" class="accent-text">100% Jinak 💖</span></span>
-          <span id="tame-count-text" class="text-gray-400">Sahabat Sejati</span>
+          <span>Target Terpilih: <span id="selected-pet-title" class="accent-text">Monyet Lincah</span></span>
+          <span id="tame-label" class="text-gray-600">0%</span>
         </div>
         <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-pink-100">
-          <div id="tame-bar" class="h-full accent-btn transition-all duration-500" style="width: 100%"></div>
+          <div id="tame-bar" class="h-full accent-btn transition-all duration-500" style="width: 0%"></div>
         </div>
-        <div class="flex items-center justify-between gap-1.5 pt-1">
-          <button onclick="petAction('feed')" class="flex-1 text-[10px] font-bold bg-amber-100 text-amber-800 py-1.5 rounded-xl">🍓 Beri Makan (<span id="food-count">3</span>)</button>
-          <button onclick="petAction('love')" class="flex-1 text-[10px] font-bold bg-pink-100 accent-text py-1.5 rounded-xl">💕 Elus Pelan</button>
-          <button id="roam-toggle-btn" onclick="togglePetRoam()" class="text-[10px] font-bold bg-white text-gray-600 px-2.5 py-1.5 rounded-xl border border-pink-100">🐾 Jalan: ON</button>
+        <div class="flex items-center gap-2 pt-1">
+          <button id="arm-food-btn" onclick="armFoodMode()" class="flex-1 text-[10px] font-bold bg-amber-100 text-amber-900 py-2 rounded-xl border border-amber-300 shadow-sm">
+            🍓 Ambil Makanan (<span id="food-count">3</span>) → Lalu Klik Hewan!
+          </button>
         </div>
       </div>
     </section>
@@ -144,15 +148,15 @@
       </div>
       <div id="todo-list" class="space-y-1 max-h-24 overflow-y-auto"></div>
     </section>
-
-    <section class="glass-card rounded-3xl p-4">
+        <section class="glass-card rounded-3xl p-4">
       <div class="flex items-center justify-between mb-1">
         <span id="daily-quote-badge" class="text-[10px] font-bold bg-pink-50 accent-text px-2.5 py-0.5 rounded-full">✨ Kata Hari Ini</span>
         <button onclick="nextQuote()" class="text-[11px] font-bold accent-text">Ganti Kata 🔄</button>
       </div>
       <p id="daily-quote-text" class="text-xs sm:text-sm font-semibold text-gray-700 italic leading-relaxed whitespace-pre-line mt-1.5"></p>
     </section>
-        <section class="glass-card rounded-3xl p-4">
+
+    <section class="glass-card rounded-3xl p-4">
       <div class="flex items-center justify-between mb-2">
         <h2 class="font-bold text-sm accent-text">✍️ Ceritakan Harimu</h2>
         <span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">+2 🍓 / +3 🍓 Gambar</span>
@@ -182,10 +186,7 @@
         <div id="audio-preview-wrap" class="hidden py-2 pr-8"><audio id="audio-preview" controls class="w-full h-9"></audio></div>
       </div>
       <div class="grid grid-cols-4 gap-1.5">
-        <label class="cursor-pointer bg-pink-100 accent-text font-bold text-[10px] py-2 rounded-2xl text-center flex flex-col items-center justify-center">
-          <span class="text-sm">📸</span><span>Foto</span>
-          <input type="file" id="media-input" accept="image/*,video/*" class="hidden" onchange="handleMediaSelect(event)" />
-        </label>
+        <label class="cursor-pointer bg-pink-100 accent-text font-bold text-[10px] py-2 rounded-2xl text-center flex flex-col items-center justify-center"><span class="text-sm">📸</span><span>Foto</span><input type="file" id="media-input" accept="image/*,video/*" class="hidden" onchange="handleMediaSelect(event)" /></label>
         <button type="button" onclick="openDoodleModal()" class="bg-amber-100 text-amber-700 font-bold text-[10px] py-2 rounded-2xl flex flex-col items-center justify-center"><span class="text-sm">🎨</span><span>Gambar</span></button>
         <button type="button" onclick="startVoiceRecording()" class="bg-purple-100 text-purple-700 font-bold text-[10px] py-2 rounded-2xl flex flex-col items-center justify-center"><span class="text-sm">🎙️</span><span>Suara</span></button>
         <button type="button" id="save-btn" onclick="saveDiary()" class="accent-btn text-white font-bold text-[10px] py-2 rounded-2xl shadow flex flex-col items-center justify-center"><span class="text-sm">💖</span><span>Simpan</span></button>
@@ -212,14 +213,11 @@
 
     <footer class="text-center pt-3 pb-2"><p class="text-[11px] font-semibold text-gray-400">Made with 💖 by <span class="accent-text font-bold">Vardomseas</span></p></footer>
     </main>
-      <div id="roaming-pet-wrap" style="left: 20px; bottom: 72px;" class="fixed z-30 select-none transition-transform duration-300">
-    <div id="roaming-bubble" class="hidden mb-1 bg-white/95 border border-pink-200 text-gray-700 text-[10px] font-bold px-2.5 py-1 rounded-2xl shadow-md whitespace-nowrap">Halo! 💖</div>
-    <button id="roaming-pet-btn" onclick="tapRoamingPet()" class="text-3xl pet-waddle inline-block drop-shadow-md">🐱</button>
-  </div>
+      <div id="roaming-arena" class="fixed inset-0 pointer-events-none z-20 overflow-hidden"></div>
 
-  <div class="fixed bottom-2.5 left-2.5 right-2.5 max-w-lg mx-auto z-40">
+  <div id="music-dock" class="fixed bottom-2.5 left-2.5 right-2.5 max-w-lg mx-auto z-40 transition-transform duration-200">
     <div class="glass-card rounded-full px-3 py-2 shadow-lg flex items-center justify-between gap-1.5">
-      <button onclick="openPlaylistModal()" class="flex items-center gap-2 overflow-hidden text-left flex-1 min-w-0">
+      <button onclick="if(isAppLocked())return;openPlaylistModal()" class="flex items-center gap-2 overflow-hidden text-left flex-1 min-w-0">
         <div id="vinyl-disc" class="w-8 h-8 rounded-full accent-btn flex items-center justify-center text-white text-sm shrink-0 spin-slow paused-spin">🎵</div>
         <div class="overflow-hidden">
           <p id="song-title" class="text-xs font-bold text-gray-800 truncate">Belum ada lagu</p>
@@ -227,18 +225,18 @@
         </div>
       </button>
       <div class="flex items-center gap-1 shrink-0">
-        <button id="shuffle-btn" onclick="toggleShuffle()" title="Acak Lagu" class="w-7 h-7 rounded-full bg-white text-gray-400 border border-pink-100 flex items-center justify-center text-[11px]">🔀</button>
-        <button id="loop-btn" onclick="cycleLoopMode()" title="Mode Ulang" class="w-7 h-7 rounded-full bg-pink-50 accent-text border border-pink-200 flex items-center justify-center text-[11px] font-bold">🔁</button>
-        <button onclick="prevSong()" class="w-7 h-7 rounded-full bg-pink-50 accent-text flex items-center justify-center text-xs">⏮️</button>
-        <button onclick="togglePlay()" id="play-pause-btn" class="w-8 h-8 rounded-full accent-btn text-white flex items-center justify-center text-xs shadow">▶️</button>
-        <button onclick="nextSong()" class="w-7 h-7 rounded-full bg-pink-50 accent-text flex items-center justify-center text-xs">⏭️</button>
+        <button id="shuffle-btn" onclick="if(isAppLocked())return;toggleShuffle()" title="Acak Lagu" class="w-7 h-7 rounded-full bg-white text-gray-400 border border-pink-100 flex items-center justify-center text-[11px]">🔀</button>
+        <button id="loop-btn" onclick="if(isAppLocked())return;cycleLoopMode()" title="Mode Ulang" class="w-7 h-7 rounded-full bg-pink-50 accent-text border border-pink-200 flex items-center justify-center text-[11px] font-bold">🔁</button>
+        <button onclick="if(isAppLocked())return;prevSong()" class="w-7 h-7 rounded-full bg-pink-50 accent-text flex items-center justify-center text-xs">⏮️</button>
+        <button onclick="if(isAppLocked())return;togglePlay()" id="play-pause-btn" class="w-8 h-8 rounded-full accent-btn text-white flex items-center justify-center text-xs shadow">▶️</button>
+        <button onclick="if(isAppLocked())return;nextSong()" class="w-7 h-7 rounded-full bg-pink-50 accent-text flex items-center justify-center text-xs">⏭️</button>
       </div>
     </div>
     <audio id="bg-audio" preload="auto"></audio>
   </div>
 
   <div id="game-hub-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-4 shadow-2xl border-2 border-pink-200 space-y-3">
+    <div id="game-hub-card" class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-4 shadow-2xl border-2 border-pink-200 space-y-3 transition-transform duration-200">
       <div class="flex items-center justify-between border-b border-pink-100 pb-2">
         <div>
           <h3 class="font-bold text-sm accent-text">🎮 Arena 10 Game Latih Ingatan</h3>
@@ -259,12 +257,11 @@
         <button onclick="startMiniGame(10)" class="text-left p-2 rounded-2xl bg-fuchsia-50 border border-fuchsia-100 text-[11px] font-bold">10. 📖 Kuis Diary</button>
       </div>
       <div id="game-stage" class="bg-pink-50/40 rounded-2xl p-3.5 border border-pink-100 min-h-[185px] flex flex-col items-center justify-center text-center">
-        <p class="text-xs font-semibold text-gray-500">Pilih permainan di atas untuk panen 🍓 & menjinakkan hewan peliharaanmu!</p>
+        <p class="text-xs font-semibold text-gray-500">Pilih permainan di atas untuk panen 🍓 & menenangkan hewan!</p>
       </div>
     </div>
   </div>
-
-  <div id="playlist-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div id="playlist-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full max-h-[85vh] overflow-y-auto p-5 shadow-2xl border-2 border-purple-200 space-y-3">
       <div class="flex items-center justify-between border-b pb-2"><h3 class="font-bold text-purple-600 text-base">🎶 Daftar Lagu (<span id="song-count-label">0</span>)</h3><button onclick="closePlaylistModal()" class="text-gray-400 font-bold text-lg">✕</button></div>
       <div class="bg-purple-50/70 p-3 rounded-2xl space-y-2"><input type="file" id="child-song-file" accept="audio/*" multiple class="w-full text-xs bg-white p-2 rounded-xl border border-purple-200" /><button id="child-upload-song-btn" onclick="uploadMultipleSongs()" class="bg-purple-500 text-white text-xs font-bold px-4 py-2 rounded-xl w-full">🚀 Unggah Banyak Lagu</button></div>
@@ -300,6 +297,7 @@
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let seaPin = localStorage.getItem('diary_sea_pin') || '0000', guardianPin = '1234';
+    function isAppLocked() { return !document.getElementById('lock-screen').classList.contains('hidden'); }
     function checkUnlockPin() {
       const val = document.getElementById('lock-pin-input').value.trim();
       if (val === seaPin || val === guardianPin) { document.getElementById('lock-screen').classList.add('hidden'); document.getElementById('lock-pin-input').value = ''; }
@@ -324,10 +322,7 @@
       const btn = document.getElementById('checkin-btn');
       btn.textContent = lastDate === getTodayKey() ? '✅ Sudah Check-In' : '✅ Check-In';
       btn.classList.toggle('opacity-60', lastDate === getTodayKey());
-      document.getElementById('streak-dots').innerHTML = [1,2,3,4,5,6,7].map(day => {
-        const done = day <= streak;
-        return `<div class="py-1.5 rounded-xl border text-[10px] font-bold ${done ? 'accent-btn text-white border-transparent' : 'bg-white/80 text-gray-500 border-pink-100'}">${done ? '🍓' : (day === 7 ? '🎁' : 'H'+day)}</div>`;
-      }).join('');
+      document.getElementById('streak-dots').innerHTML = [1,2,3,4,5,6,7].map(day => `<div class="py-1.5 rounded-xl border text-[10px] font-bold ${day <= streak ? 'accent-btn text-white border-transparent' : 'bg-white/80 text-gray-500 border-pink-100'}">${day <= streak ? '🍓' : (day === 7 ? '🎁' : 'H'+day)}</div>`).join('');
     }
     function doDailyCheckin() {
       const today = getTodayKey(), yesterday = getYesterdayKey(), lastDate = localStorage.getItem('diary_checkin_date') || '';
@@ -365,8 +360,7 @@
         document.body.appendChild(p); setTimeout(() => p.remove(), 950);
       }
     });
-
-    const themeList = ['', 'theme-lilac', 'theme-mint', 'theme-peach'];
+          const themeList = ['', 'theme-lilac', 'theme-mint', 'theme-peach'];
     let autoThemeTimer = null;
     function setTheme(t, keepAuto = false) {
       document.body.className = t; localStorage.setItem('diary_theme', t); updateLockscreenArtwork();
@@ -377,125 +371,231 @@
       else { localStorage.setItem('diary_auto_theme', 'on'); document.getElementById('auto-theme-btn').classList.add('animate-spin'); let idx = themeList.indexOf(document.body.className); autoThemeTimer = setInterval(() => { idx = (idx + 1) % themeList.length; setTheme(themeList[idx], true); }, 7000); }
     }
 
-    const pets = [
-      { id: 'mochi', icon: '🐱', name: 'Mochi', trait: '💖 Penurut', need: 0, speed: 1.2, wildQuotes: ['Meow~ 💖'], tameQuotes: ['Sayang kamu! 💕', 'Lagu ini enak~ 🎵', 'Mochi senang! ✨'] },
-      { id: 'boba', icon: '🐰', name: 'Boba', trait: '🫣 Pemalu', need: 5, speed: 2.3, wildQuotes: ['Jangan dekat-dekat! 🫣', 'Aku masih takut... 🐰', 'Kasih 🍓 dong...'], tameQuotes: ['Yeay kita temanan! 🥕', 'Boba suka dielus 💖', 'Lompat-lompat! ✨'] },
-      { id: 'pudding', icon: '🐶', name: 'Pudding', trait: '😜 Bandel', need: 8, speed: 2.8, wildQuotes: ['Wlee! Nggak mau nurut! 😜', 'Aku mau lari terus! 🐾', 'Beri 🍓 baru aku baik!'], tameQuotes: ['Guk! Pudding patuh! 🐶', 'Siap jaga Sea! 💖', 'Pintar kan aku? 🌟'] },
-      { id: 'rex', icon: '🐉', name: 'Rex', trait: '😤 Galak', need: 12, speed: 1.8, wildQuotes: ['GRRR! Jangan sentuh! 😤', 'Aku galak lho! 🔥', 'Kasih 🍓 kalau berani!'], tameQuotes: ['Rex lindungi kamu! 👑', 'Kamu pawang hebat! 💖', 'Naga jinak siap! ✨'] }
+    // Background Laut Lumba-Lumba + Percikan Air
+    const oceanCanvas = document.getElementById('ocean-bg-canvas'), oCtx = oceanCanvas.getContext('2d');
+    let oceanEnabled = localStorage.getItem('diary_ocean') !== 'off', wavePhase = 0, splashes = [];
+    const dolphins = [
+      { x: 60, y: 0.72, vx: 1.5, dir: 1, jumpT: 0, jumping: false, nextJump: 120 },
+      { x: 240, y: 0.84, vx: -1.3, dir: -1, jumpT: 0, jumping: false, nextJump: 220 }
     ];
-    let petIdx = parseInt(localStorage.getItem('diary_pet_idx') || '0', 10);
-    let petFood = parseInt(localStorage.getItem('diary_pet_food') ?? '3', 10);
-    let petFedMap = JSON.parse(localStorage.getItem('diary_pet_fed_map') || '{"mochi":0,"boba":0,"pudding":0,"rex":0}');
-    let roamEnabled = localStorage.getItem('diary_pet_roam') !== 'off';
-
-    function updateFoodUI() { document.getElementById('food-count').textContent = petFood; const hb = document.getElementById('hub-food-badge'); if (hb) hb.textContent = petFood; localStorage.setItem('diary_pet_food', petFood); }
-    function addPetFood(amount, reason) { petFood += amount; updateFoodUI(); document.getElementById('pet-status').textContent = `+${amount} 🍓 dari ${reason}!`; }
-    function isPetTamed(p) { return p.need === 0 || (petFedMap[p.id] || 0) >= p.need; }
-    function renderPet() {
-      const p = pets[petIdx % pets.length], fed = petFedMap[p.id] || 0, pct = p.need === 0 ? 100 : Math.min(100, Math.round((fed / p.need) * 100)), tamed = isPetTamed(p);
-      document.getElementById('pet-avatar').textContent = p.icon; document.getElementById('roaming-pet-btn').textContent = p.icon;
-      document.getElementById('pet-name').textContent = p.name; document.getElementById('pet-trait-badge').textContent = tamed ? '👑 Jinak' : p.trait;
-      document.getElementById('tame-label').textContent = tamed ? '100% Jinak 💖' : `${pct}% (${fed}/${p.need} 🍓)`;
-      document.getElementById('tame-count-text').textContent = tamed ? 'Sahabat Sejati' : 'Butuh diberi makan 🍓';
-      document.getElementById('tame-bar').style.width = pct + '%';
-      document.getElementById('roam-toggle-btn').textContent = roamEnabled ? '🐾 Jalan: ON' : '🐾 Jalan: OFF';
-      document.getElementById('roaming-pet-wrap').classList.toggle('hidden', !roamEnabled);
-      updateFoodUI();
-    }
-    function cyclePetType() {
-      petIdx = (petIdx + 1) % pets.length; localStorage.setItem('diary_pet_idx', petIdx);
-      const p = pets[petIdx];
-      document.getElementById('pet-status').textContent = isPetTamed(p) ? `${p.name} sudah jinak! 💖` : `${p.name} (${p.trait}) butuh ${p.need} 🍓 untuk jinak!`;
-      renderPet();
-    }
-    function petAction(type) {
-      const p = pets[petIdx % pets.length], av = document.getElementById('pet-avatar'), st = document.getElementById('pet-status'), tamed = isPetTamed(p);
-      if (type === 'feed') {
-        if (petFood <= 0) { st.textContent = 'Makanan habis! Check-in/nulis/game dulu 🥺'; return; }
-        petFood--; petFedMap[p.id] = (petFedMap[p.id] || 0) + 1; localStorage.setItem('diary_pet_fed_map', JSON.stringify(petFedMap));
-        if (!tamed && isPetTamed(p)) { if (window.confetti) confetti({ particleCount: 70, spread: 70, origin: { y: 0.6 } }); st.textContent = `YEAY! ${p.name} BERHASIL DIJINAKKAN! 👑💖`; showRoamBubble('Aku sekarang sahabatmu! 💖'); }
-        else { st.textContent = tamed ? `${p.name}: Nyam nyam! Enak banget 🍓` : `${p.name} makan 🍓... mulai jinak!`; showRoamBubble('Nyam nyam 🍓✨'); }
-        renderPet();
-      } else {
-        if (!tamed) { av.classList.remove('pet-angry'); void av.offsetWidth; av.classList.add('pet-angry'); const msg = p.wildQuotes[Math.floor(Math.random() * p.wildQuotes.length)]; st.textContent = `${p.name} menolak dielus: "${msg}"`; showRoamBubble(msg); }
-        else { const msg = p.tameQuotes[Math.floor(Math.random() * p.tameQuotes.length)]; st.textContent = `${p.name}: ${msg}`; showRoamBubble(msg); }
+    function resizeOcean() { oceanCanvas.width = window.innerWidth; oceanCanvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeOcean); resizeOcean();
+    function toggleOceanLayer() { oceanEnabled = !oceanEnabled; localStorage.setItem('diary_ocean', oceanEnabled ? 'on' : 'off'); document.getElementById('ocean-toggle-btn').classList.toggle('opacity-40', !oceanEnabled); }
+    function spawnSplash(x, y, count = 14) {
+      for (let i = 0; i < count; i++) {
+        const ang = -Math.PI * Math.random(), spd = 1.5 + Math.random() * 4.2;
+        splashes.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.5, r: 2.5 + Math.random() * 3.5, life: 36 });
       }
     }
-
-    let roamX = 30, roamDir = 1;
-    function togglePetRoam() { roamEnabled = !roamEnabled; localStorage.setItem('diary_pet_roam', roamEnabled ? 'on' : 'off'); renderPet(); }
-    function showRoamBubble(text) { const b = document.getElementById('roaming-bubble'); b.textContent = text; b.classList.remove('hidden'); setTimeout(() => b.classList.add('hidden'), 2600); }
-    function tapRoamingPet() { petAction('love'); }
+    function drawDolphin(d, waterY) {
+      let py = waterY + (d.y - 0.75) * 140, pitch = 0;
+      if (d.jumping) {
+        d.jumpT += 0.045;
+        py = waterY - Math.sin(d.jumpT * Math.PI) * 105;
+        pitch = Math.cos(d.jumpT * Math.PI) * -0.75;
+        if (d.jumpT >= 1) { d.jumping = false; d.jumpT = 0; spawnSplash(d.x, waterY, 18); }
+      }
+      oCtx.save(); oCtx.translate(d.x, py); oCtx.scale(d.dir, 1); oCtx.rotate(pitch);
+      oCtx.fillStyle = 'rgba(125, 211, 252, 0.55)';
+      oCtx.beginPath(); oCtx.ellipse(0, 0, 26, 11, 0, 0, Math.PI * 2); oCtx.fill();
+      oCtx.beginPath(); oCtx.moveTo(-22, 0); oCtx.lineTo(-34, -10); oCtx.lineTo(-30, 0); oCtx.lineTo(-34, 10); oCtx.closePath(); oCtx.fill();
+      oCtx.beginPath(); oCtx.moveTo(-2, -9); oCtx.quadraticCurveTo(4, -21, 10, -9); oCtx.fill();
+      oCtx.beginPath(); oCtx.moveTo(4, 8); oCtx.lineTo(-4, 17); oCtx.lineTo(10, 9); oCtx.fill();
+      oCtx.fillStyle = 'rgba(255,255,255,0.85)'; oCtx.beginPath(); oCtx.arc(14, -2, 2.2, 0, Math.PI * 2); oCtx.fill();
+      oCtx.restore();
+    }
     setInterval(() => {
-      if (!roamEnabled) return;
-      const p = pets[petIdx % pets.length], maxW = Math.min(window.innerWidth - 65, 440);
-      roamX += roamDir * p.speed * 4;
-      if (roamX >= maxW) { roamX = maxW; roamDir = -1; }
-      if (roamX <= 12) { roamX = 12; roamDir = 1; }
-      document.getElementById('roaming-pet-wrap').style.left = roamX + 'px';
-      document.getElementById('roaming-pet-btn').style.transform = roamDir === -1 ? 'scaleX(-1)' : 'scaleX(1)';
-      if (Math.random() < 0.06) { const pool = isPetTamed(p) ? p.tameQuotes : p.wildQuotes; showRoamBubble(pool[Math.floor(Math.random() * pool.length)]); }
-    }, 180);
+      oCtx.clearRect(0, 0, oceanCanvas.width, oceanCanvas.height);
+      if (!oceanEnabled) return;
+      wavePhase += 0.035;
+      const waterY = oceanCanvas.height * 0.74;
+      dolphins.forEach(d => {
+        d.x += d.vx;
+        if (d.x > oceanCanvas.width + 40) { d.x = -40; d.dir = 1; d.vx = Math.abs(d.vx); }
+        if (d.x < -40) { d.x = oceanCanvas.width + 40; d.dir = -1; d.vx = -Math.abs(d.vx); }
+        if (!d.jumping && --d.nextJump <= 0) { d.jumping = true; d.jumpT = 0; d.nextJump = 180 + Math.floor(Math.random() * 180); spawnSplash(d.x, waterY, 12); }
+        drawDolphin(d, waterY);
+      });
+      oCtx.fillStyle = 'rgba(186, 230, 253, 0.34)';
+      oCtx.beginPath(); oCtx.moveTo(0, oceanCanvas.height);
+      for (let x = 0; x <= oceanCanvas.width + 20; x += 20) oCtx.lineTo(x, waterY + Math.sin(x * 0.02 + wavePhase) * 8);
+      oCtx.lineTo(oceanCanvas.width, oceanCanvas.height); oCtx.closePath(); oCtx.fill();
+      for (let i = splashes.length - 1; i >= 0; i--) {
+        const s = splashes[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.18; s.life--;
+        oCtx.fillStyle = `rgba(255, 255, 255, ${Math.max(0, s.life / 36)})`;
+        oCtx.beginPath(); oCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); oCtx.fill();
+        if (s.life <= 0) splashes.splice(i, 1);
+      }
+    }, 33);
+          // 3 Hewan Berkeliaran Bertangan-Kaki/Sayap (Monyet Lincah, Gemoy Bersayap, Tupai Terbang)
+    const wildPets = [
+      { id: 'monkey', name: 'Monyet Lincah', short: '🐒 Monyet', need: 4, speed: 3.1, x: 50, y: 180, vx: 2.6, vy: 1.5, dir: 1, prankCd: 90,
+        wildSay: ['Haha! Tangkap aku! 🐒', 'Pinjam dulu 🍓-nya!', 'Usil dikit ah~ 😜'], calmSay: ['Oke aku anteng 🍌', 'Jangan sedih ya 🥺💖', 'Aku temani ngetik!'] },
+      { id: 'wingpuffy', name: 'Gemoy Bersayap', short: '🪽 Gemoy', need: 5, speed: 2.3, x: 180, y: 260, vx: -2.0, vy: 1.6, dir: -1, prankCd: 120,
+        wildSay: ['Wusshh! Terbang! 🪽', 'Klik aku kalau kena!', 'Lagi iseng nih ✨'], calmSay: ['Mengepak pelan~ 🕊️', 'Tenang ya sayang 💖', 'Di sini buatmu ✨'] },
+      { id: 'flysquirrel', name: 'Tupai Terbang', short: '🐿️ Tupai', need: 6, speed: 4.3, x: 120, y: 360, vx: 3.8, vy: 2.4, dir: 1, prankCd: 75,
+        wildSay: ['Zzztt! Gesit banget! 🐿️', 'Meleset tuh! Wlee!', 'Susah kena kan? 😜'], calmSay: ['Meluncur pelan~ 🍃', 'Peluk hangat ya 🥺', 'Aku jaga di sini 💖'] }
+    ];
+    let selectedPetIdx = 0, aimingFood = false, isTypingDiary = false, isSadMood = false;
+    let petFood = parseInt(localStorage.getItem('diary_pet_food') ?? '3', 10);
+    let petFedMap = JSON.parse(localStorage.getItem('diary_pet_fed_map') || '{"monkey":0,"wingpuffy":0,"flysquirrel":0}');
+
+    function isCalmState() { return isTypingDiary || isSadMood; }
+    function isPetCalm(p) { return (petFedMap[p.id] || 0) >= p.need || isCalmState(); }
+    function updateFoodUI() { document.getElementById('food-count').textContent = petFood; const hb = document.getElementById('hub-food-badge'); if (hb) hb.textContent = petFood; localStorage.setItem('diary_pet_food', petFood); }
+    function addPetFood(amount, reason) { petFood += amount; updateFoodUI(); document.getElementById('pet-status').textContent = `+${amount} 🍓 dari ${reason}!`; }
+
+    function renderCharacterSvg(p, calm) {
+      if (p.id === 'monkey') {
+        return `<svg width="56" height="56" viewBox="0 0 64 64" class="drop-shadow">
+          <path d="M44 40 Q58 34 54 22" fill="none" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+          <g class="limb-a"><line x1="22" y1="36" x2="14" y2="52" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="54" r="4" fill="#fcd34d"/></g>
+          <g class="limb-b"><line x1="40" y1="36" x2="48" y2="52" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="54" r="4" fill="#fcd34d"/></g>
+          <g class="limb-b"><line x1="20" y1="26" x2="8" y2="34" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/><circle cx="7" cy="35" r="3.5" fill="#fcd34d"/></g>
+          <g class="limb-a"><line x1="42" y1="26" x2="54" y2="20" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/><circle cx="55" cy="19" r="3.5" fill="#fcd34d"/></g>
+          <ellipse cx="31" cy="34" rx="12" ry="13" fill="#92400e"/><ellipse cx="31" cy="35" rx="8" ry="9" fill="#fde68a"/>
+          <circle cx="17" cy="18" r="6" fill="#92400e"/><circle cx="45" cy="18" r="6" fill="#92400e"/>
+          <circle cx="31" cy="18" r="13" fill="#92400e"/><ellipse cx="31" cy="21" rx="9" ry="7" fill="#fde68a"/>
+          <circle cx="27" cy="17" r="2.2" fill="#1f2937"/><circle cx="35" cy="17" r="2.2" fill="#1f2937"/>
+          <path d="${calm ? 'M27 24 Q31 27 35 24' : 'M26 23 Q31 29 36 23'}" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (p.id === 'wingpuffy') {
+        return `<svg width="58" height="56" viewBox="0 0 64 64" class="drop-shadow">
+          <g class="wing-flap"><ellipse cx="14" cy="28" rx="12" ry="6" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.5"/></g>
+          <g class="wing-flap"><ellipse cx="50" cy="28" rx="12" ry="6" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.5"/></g>
+          <g class="limb-a"><line x1="25" y1="44" x2="22" y2="56" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/></g>
+          <g class="limb-b"><line x1="39" y1="44" x2="42" y2="56" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/></g>
+          <g class="limb-b"><line x1="19" y1="32" x2="11" y2="38" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/></g>
+          <g class="limb-a"><line x1="45" y1="32" x2="53" y2="38" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/></g>
+          <circle cx="32" cy="31" r="16" fill="#fff1f2" stroke="#f9a8d4" stroke-width="2"/>
+          <circle cx="26" cy="29" r="2.4" fill="#4a3b47"/><circle cx="38" cy="29" r="2.4" fill="#4a3b47"/>
+          <circle cx="22" cy="33" r="3" fill="#fda4af" opacity="0.7"/><circle cx="42" cy="33" r="3" fill="#fda4af" opacity="0.7"/>
+          <path d="M29 35 Q32 38 35 35" fill="none" stroke="#db2777" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      }
+      return `<svg width="62" height="56" viewBox="0 0 68 64" class="drop-shadow">
+        <path d="M18 32 Q34 22 50 32 Q34 46 18 32 Z" fill="#fed7aa" stroke="#fb923c" stroke-width="1.5"/>
+        <path d="M18 34 Q4 26 8 42 Q12 48 20 38 Z" fill="#c2410c"/>
+        <g class="limb-a"><line x1="23" y1="38" x2="17" y2="52" stroke="#9a3412" stroke-width="4" stroke-linecap="round"/></g>
+        <g class="limb-b"><line x1="43" y1="38" x2="49" y2="52" stroke="#9a3412" stroke-width="4" stroke-linecap="round"/></g>
+        <g class="limb-b"><line x1="25" y1="28" x2="16" y2="20" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/></g>
+        <g class="limb-a"><line x1="43" y1="28" x2="52" y2="20" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/></g>
+        <circle cx="36" cy="24" r="11" fill="#ea580c"/><circle cx="38" cy="26" r="7" fill="#ffedd5"/>
+        <circle cx="39" cy="22" r="2.2" fill="#1f2937"/><circle cx="46" cy="23" r="2" fill="#4a3b47"/>
+      </svg>`;
+    }
+          function buildRoamingArena() {
+      const arena = document.getElementById('roaming-arena');
+      arena.innerHTML = wildPets.map((p, i) => `
+        <div id="wpet-wrap-${i}" style="left:${p.x}px;top:${p.y}px;" class="absolute pointer-events-auto select-none cursor-pointer transition-transform duration-150" onclick="hitWildPet(${i},event)">
+          <div id="wpet-bub-${i}" class="hidden mb-0.5 bg-white/95 border border-pink-200 text-gray-700 text-[9px] font-bold px-2 py-0.5 rounded-xl shadow whitespace-nowrap text-center"></div>
+          <div id="wpet-body-${i}">${renderCharacterSvg(p, false)}</div>
+        </div>`).join('');
+      renderPetPanel();
+    }
+    function renderPetPanel() {
+      const p = wildPets[selectedPetIdx], fed = petFedMap[p.id] || 0, calm = isPetCalm(p);
+      const pct = calm ? 100 : Math.min(100, Math.round((fed / p.need) * 100));
+      document.getElementById('pet-roster-pills').innerHTML = wildPets.map((item, idx) => `<button onclick="selectedPetIdx=${idx};renderPetPanel();" class="py-1.5 px-2 rounded-xl text-[10px] font-bold border truncate ${idx === selectedPetIdx ? 'accent-btn text-white border-transparent' : 'bg-white/80 text-gray-600 border-pink-100'}">${item.short} (${isPetCalm(item) ? '💖' : (petFedMap[item.id]||0)+'/'+item.need})</button>`).join('');
+      document.getElementById('selected-pet-title').textContent = p.name;
+      document.getElementById('tame-label').textContent = calm ? (isCalmState() ? 'Tenang 🥺💖' : '100% Jinak 💖') : `${pct}% (${fed}/${p.need} 🍓)`;
+      document.getElementById('tame-bar').style.width = pct + '%';
+      document.getElementById('calm-mode-badge').textContent = isCalmState() ? '🥺 Mode Tenang' : (calm ? '💖 Jinak' : '⚡ Aktif Mengganggu');
+      const armBtn = document.getElementById('arm-food-btn');
+      armBtn.classList.toggle('ring-2', aimingFood); armBtn.classList.toggle('ring-amber-500', aimingFood);
+      updateFoodUI();
+    }
+    function armFoodMode() {
+      if (isAppLocked()) return;
+      if (petFood <= 0) { document.getElementById('pet-status').textContent = 'Stok 🍓 habis! Check-in, nulis, atau main game dulu ya'; return; }
+      aimingFood = !aimingFood;
+      document.body.classList.toggle('aiming-food', aimingFood);
+      document.getElementById('pet-status').textContent = aimingFood ? `🎯 Bidik & klik tepat ke badan ${wildPets[selectedPetIdx].name}!` : 'Bidik makanan dibatalkan.';
+      renderPetPanel();
+    }
+    function showPetBubble(i, msg) { const b = document.getElementById('wpet-bub-' + i); if (!b) return; b.textContent = msg; b.classList.remove('hidden'); setTimeout(() => b.classList.add('hidden'), 2400); }
+    function hitWildPet(i, ev) {
+      ev.stopPropagation(); if (isAppLocked()) return;
+      const p = wildPets[i];
+      if (!aimingFood) {
+        selectedPetIdx = i;
+        const pool = isPetCalm(p) ? p.calmSay : p.wildSay;
+        const msg = pool[Math.floor(Math.random() * pool.length)];
+        showPetBubble(i, msg); document.getElementById('pet-status').textContent = `${p.name}: "${msg}"`;
+        p.vx = -p.vx * 1.15; p.vy = -p.vy * 1.15; renderPetPanel(); return;
+      }
+      if (petFood <= 0) { aimingFood = false; document.body.classList.remove('aiming-food'); renderPetPanel(); return; }
+      petFood--; aimingFood = false; document.body.classList.remove('aiming-food');
+      petFedMap[p.id] = (petFedMap[p.id] || 0) + 1;
+      localStorage.setItem('diary_pet_fed_map', JSON.stringify(petFedMap));
+      if (window.confetti) confetti({ particleCount: 30, spread: 55, origin: { x: ev.clientX / window.innerWidth, y: ev.clientY / window.innerHeight } });
+      showPetBubble(i, 'Kena! Nyam 🍓💖');
+      document.getElementById('pet-status').textContent = `🎯 Kena! ${p.name} makan 🍓 (${petFedMap[p.id]}/${p.need})!`;
+      renderPetPanel();
+    }
+    document.addEventListener('pointerdown', (e) => {
+      if (!aimingFood || isAppLocked() || e.target.closest('#arm-food-btn')) return;
+      aimingFood = false; document.body.classList.remove('aiming-food');
+      const p = wildPets[selectedPetIdx];
+      p.vx = (Math.random() > 0.5 ? 1 : -1) * (p.speed * 1.35);
+      p.vy = (Math.random() > 0.5 ? 1 : -1) * (p.speed * 1.1);
+      document.getElementById('pet-status').textContent = `💨 Meleset! Kliknya belum kena ${p.name}!`;
+      renderPetPanel();
+    });
+
+    function triggerPrank(i, p) {
+      if (isAppLocked() || isCalmState() || isPetCalm(p)) return;
+      const msg = p.wildSay[Math.floor(Math.random() * p.wildSay.length)];
+      showPetBubble(i, msg);
+      if (!document.getElementById('game-hub-modal').classList.contains('hidden')) {
+        const gc = document.getElementById('game-hub-card'); gc.classList.add('wild-shake'); setTimeout(() => gc.classList.remove('wild-shake'), 600);
+      } else if (songsList.length && Math.random() < 0.45) {
+        const md = document.getElementById('music-dock'); md.classList.add('wild-shake'); setTimeout(() => md.classList.remove('wild-shake'), 600);
+        if (!audioEl.paused && songsList.length > 1) nextSong();
+      }
+    }
+    setInterval(() => {
+      if (isAppLocked()) return;
+      const calmAll = isCalmState(), maxX = Math.max(40, window.innerWidth - 72), maxY = Math.max(90, window.innerHeight - 135);
+      wildPets.forEach((p, i) => {
+        const spdMul = calmAll ? 0.25 : (isPetCalm(p) ? 0.55 : 1.0);
+        p.x += p.vx * spdMul * 2.2; p.y += p.vy * spdMul * 2.2;
+        if (p.x >= maxX) { p.x = maxX; p.vx = -Math.abs(p.vx); }
+        if (p.x <= 8) { p.x = 8; p.vx = Math.abs(p.vx); }
+        if (p.y >= maxY) { p.y = maxY; p.vy = -Math.abs(p.vy); }
+        if (p.y <= 68) { p.y = 68; p.vy = Math.abs(p.vy); }
+        if (Math.random() < 0.04) { p.vx += (Math.random() - 0.5) * 1.8; p.vy += (Math.random() - 0.5) * 1.8; }
+        p.dir = p.vx >= 0 ? 1 : -1;
+        const wrap = document.getElementById('wpet-wrap-' + i), bodyEl = document.getElementById('wpet-body-' + i);
+        if (wrap && bodyEl) { wrap.style.left = p.x + 'px'; wrap.style.top = p.y + 'px'; bodyEl.innerHTML = renderCharacterSvg(p, isPetCalm(p)); bodyEl.style.transform = `scaleX(${p.dir})`; }
+        if (!calmAll && --p.prankCd <= 0) { p.prankCd = 85 + Math.floor(Math.random() * 90); triggerPrank(i, p); }
+      });
+    }, 60);
           function openGameHub() { updateFoodUI(); document.getElementById('game-hub-modal').classList.remove('hidden'); }
     function closeGameHub() { document.getElementById('game-hub-modal').classList.add('hidden'); }
     function winGameRound(name) { addPetFood(1, name); if (window.confetti) confetti({ particleCount: 35, spread: 50, origin: { y: 0.6 } }); document.getElementById('game-stage').innerHTML = `<div class="space-y-2"><div class="text-4xl">🎉🍓</div><p class="text-sm font-bold accent-text">Hebat! Ingatanmu Tajam!</p><p class="text-xs text-gray-600">Dapat <b>+1 Makanan 🍓</b></p></div>`; }
     let gState = {};
     function startMiniGame(num) {
       const stage = document.getElementById('game-stage');
-      if (num === 1) {
-        const items = ['🍓','🐱','🌸','⭐','🍓','🐱','🌸','⭐'].sort(() => Math.random() - 0.5); gState = { items, open: [], matched: 0 };
-        stage.innerHTML = `<p class="text-[11px] font-bold mb-2">Temukan 4 Pasang Kartu!</p><div class="grid grid-cols-4 gap-2">${items.map((_, i) => `<button id="mc-${i}" onclick="flipMc(${i})" class="w-12 h-12 rounded-xl bg-white border border-pink-200 text-xl font-bold">❓</button>`).join('')}</div>`;
-      } else if (num === 2) {
-        const cols = ['bg-pink-400','bg-purple-400','bg-emerald-400','bg-amber-400'], seq = [0,1,2,3].map(() => Math.floor(Math.random()*4)); gState = { seq, step: 0, locked: true };
-        stage.innerHTML = `<p id="sim-msg" class="text-xs font-bold mb-2">Perhatikan urutan lampu...</p><div class="grid grid-cols-2 gap-2.5">${cols.map((c, i) => `<button id="sim-${i}" onclick="pressSim(${i})" class="w-16 h-16 rounded-2xl ${c} opacity-40 transition"></button>`).join('')}</div>`;
-        seq.forEach((cIdx, t) => setTimeout(() => { const b = document.getElementById('sim-'+cIdx); if(!b) return; b.classList.remove('opacity-40'); playTouchChime(440 + cIdx*110); setTimeout(() => b.classList.add('opacity-40'), 450); if (t === seq.length - 1) setTimeout(() => { gState.locked = false; const m = document.getElementById('sim-msg'); if(m) m.textContent = 'Ulangi urutannya!'; }, 550); }, (t + 1) * 750));
-      } else if (num === 3) {
-        const code = String(Math.floor(10000 + Math.random() * 90000));
-        stage.innerHTML = `<p class="text-xs font-bold mb-1">Ingat 5 angka ini (3 detik):</p><div id="fn-disp" class="text-3xl font-bold tracking-widest accent-text my-3">${code}</div>`;
-        setTimeout(() => { if (!document.getElementById('fn-disp')) return; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketik 5 angka tadi:</p><input id="fn-inp" type="number" class="w-36 text-center text-lg rounded-xl border py-1 mb-2" /><button onclick="if(document.getElementById('fn-inp').value==='${code}')winGameRound('Angka Kilat');else alert('Coba lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`; }, 3000);
-      } else if (num === 4) {
-        const pool = ['🍓','🍰','🥛','🍎','🍪','🥕','🍌','🧁'], want = [...pool].sort(() => Math.random()-0.5).slice(0,3); gState = { want, picked: [] };
-        stage.innerHTML = `<p class="text-xs font-bold mb-2">Pesanan hewan (3.5 detik):</p><div class="text-3xl space-x-3 my-2">${want.join(' ')}</div>`;
-        setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Pilih 3 pesanan tadi:</p><div class="grid grid-cols-4 gap-2">${pool.map(ic => `<button onclick="pickShop(this,'${ic}')" class="p-2 bg-white rounded-xl border text-2xl">${ic}</button>`).join('')}</div>`; }, 3500);
-      } else if (num === 5) {
-        const base = ['🌸','🦋','⭐','🎀','🍓','🐱'], chIdx = Math.floor(Math.random()*6), changed = [...base]; changed[chIdx] = '🦄';
-        stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat posisi 6 gambar ini:</p><div class="grid grid-cols-3 gap-2 text-2xl">${base.map(x => `<div class="bg-white p-2 rounded-xl border">${x}</div>`).join('')}</div>`;
-        setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk yang baru berubah!</p><div class="grid grid-cols-3 gap-2 text-2xl">${changed.map((x, i) => `<button onclick="if(${i}===${chIdx})winGameRound('Tebak Perubahan');else alert('Bukan itu!');" class="bg-white p-2 rounded-xl border">${x}</button>`).join('')}</div>`; }, 3500);
-      } else if (num === 6) {
-        const seq = ['🌸','🦋','⭐','🍓'].sort(() => Math.random()-0.5); gState = { rev: [...seq].reverse(), idx: 0 };
-        stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat urutan ini:</p><div class="text-2xl space-x-2 my-2">${seq.join(' ➔ ')}</div>`;
-        setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Tekan dari BELAKANG ke DEPAN:</p><div class="flex gap-2">${['🌸','🦋','⭐','🍓'].map(ic => `<button onclick="pressRev(this,'${ic}')" class="p-3 bg-white rounded-xl border text-2xl">${ic}</button>`).join('')}</div>`; }, 3000);
-      } else if (num === 7) {
-        const lit = [0,1,2,3,4,5,6,7,8].sort(() => Math.random()-0.5).slice(0,3); gState = { lit, found: [] };
-        stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat 3 kotak pink:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<div class="w-11 h-11 rounded-xl border ${lit.includes(i)?'bg-pink-400':'bg-white'}"></div>`).join('')}</div>`;
-        setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk 3 kotak tadi:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<button onclick="tapGrid(this,${i})" class="w-11 h-11 rounded-xl border bg-white"></button>`).join('')}</div>`; }, 2800);
-      } else if (num === 8) {
-        const words = ['BAHAGIA','PELANGI','BINTANG','TERSENYUM','SEMANGAT'], w = words[Math.floor(Math.random()*words.length)];
-        stage.innerHTML = `<p class="text-xs font-bold mb-1">Ingat kata ini:</p><div class="text-2xl font-bold accent-text my-3">${w}</div>`;
-        setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketik kata tadi:</p><input id="wr-inp" class="w-40 text-center uppercase text-sm font-bold rounded-xl border py-1.5 mb-2" /><button onclick="if(document.getElementById('wr-inp').value.trim().toUpperCase()==='${w}')winGameRound('Kata Rahasia');else alert('Coba lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`; }, 2500);
-      } else if (num === 9) {
-        const a = Math.floor(3 + Math.random()*9), b = Math.floor(2 + Math.random()*8);
-        stage.innerHTML = `<p class="text-xs font-bold">Angka pertama:</p><div class="text-4xl font-bold accent-text my-3">${a}</div>`;
-        setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ditambah <b>${b}</b> jadi berapa?</p><input id="mt-inp" type="number" class="w-28 text-center text-lg rounded-xl border py-1 mb-2" /><button onclick="if(parseInt(document.getElementById('mt-inp').value)===${a+b})winGameRound('Hitung Ingat');else alert('Belum tepat!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Jawab</button>`; }, 2200);
-      } else if (num === 10) {
-        if (!allDiaries.length) { stage.innerHTML = `<p class="text-xs text-gray-500">Tulis 1 diary dulu supaya kuis kenangan muncul! 💖</p>`; return; }
-        const pick = allDiaries[Math.floor(Math.random()*allDiaries.length)], dStr = new Date(pick.created_at).toLocaleDateString('id-ID', { day:'numeric', month:'short' });
-        const moods = ['Senang 😊','Semangat ✨','Biasa Aja 😌','Lelah 😴','Sedih 🥺'];
-        stage.innerHTML = `<p class="text-xs font-bold mb-1">Pada <b>${dStr}</b> ("${escapeHtml((pick.content||'Kenangan foto').slice(0,26))}..."), perasaanmu saat itu?</p><div class="grid grid-cols-2 gap-1.5 mt-2 w-full">${moods.map(m => `<button onclick="if('${m}'==='${pick.mood}')winGameRound('Kuis Diary');else alert('Ingat lagi yuk!');" class="p-2 bg-white rounded-xl border text-[11px] font-bold">${m}</button>`).join('')}</div>`;
-      }
+      if (num === 1) { const items = ['🍓','🐒','🌸','⭐','🍓','🐒','🌸','⭐'].sort(() => Math.random() - 0.5); gState = { items, open: [], matched: 0 }; stage.innerHTML = `<p class="text-[11px] font-bold mb-2">Temukan 4 Pasang Kartu!</p><div class="grid grid-cols-4 gap-2">${items.map((_, i) => `<button id="mc-${i}" onclick="flipMc(${i})" class="w-12 h-12 rounded-xl bg-white border border-pink-200 text-xl font-bold">❓</button>`).join('')}</div>`; }
+      else if (num === 2) { const cols = ['bg-pink-400','bg-purple-400','bg-emerald-400','bg-amber-400'], seq = [0,1,2,3].map(() => Math.floor(Math.random()*4)); gState = { seq, step: 0, locked: true }; stage.innerHTML = `<p id="sim-msg" class="text-xs font-bold mb-2">Perhatikan urutan lampu...</p><div class="grid grid-cols-2 gap-2.5">${cols.map((c, i) => `<button id="sim-${i}" onclick="pressSim(${i})" class="w-16 h-16 rounded-2xl ${c} opacity-40 transition"></button>`).join('')}</div>`; seq.forEach((cIdx, t) => setTimeout(() => { const b = document.getElementById('sim-'+cIdx); if(!b) return; b.classList.remove('opacity-40'); playTouchChime(440 + cIdx*110); setTimeout(() => b.classList.add('opacity-40'), 450); if (t === seq.length - 1) setTimeout(() => { gState.locked = false; const m = document.getElementById('sim-msg'); if(m) m.textContent = 'Ulangi urutannya!'; }, 550); }, (t + 1) * 750)); }
+      else if (num === 3) { const code = String(Math.floor(10000 + Math.random() * 90000)); stage.innerHTML = `<p class="text-xs font-bold mb-1">Ingat 5 angka ini (3 detik):</p><div id="fn-disp" class="text-3xl font-bold tracking-widest accent-text my-3">${code}</div>`; setTimeout(() => { if (!document.getElementById('fn-disp')) return; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketik 5 angka tadi:</p><input id="fn-inp" type="number" class="w-36 text-center text-lg rounded-xl border py-1 mb-2" /><button onclick="if(document.getElementById('fn-inp').value==='${code}')winGameRound('Angka Kilat');else alert('Coba lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`; }, 3000); }
+      else if (num === 4) { const pool = ['🍓','🍰','🥛','🍎','🍪','🥕','🍌','🧁'], want = [...pool].sort(() => Math.random()-0.5).slice(0,3); gState = { want, picked: [] }; stage.innerHTML = `<p class="text-xs font-bold mb-2">Pesanan hewan (3.5 detik):</p><div class="text-3xl space-x-3 my-2">${want.join(' ')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Pilih 3 pesanan tadi:</p><div class="grid grid-cols-4 gap-2">${pool.map(ic => `<button onclick="pickShop(this,'${ic}')" class="p-2 bg-white rounded-xl border text-2xl">${ic}</button>`).join('')}</div>`; }, 3500); }
+      else if (num === 5) { const base = ['🌸','🦋','⭐','🎀','🍓','🐿️'], chIdx = Math.floor(Math.random()*6), changed = [...base]; changed[chIdx] = '🦄'; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat posisi 6 gambar ini:</p><div class="grid grid-cols-3 gap-2 text-2xl">${base.map(x => `<div class="bg-white p-2 rounded-xl border">${x}</div>`).join('')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk yang baru berubah!</p><div class="grid grid-cols-3 gap-2 text-2xl">${changed.map((x, i) => `<button onclick="if(${i}===${chIdx})winGameRound('Tebak Perubahan');else alert('Bukan itu!');" class="bg-white p-2 rounded-xl border">${x}</button>`).join('')}</div>`; }, 3500); }
+      else if (num === 6) { const seq = ['🌸','🦋','⭐','🍓'].sort(() => Math.random()-0.5); gState = { rev: [...seq].reverse(), idx: 0 }; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat urutan ini:</p><div class="text-2xl space-x-2 my-2">${seq.join(' ➔ ')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Tekan dari BELAKANG ke DEPAN:</p><div class="flex gap-2">${['🌸','🦋','⭐','🍓'].map(ic => `<button onclick="pressRev(this,'${ic}')" class="p-3 bg-white rounded-xl border text-2xl">${ic}</button>`).join('')}</div>`; }, 3000); }
+      else if (num === 7) { const lit = [0,1,2,3,4,5,6,7,8].sort(() => Math.random()-0.5).slice(0,3); gState = { lit, found: [] }; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat 3 kotak pink:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<div class="w-11 h-11 rounded-xl border ${lit.includes(i)?'bg-pink-400':'bg-white'}"></div>`).join('')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk 3 kotak tadi:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<button onclick="tapGrid(this,${i})" class="w-11 h-11 rounded-xl border bg-white"></button>`).join('')}</div>`; }, 2800); }
+      else if (num === 8) { const words = ['BAHAGIA','PELANGI','BINTANG','TERSENYUM','SEMANGAT'], w = words[Math.floor(Math.random()*words.length)]; stage.innerHTML = `<p class="text-xs font-bold mb-1">Ingat kata ini:</p><div class="text-2xl font-bold accent-text my-3">${w}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketik kata tadi:</p><input id="wr-inp" class="w-40 text-center uppercase text-sm font-bold rounded-xl border py-1.5 mb-2" /><button onclick="if(document.getElementById('wr-inp').value.trim().toUpperCase()==='${w}')winGameRound('Kata Rahasia');else alert('Coba lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`; }, 2500); }
+      else if (num === 9) { const a = Math.floor(3 + Math.random()*9), b = Math.floor(2 + Math.random()*8); stage.innerHTML = `<p class="text-xs font-bold">Angka pertama:</p><div class="text-4xl font-bold accent-text my-3">${a}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ditambah <b>${b}</b> jadi berapa?</p><input id="mt-inp" type="number" class="w-28 text-center text-lg rounded-xl border py-1 mb-2" /><button onclick="if(parseInt(document.getElementById('mt-inp').value)===${a+b})winGameRound('Hitung Ingat');else alert('Belum tepat!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Jawab</button>`; }, 2200); }
+      else if (num === 10) { if (!allDiaries.length) { stage.innerHTML = `<p class="text-xs text-gray-500">Tulis 1 diary dulu supaya kuis kenangan muncul! 💖</p>`; return; } const pick = allDiaries[Math.floor(Math.random()*allDiaries.length)], dStr = new Date(pick.created_at).toLocaleDateString('id-ID', { day:'numeric', month:'short' }); const moods = ['Senang 😊','Semangat ✨','Biasa Aja 😌','Lelah 😴','Sedih 🥺']; stage.innerHTML = `<p class="text-xs font-bold mb-1">Pada <b>${dStr}</b> ("${escapeHtml((pick.content||'Kenangan foto').slice(0,26))}..."), perasaanmu saat itu?</p><div class="grid grid-cols-2 gap-1.5 mt-2 w-full">${moods.map(m => `<button onclick="if('${m}'==='${pick.mood}')winGameRound('Kuis Diary');else alert('Ingat lagi yuk!');" class="p-2 bg-white rounded-xl border text-[11px] font-bold">${m}</button>`).join('')}</div>`; }
     }
     function flipMc(i) { if (gState.open.length >= 2 || gState.open.includes(i)) return; const b = document.getElementById('mc-'+i); b.textContent = gState.items[i]; gState.open.push(i); if (gState.open.length === 2) { const [a, c] = gState.open; if (gState.items[a] === gState.items[c]) { gState.matched++; gState.open = []; if (gState.matched === 4) setTimeout(() => winGameRound('Cocok Kartu'), 300); } else setTimeout(() => { document.getElementById('mc-'+a).textContent = '❓'; document.getElementById('mc-'+c).textContent = '❓'; gState.open = []; }, 650); } }
     function pressSim(i) { if (gState.locked) return; playTouchChime(440 + i*110); if (gState.seq[gState.step] === i) { gState.step++; if (gState.step === gState.seq.length) winGameRound('Simon Warna'); } else { alert('Urutan salah!'); startMiniGame(2); } }
     function pickShop(btn, ic) { if (gState.want.includes(ic) && !gState.picked.includes(ic)) { gState.picked.push(ic); btn.classList.add('bg-emerald-100'); if (gState.picked.length === 3) winGameRound('Belanja Hewan'); } else alert('Bukan itu!'); }
     function pressRev(btn, ic) { if (gState.rev[gState.idx] === ic) { btn.classList.add('bg-pink-100'); gState.idx++; if (gState.idx === 4) winGameRound('Urutan Balik'); } else { alert('Urutan terbalik salah!'); startMiniGame(6); } }
     function tapGrid(btn, i) { if (gState.lit.includes(i) && !gState.found.includes(i)) { gState.found.push(i); btn.classList.replace('bg-white','bg-pink-400'); if (gState.found.length === 3) winGameRound('Kotak Nyala'); } else alert('Bukan kotak yang menyala!'); }
-
-    let todos = JSON.parse(localStorage.getItem('diary_todos') || '[]');
-    function renderTodos() {
-      const listEl = document.getElementById('todo-list');
-      document.getElementById('todo-count').textContent = `${todos.filter(t => !t.done).length} aktif`;
-      listEl.innerHTML = !todos.length ? '<p class="text-[10px] text-gray-400 italic">Belum ada pengingat.</p>' : todos.map((t, idx) => `<div class="flex items-center justify-between bg-pink-50/70 px-2.5 py-1 rounded-lg text-[11px]"><button onclick="toggleTodo(${idx})" class="text-left flex-1 truncate ${t.done ? 'line-through text-gray-400' : 'text-gray-700 font-medium'}">${t.done ? '✅' : '⬜'} ${escapeHtml(t.text)}</button><button onclick="removeTodo(${idx})" class="text-[10px] text-gray-400 pl-1">✕</button></div>`).join('');
-    }
+         let todos = JSON.parse(localStorage.getItem('diary_todos') || '[]');
+    function renderTodos() { const listEl = document.getElementById('todo-list'); document.getElementById('todo-count').textContent = `${todos.filter(t => !t.done).length} aktif`; listEl.innerHTML = !todos.length ? '<p class="text-[10px] text-gray-400 italic">Belum ada pengingat.</p>' : todos.map((t, idx) => `<div class="flex items-center justify-between bg-pink-50/70 px-2.5 py-1 rounded-lg text-[11px]"><button onclick="toggleTodo(${idx})" class="text-left flex-1 truncate ${t.done ? 'line-through text-gray-400' : 'text-gray-700 font-medium'}">${t.done ? '✅' : '⬜'} ${escapeHtml(t.text)}</button><button onclick="removeTodo(${idx})" class="text-[10px] text-gray-400 pl-1">✕</button></div>`).join(''); }
     function addTodo() { const inp = document.getElementById('todo-input'), val = inp.value.trim(); if (!val) return; todos.unshift({ text: val, done: false }); localStorage.setItem('diary_todos', JSON.stringify(todos)); inp.value = ''; renderTodos(); }
     function toggleTodo(idx) { todos[idx].done = !todos[idx].done; localStorage.setItem('diary_todos', JSON.stringify(todos)); renderTodos(); }
     function removeTodo(idx) { todos.splice(idx, 1); localStorage.setItem('diary_todos', JSON.stringify(todos)); renderTodos(); }
@@ -510,19 +610,21 @@
     canvas.addEventListener('pointermove', (e) => { if (!drawing) return; const p = getCanvasPos(e); ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.strokeStyle = brushColor; ctx.lineTo(p.x, p.y); ctx.stroke(); });
     window.addEventListener('pointerup', () => { drawing = false; });
     function saveDoodleToDiary() { canvas.toBlob((blob) => { selectedFile = new File([blob], `gambar_${Date.now()}.png`, { type: 'image/png' }); selectedMediaKind = 'image'; isDoodleMedia = true; showPreview(URL.createObjectURL(blob), 'image'); closeDoodleModal(); }, 'image/png'); }
-          const dailyQuotes = [
+
+    const dailyQuotes = [
       { type: "🌟 Motivasi Lembut", text: "Tidak apa-apa kalau hari ini berjalan pelan, langkah kecil pun tetap membawamu maju." },
       { type: "🌸 Puisi Pendek", text: "Langit sore berwarna jingga,\nMenyimpan cerita di balik awan.\nApapun yang kamu rasa hari ini,\nSemuanya berharga untuk dikenang." },
       { type: "😜 Pantun Jenaka", text: "Beli duku di pasar baru,\nPulangnya mampir beli sekoteng.\nJangan cemberut melulu,\nNanti manisnya luntur lho, neng!" },
       { type: "💖 Penyemangat", text: "Kamu itu unik, berharga, dan sangat disayangi. Jangan lupa minum air putih hari ini ya!" },
       { type: "🌈 Afirmasi Positif", text: "Kalau lupa sesuatu hari ini, jangan panik ya. Buku diary ini selalu siap jadi pengingat terbaikmu!" }
     ];
-    let currentQuoteIndex = new Date().getDate() % dailyQuotes.length;
-    let selectedMood = 'Senang 😊', selectedFile = null, selectedMediaKind = null;
-    let allDiaries = [], currentTab = 'all', songsList = [], currentSongIdx = 0;
+    let currentQuoteIndex = new Date().getDate() % dailyQuotes.length, selectedMood = 'Senang 😊', selectedFile = null, selectedMediaKind = null, allDiaries = [], currentTab = 'all', songsList = [], currentSongIdx = 0;
 
     window.addEventListener('DOMContentLoaded', async () => {
-      updateSfxIcon(); renderCheckinUI(); renderPet(); renderTodos();
+      updateSfxIcon(); renderCheckinUI(); buildRoamingArena(); renderTodos();
+      const ta = document.getElementById('diary-content');
+      ta.addEventListener('focus', () => { isTypingDiary = true; renderPetPanel(); });
+      ta.addEventListener('blur', () => { isTypingDiary = false; renderPetPanel(); });
       const savedTheme = localStorage.getItem('diary_theme') || '';
       if (savedTheme) document.body.className = savedTheme;
       if (localStorage.getItem('diary_auto_theme') === 'on') toggleAutoTheme();
@@ -534,26 +636,13 @@
     function nextQuote() { currentQuoteIndex = (currentQuoteIndex + 1) % dailyQuotes.length; renderQuote(); }
     function insertPrompt(text) { const ta = document.getElementById('diary-content'); ta.value = ta.value ? ta.value + '\n' + text : text; ta.focus(); }
     async function loadSettings() { const { data } = await db.from('app_settings').select('*').eq('id', 1).single(); if (data && data.guardian_pin) guardianPin = data.guardian_pin; }
-    function selectMood(mood, btn) { selectedMood = mood; document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+    function selectMood(mood, btn) { selectedMood = mood; isSadMood = mood.includes('Sedih'); document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderPetPanel(); }
 
     let mediaRecorder = null, audioChunks = [], recInterval = null, recSeconds = 0;
     function handleMediaSelect(e) { const f = e.target.files[0]; if (!f) return; selectedFile = f; isDoodleMedia = false; selectedMediaKind = f.type.startsWith('video/') ? 'video' : 'image'; showPreview(URL.createObjectURL(f), selectedMediaKind); }
-    async function startVoiceRecording() {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        mediaRecorder = new MediaRecorder(stream); audioChunks = [];
-        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
-        mediaRecorder.onstop = () => { const blob = new Blob(audioChunks, { type: 'audio/webm' }); selectedFile = new File([blob], `vn_${Date.now()}.webm`, { type: 'audio/webm' }); selectedMediaKind = 'audio'; isDoodleMedia = false; showPreview(URL.createObjectURL(blob), 'audio'); stream.getTracks().forEach(t => t.stop()); };
-        mediaRecorder.start(); recSeconds = 0; document.getElementById('rec-timer').textContent = '00:00'; document.getElementById('recording-bar').classList.remove('hidden');
-        recInterval = setInterval(() => { recSeconds++; document.getElementById('rec-timer').textContent = `${String(Math.floor(recSeconds / 60)).padStart(2, '0')}:${String(recSeconds % 60).padStart(2, '0')}`; }, 1000);
-      } catch (err) { alert('Izin mikrofon tidak tersedia.'); }
-    }
+    async function startVoiceRecording() { try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); mediaRecorder = new MediaRecorder(stream); audioChunks = []; mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); }; mediaRecorder.onstop = () => { const blob = new Blob(audioChunks, { type: 'audio/webm' }); selectedFile = new File([blob], `vn_${Date.now()}.webm`, { type: 'audio/webm' }); selectedMediaKind = 'audio'; isDoodleMedia = false; showPreview(URL.createObjectURL(blob), 'audio'); stream.getTracks().forEach(t => t.stop()); }; mediaRecorder.start(); recSeconds = 0; document.getElementById('rec-timer').textContent = '00:00'; document.getElementById('recording-bar').classList.remove('hidden'); recInterval = setInterval(() => { recSeconds++; document.getElementById('rec-timer').textContent = `${String(Math.floor(recSeconds / 60)).padStart(2, '0')}:${String(recSeconds % 60).padStart(2, '0')}`; }, 1000); } catch (err) { alert('Izin mikrofon tidak tersedia.'); } }
     function stopVoiceRecording() { if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop(); clearInterval(recInterval); document.getElementById('recording-bar').classList.add('hidden'); }
-    function showPreview(url, kind) {
-      const box = document.getElementById('media-preview-box'), img = document.getElementById('image-preview'), vid = document.getElementById('video-preview'), audWrap = document.getElementById('audio-preview-wrap'), aud = document.getElementById('audio-preview');
-      box.classList.remove('hidden'); img.classList.add('hidden'); vid.classList.add('hidden'); audWrap.classList.add('hidden');
-      if (kind === 'image') { img.classList.remove('hidden'); img.src = url; } else if (kind === 'video') { vid.classList.remove('hidden'); vid.src = url; } else if (kind === 'audio') { audWrap.classList.remove('hidden'); aud.src = url; }
-    }
+    function showPreview(url, kind) { const box = document.getElementById('media-preview-box'), img = document.getElementById('image-preview'), vid = document.getElementById('video-preview'), audWrap = document.getElementById('audio-preview-wrap'), aud = document.getElementById('audio-preview'); box.classList.remove('hidden'); img.classList.add('hidden'); vid.classList.add('hidden'); audWrap.classList.add('hidden'); if (kind === 'image') { img.classList.remove('hidden'); img.src = url; } else if (kind === 'video') { vid.classList.remove('hidden'); vid.src = url; } else if (kind === 'audio') { audWrap.classList.remove('hidden'); aud.src = url; } }
     function clearMedia() { selectedFile = null; selectedMediaKind = null; isDoodleMedia = false; document.getElementById('media-input').value = ''; document.getElementById('media-preview-box').classList.add('hidden'); }
 
     async function saveDiary() {
@@ -563,22 +652,14 @@
       try {
         let mediaUrl = null, mediaType = null, rewardFood = 0;
         if (content) rewardFood += 2;
-        if (selectedFile) {
-          rewardFood += isDoodleMedia ? 3 : 2;
-          let fileToUpload = selectedFile; mediaType = selectedMediaKind;
-          if (mediaType === 'image' && window.imageCompression) fileToUpload = await imageCompression(selectedFile, { maxSizeMB: 0.3, maxWidthOrHeight: 1280, useWebWorker: true });
-          const fn = `${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${selectedFile.name.split('.').pop()}`;
-          const { error: upErr } = await db.storage.from('diary-media').upload(fn, fileToUpload); if (upErr) throw upErr;
-          mediaUrl = db.storage.from('diary-media').getPublicUrl(fn).data.publicUrl;
-        }
+        if (selectedFile) { rewardFood += isDoodleMedia ? 3 : 2; let fileToUpload = selectedFile; mediaType = selectedMediaKind; if (mediaType === 'image' && window.imageCompression) fileToUpload = await imageCompression(selectedFile, { maxSizeMB: 0.3, maxWidthOrHeight: 1280, useWebWorker: true }); const fn = `${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${selectedFile.name.split('.').pop()}`; const { error: upErr } = await db.storage.from('diary-media').upload(fn, fileToUpload); if (upErr) throw upErr; mediaUrl = db.storage.from('diary-media').getPublicUrl(fn).data.publicUrl; }
         const { error: inErr } = await db.from('diaries').insert([{ mood: selectedMood, content, tags, media_url: mediaUrl, media_type: mediaType }]); if (inErr) throw inErr;
         addPetFood(rewardFood, 'cerita & karyamu');
         if (window.confetti) confetti({ particleCount: 55, spread: 65, origin: { y: 0.7 } });
         document.getElementById('diary-content').value = ''; document.getElementById('diary-tags').value = ''; clearMedia(); await loadDiaries();
       } catch (err) { alert('Gagal: ' + err.message); } finally { btn.disabled = false; }
     }
-
-    async function loadDiaries() { const { data } = await db.from('diaries').select('*').order('created_at', { ascending: false }); if (data) { allDiaries = data; document.getElementById('star-counter').textContent = `⭐ ${allDiaries.length}`; renderCurrentView(); } }
+          async function loadDiaries() { const { data } = await db.from('diaries').select('*').order('created_at', { ascending: false }); if (data) { allDiaries = data; document.getElementById('star-counter').textContent = `⭐ ${allDiaries.length}`; renderCurrentView(); } }
     async function deleteDiary(id) { if (!confirm('Hapus kenangan ini?')) return; await db.from('diaries').delete().eq('id', id); await loadDiaries(); }
     function openRandomMemory() { if (!allDiaries.length) return; document.getElementById('random-memory-body').innerHTML = renderSingleCard(allDiaries[Math.floor(Math.random() * allDiaries.length)]); document.getElementById('random-modal').classList.remove('hidden'); }
     function closeRandomModal() { document.getElementById('random-modal').classList.add('hidden'); }
@@ -590,51 +671,44 @@
       const q = document.getElementById('search-input').value.toLowerCase(), dVal = document.getElementById('date-filter').value;
       document.getElementById('reset-filter-btn').classList.toggle('hidden', !q && !dVal);
       let filtered = allDiaries.filter(d => (!q || (d.content && d.content.toLowerCase().includes(q)) || (d.tags && d.tags.toLowerCase().includes(q))) && (!dVal || new Date(d.created_at).toISOString().split('T')[0] === dVal));
-      if (currentTab === 'text') filtered = filtered.filter(d => !d.media_url);
-      else if (currentTab === 'gallery') filtered = filtered.filter(d => d.media_type === 'image' || d.media_type === 'video');
-      else if (currentTab === 'voice') filtered = filtered.filter(d => d.media_type === 'audio');
+      if (currentTab === 'text') filtered = filtered.filter(d => !d.media_url); else if (currentTab === 'gallery') filtered = filtered.filter(d => d.media_type === 'image' || d.media_type === 'video'); else if (currentTab === 'voice') filtered = filtered.filter(d => d.media_type === 'audio');
       const container = document.getElementById('diary-list');
       if (!filtered.length) { container.innerHTML = `<div class="glass-card rounded-3xl p-6 text-center text-xs text-gray-500">Belum ada isi di kategori ini 📔</div>`; return; }
-      if (currentTab === 'gallery') {
-        container.innerHTML = `<div class="grid grid-cols-2 gap-2.5">` + filtered.map(item => `<div class="glass-card rounded-2xl p-2">${item.media_type === 'video' ? `<video src="${item.media_url}" controls class="w-full h-36 object-cover rounded-xl bg-black"></video>` : `<img src="${item.media_url}" onclick="openLightbox('${item.media_url}')" class="w-full h-36 object-cover rounded-xl cursor-pointer bg-white" />`}<div class="flex justify-between mt-1 px-1 text-[10px] font-bold text-gray-500"><span>${new Date(item.created_at).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</span><button onclick="deleteDiary(${item.id})">🗑️</button></div></div>`).join('') + `</div>`; return;
-      }
+      if (currentTab === 'gallery') { container.innerHTML = `<div class="grid grid-cols-2 gap-2.5">` + filtered.map(item => `<div class="glass-card rounded-2xl p-2">${item.media_type === 'video' ? `<video src="${item.media_url}" controls class="w-full h-36 object-cover rounded-xl bg-black"></video>` : `<img src="${item.media_url}" onclick="openLightbox('${item.media_url}')" class="w-full h-36 object-cover rounded-xl cursor-pointer bg-white" />`}<div class="flex justify-between mt-1 px-1 text-[10px] font-bold text-gray-500"><span>${new Date(item.created_at).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</span><button onclick="deleteDiary(${item.id})">🗑️</button></div></div>`).join('') + `</div>`; return; }
       const groups = {}; filtered.forEach(item => { const m = new Date(item.created_at).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }); (groups[m] = groups[m] || []).push(item); });
       container.innerHTML = Object.keys(groups).map((m, idx) => `<details ${idx === 0 ? 'open' : ''} class="space-y-3"><summary class="glass-card rounded-2xl px-4 py-2.5 text-xs font-bold accent-text cursor-pointer flex justify-between list-none"><span>📁 ${m}</span><span class="bg-pink-50 px-2 py-0.5 rounded-full text-[10px]">${groups[m].length} ▾</span></summary><div class="space-y-3 pt-2">${groups[m].map(renderSingleCard).join('')}</div></details>`).join('');
     }
     function renderSingleCard(item) {
       const dateStr = new Date(item.created_at).toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
       let mediaHtml = '';
-      if (item.media_url) {
-        if (item.media_type === 'video') mediaHtml = `<video src="${item.media_url}" controls class="w-full rounded-2xl mt-2 max-h-64 bg-black"></video>`;
-        else if (item.media_type === 'audio') mediaHtml = `<div class="mt-2 bg-purple-50 p-2 rounded-2xl"><audio src="${item.media_url}" controls class="w-full h-9"></audio></div>`;
-        else mediaHtml = `<img src="${item.media_url}" onclick="openLightbox('${item.media_url}')" class="w-full rounded-2xl mt-2 max-h-72 object-cover cursor-pointer bg-white" />`;
-      }
+      if (item.media_url) { if (item.media_type === 'video') mediaHtml = `<video src="${item.media_url}" controls class="w-full rounded-2xl mt-2 max-h-64 bg-black"></video>`; else if (item.media_type === 'audio') mediaHtml = `<div class="mt-2 bg-purple-50 p-2 rounded-2xl"><audio src="${item.media_url}" controls class="w-full h-9"></audio></div>`; else mediaHtml = `<img src="${item.media_url}" onclick="openLightbox('${item.media_url}')" class="w-full rounded-2xl mt-2 max-h-72 object-cover cursor-pointer bg-white" />`; }
       const tagsHtml = item.tags ? `<div class="mt-2 flex flex-wrap gap-1">${item.tags.split(' ').map(t => `<span class="text-[10px] bg-pink-100 accent-text px-2 py-0.5 rounded-full font-semibold">${escapeHtml(t)}</span>`).join('')}</div>` : '';
       return `<article class="glass-card rounded-3xl p-4"><div class="flex justify-between border-b border-pink-100 pb-1.5 mb-2"><span class="text-[11px] font-bold text-gray-400">🗓️ ${dateStr}</span><div class="flex items-center gap-1.5"><span class="text-xs font-bold bg-pink-50 accent-text px-2 py-0.5 rounded-full">${item.mood || '😊'}</span><button onclick="deleteDiary(${item.id})" class="text-[11px] text-gray-300">🗑️</button></div></div>${item.content ? `<p class="text-sm text-gray-700 whitespace-pre-line">${escapeHtml(item.content)}</p>` : ''}${mediaHtml}${tagsHtml}</article>`;
     }
     function escapeHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 
     const audioEl = document.getElementById('bg-audio'), vinylEl = document.getElementById('vinyl-disc'), playBtn = document.getElementById('play-pause-btn');
-    let isShuffle = false, loopMode = 'all';
+    let isShuffle = false, loopMode = 'all', currentArtBlobUrl = null;
     function toggleShuffle() { isShuffle = !isShuffle; const b = document.getElementById('shuffle-btn'); b.classList.toggle('accent-btn', isShuffle); b.classList.toggle('text-white', isShuffle); b.classList.toggle('text-gray-400', !isShuffle); }
     function cycleLoopMode() { loopMode = loopMode === 'all' ? 'one' : 'all'; document.getElementById('loop-btn').textContent = loopMode === 'all' ? '🔁' : '🔂'; }
-    function generatePastelArtworkUrl() {
+    function updateLockscreenArtwork() {
+      if (!('mediaSession' in navigator) || !songsList.length) return;
       const c = document.createElement('canvas'); c.width = 512; c.height = 512;
       const g = c.getContext('2d'), st = getComputedStyle(document.body);
       const grad = g.createLinearGradient(0, 0, 512, 512);
       grad.addColorStop(0, st.getPropertyValue('--art-c1').trim() || '#f472b6');
       grad.addColorStop(1, st.getPropertyValue('--art-c2').trim() || '#c084fc');
       g.fillStyle = grad; g.fillRect(0, 0, 512, 512);
-      g.fillStyle = 'rgba(255,255,255,0.22)'; g.beginPath(); g.arc(256, 256, 175, 0, Math.PI * 2); g.fill();
-      g.font = '140px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🎀', 256, 235);
-      g.fillStyle = '#ffffff'; g.font = 'bold 34px sans-serif'; g.fillText('Vardomseas', 256, 375);
-      return c.toDataURL('image/png');
-    }
-    function updateLockscreenArtwork() {
-      if ('mediaSession' in navigator && songsList.length) {
+      g.fillStyle = 'rgba(255,255,255,0.22)'; g.beginPath(); g.arc(256, 256, 195, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#ffffff'; g.font = 'bold 58px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('VARDOMSEAS', 256, 256);
+      c.toBlob((blob) => {
+        if (!blob) return;
+        if (currentArtBlobUrl) URL.revokeObjectURL(currentArtBlobUrl);
+        currentArtBlobUrl = URL.createObjectURL(blob);
         const s = songsList[currentSongIdx];
-        navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: 'My Sweet Diary • Vardomseas', album: 'Vardomseas Pastel Box', artwork: [{ src: generatePastelArtworkUrl(), sizes: '512x512', type: 'image/png' }] });
-      }
+        navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: 'VARDOMSEAS', album: 'My Sweet Diary', artwork: [{ src: currentArtBlobUrl, sizes: '512x512', type: 'image/png' }] });
+      }, 'image/png');
     }
     function openPlaylistModal() { document.getElementById('playlist-modal').classList.remove('hidden'); }
     function closePlaylistModal() { document.getElementById('playlist-modal').classList.add('hidden'); }
@@ -647,10 +721,10 @@
       document.getElementById('song-artist').textContent = `Lagu ${currentSongIdx + 1}/${songsList.length} • Ketuk daftar 📋`;
       audioEl.src = s.audio_url; updateLockscreenArtwork();
       if ('mediaSession' in navigator) {
-        navigator.mediaSession.setActionHandler('play', () => togglePlay());
-        navigator.mediaSession.setActionHandler('pause', () => togglePlay());
-        navigator.mediaSession.setActionHandler('previoustrack', () => prevSong());
-        navigator.mediaSession.setActionHandler('nexttrack', () => nextSong());
+        navigator.mediaSession.setActionHandler('play', () => { if (!isAppLocked()) togglePlay(); });
+        navigator.mediaSession.setActionHandler('pause', () => { if (!isAppLocked()) togglePlay(); });
+        navigator.mediaSession.setActionHandler('previoustrack', () => { if (!isAppLocked()) prevSong(); });
+        navigator.mediaSession.setActionHandler('nexttrack', () => { if (!isAppLocked()) nextSong(); });
       }
       if (autoPlay) audioEl.play().then(() => updatePlayUI(true)).catch(() => updatePlayUI(false));
     }
@@ -659,28 +733,12 @@
     function prevSong() { loadSongAtIndex(currentSongIdx - 1, true); }
     audioEl.addEventListener('ended', () => { if (loopMode === 'one') loadSongAtIndex(currentSongIdx, true); else nextSong(); });
     function updatePlayUI(p) { playBtn.textContent = p ? '⏸️' : '▶️'; vinylEl.classList.toggle('paused-spin', !p); }
-    async function uploadMultipleSongs() {
-      const files = Array.from(document.getElementById('child-song-file').files); if (!files.length) return;
-      const btn = document.getElementById('child-upload-song-btn'); btn.disabled = true; let ok = 0;
-      try {
-        for (let i = 0; i < files.length; i++) {
-          const f = files[i], title = f.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim() || `Lagu ${i + 1}`;
-          btn.textContent = `⏳ ${i + 1}/${files.length}...`;
-          const fn = `song_${Date.now()}_${i}.${f.name.split('.').pop()}`;
-          await db.storage.from('diary-media').upload(fn, f);
-          await db.from('songs').insert([{ title, audio_url: db.storage.from('diary-media').getPublicUrl(fn).data.publicUrl }]); ok++;
-        }
-        document.getElementById('child-song-file').value = ''; await loadSongs(); alert(`Berhasil ${ok} lagu 🎶`);
-      } finally { btn.disabled = false; btn.textContent = '🚀 Unggah Banyak Lagu'; }
-    }
+    async function uploadMultipleSongs() { const files = Array.from(document.getElementById('child-song-file').files); if (!files.length) return; const btn = document.getElementById('child-upload-song-btn'); btn.disabled = true; let ok = 0; try { for (let i = 0; i < files.length; i++) { const f = files[i], title = f.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim() || `Lagu ${i + 1}`; btn.textContent = `⏳ ${i + 1}/${files.length}...`; const fn = `song_${Date.now()}_${i}.${f.name.split('.').pop()}`; await db.storage.from('diary-media').upload(fn, f); await db.from('songs').insert([{ title, audio_url: db.storage.from('diary-media').getPublicUrl(fn).data.publicUrl }]); ok++; } document.getElementById('child-song-file').value = ''; await loadSongs(); alert(`Berhasil ${ok} lagu 🎶`); } finally { btn.disabled = false; btn.textContent = '🚀 Unggah Banyak Lagu'; } }
     function renderSongListUI() { document.getElementById('child-song-list').innerHTML = songsList.map((s, idx) => `<div class="flex justify-between bg-pink-50 px-3 py-2 rounded-xl text-xs"><button onclick="loadSongAtIndex(${idx},true);closePlaylistModal();" class="truncate flex-1 text-left font-semibold">▶️ ${escapeHtml(s.title)}</button><button onclick="deleteSong(${s.id})" class="text-red-400 font-bold pl-2">Hapus</button></div>`).join(''); }
     async function deleteSong(id) { await db.from('songs').delete().eq('id', id); await loadSongs(); }
 
     let tapCount = 0, tapTimer = null;
-    document.getElementById('secret-title').addEventListener('click', () => {
-      tapCount++; clearTimeout(tapTimer); tapTimer = setTimeout(() => tapCount = 0, 1500);
-      if (tapCount >= 10) { tapCount = 0; document.getElementById('guardian-modal').classList.remove('hidden'); document.getElementById('pin-gate').classList.remove('hidden'); document.getElementById('guardian-panel').classList.add('hidden'); }
-    });
+    document.getElementById('secret-title').addEventListener('click', () => { tapCount++; clearTimeout(tapTimer); tapTimer = setTimeout(() => tapCount = 0, 1500); if (tapCount >= 10) { tapCount = 0; document.getElementById('guardian-modal').classList.remove('hidden'); document.getElementById('pin-gate').classList.remove('hidden'); document.getElementById('guardian-panel').classList.add('hidden'); } });
     function closeGuardianModal() { document.getElementById('guardian-modal').classList.add('hidden'); }
     function verifyGuardianPin() { if (document.getElementById('pin-input').value === guardianPin) { document.getElementById('pin-gate').classList.add('hidden'); document.getElementById('guardian-panel').classList.remove('hidden'); } else alert('PIN salah!'); }
     async function changeGuardianPin() { const np = document.getElementById('new-pin-input').value.trim(); if (np.length < 4) return; await db.from('app_settings').upsert({ id: 1, guardian_pin: np }); guardianPin = np; alert('PIN diubah!'); }
