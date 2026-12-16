@@ -21,7 +21,7 @@
       background: linear-gradient(135deg, #fff1f2 0%, #fce7f3 50%, #f3e8ff 100%);
       min-height: 100vh;
       color: #4a3b47;
-      padding-bottom: 100px;
+      padding-bottom: 105px;
       -webkit-tap-highlight-color: transparent;
     }
     .font-handwriting { font-family: 'Caveat', cursive; }
@@ -109,24 +109,47 @@
     </section>
   </main>
 
+  <!-- MINI PLAYER DENGAN TOMBOL PLAYLIST ANAK -->
   <div class="fixed bottom-3 left-3 right-3 max-w-lg mx-auto z-40">
-    <div class="glass-card rounded-full px-4 py-2.5 shadow-lg border-2 border-pink-200 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 overflow-hidden">
-        <div id="vinyl-disc" class="w-10 h-10 rounded-full bg-gradient-to-tr from-pink-500 to-purple-400 flex items-center justify-center text-white text-lg shrink-0 spin-slow paused-spin shadow">🎵</div>
+    <div class="glass-card rounded-full px-3.5 py-2 shadow-lg border-2 border-pink-200 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 overflow-hidden">
+        <div id="vinyl-disc" class="w-9 h-9 rounded-full bg-gradient-to-tr from-pink-500 to-purple-400 flex items-center justify-center text-white text-base shrink-0 spin-slow paused-spin shadow">🎵</div>
         <div class="overflow-hidden">
           <p id="song-title" class="text-xs font-bold text-gray-800 truncate">Belum ada lagu</p>
-          <p id="song-artist" class="text-[10px] font-medium text-pink-500 truncate">Ketuk judul 3x untuk tambah lagu</p>
+          <p id="song-artist" class="text-[10px] font-medium text-pink-500 truncate">Tekan + Lagu untuk pilih musik</p>
         </div>
       </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="prevSong()" class="w-8 h-8 rounded-full bg-pink-50 text-pink-600 flex items-center justify-center text-xs font-bold">⏮️</button>
-        <button onclick="togglePlay()" id="play-pause-btn" class="w-10 h-10 rounded-full bg-pink-500 text-white flex items-center justify-center text-sm shadow">▶️</button>
-        <button onclick="nextSong()" class="w-8 h-8 rounded-full bg-pink-50 text-pink-600 flex items-center justify-center text-xs font-bold">⏭️</button>
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="openPlaylistModal()" class="px-2.5 py-1.5 rounded-full bg-purple-100 text-purple-700 text-[10px] font-bold">+ Lagu</button>
+        <button onclick="prevSong()" class="w-7 h-7 rounded-full bg-pink-50 text-pink-600 flex items-center justify-center text-xs">⏮️</button>
+        <button onclick="togglePlay()" id="play-pause-btn" class="w-9 h-9 rounded-full bg-pink-500 text-white flex items-center justify-center text-xs shadow">▶️</button>
+        <button onclick="nextSong()" class="w-7 h-7 rounded-full bg-pink-50 text-pink-600 flex items-center justify-center text-xs">⏭️</button>
       </div>
     </div>
     <audio id="bg-audio" preload="auto"></audio>
   </div>
-    <div id="guardian-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <!-- MODAL PLAYLIST MUSIK (BISA DIAKSES ANAK & ORANG TUA) -->
+  <div id="playlist-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[85vh] overflow-y-auto p-5 shadow-2xl border-2 border-purple-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-purple-100 pb-3">
+        <h3 class="font-bold text-purple-600 text-base">🎶 Daftar Lagu Favoritku</h3>
+        <button onclick="closePlaylistModal()" class="text-gray-400 hover:text-gray-600 font-bold text-lg">✕</button>
+      </div>
+      <div class="bg-purple-50/70 p-3.5 rounded-2xl space-y-2">
+        <label class="text-xs font-bold text-purple-700 block">Tambah Lagu Baru dari HP</label>
+        <input type="text" id="child-song-title" placeholder="Judul Lagu (contoh: Lagu Tidur Lucu)" class="w-full rounded-xl border border-purple-200 p-2 text-xs bg-white" />
+        <input type="file" id="child-song-file" accept="audio/*" class="w-full text-xs text-gray-600" />
+        <button id="child-upload-song-btn" onclick="uploadSongFromChild()" class="bg-purple-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl w-full shadow">✨ Simpan ke Playlist</button>
+      </div>
+      <div>
+        <p class="text-xs font-bold text-gray-600 mb-2">Pilih Lagu untuk Diputar:</p>
+        <div id="child-song-list" class="space-y-2 max-h-52 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RAHASIA PENGAWAS (ORANG TUA) -->
+  <div id="guardian-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full max-h-[88vh] overflow-y-auto p-5 shadow-2xl border-2 border-pink-200">
       <div class="flex items-center justify-between border-b border-pink-100 pb-3 mb-4">
         <h3 class="font-bold text-pink-600 text-base">🛡️ Ruang Pengawas (Orang Tua)</h3>
@@ -142,16 +165,6 @@
           <label class="text-xs font-bold text-pink-700 block">💌 Pesan Hangat di Halaman Depan</label>
           <textarea id="edit-guardian-note" rows="2" class="w-full rounded-xl border border-pink-200 p-2 text-xs"></textarea>
           <button onclick="updateGuardianNote()" class="bg-pink-500 text-white text-xs font-bold px-4 py-2 rounded-xl w-full">Simpan Pesan</button>
-        </div>
-        <div class="bg-purple-50/70 p-3.5 rounded-2xl space-y-2">
-          <label class="text-xs font-bold text-purple-700 block">🎶 Tambah Lagu Latar (MP3)</label>
-          <input type="text" id="new-song-title" placeholder="Judul Lagu (misal: Lullaby Pastel)" class="w-full rounded-xl border border-purple-200 p-2 text-xs" />
-          <input type="file" id="new-song-file" accept="audio/*" class="w-full text-xs text-gray-600" />
-          <button id="upload-song-btn" onclick="uploadNewSong()" class="bg-purple-500 text-white text-xs font-bold px-4 py-2 rounded-xl w-full">Unggah & Tambah ke Playlist</button>
-          <div class="pt-2">
-            <p class="text-[11px] font-bold text-gray-600 mb-1">Daftar Lagu Saat Ini:</p>
-            <div id="guardian-song-list" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
-          </div>
         </div>
         <div class="bg-gray-50 p-3.5 rounded-2xl space-y-2">
           <label class="text-xs font-bold text-gray-700 block">🔑 Ganti PIN Pengawas</label>
@@ -214,6 +227,8 @@
         document.getElementById('guardian-note-display').textContent = data.guardian_note || 'Hari ini adalah hari yang indah!';
         document.getElementById('edit-guardian-note').value = data.guardian_note || '';
         guardianPin = data.guardian_pin || '1234';
+      } else {
+        document.getElementById('guardian-note-display').textContent = 'Selamat datang di buku diary barumu sayang! 💖';
       }
     }
 
@@ -322,15 +337,27 @@
       return div.innerHTML;
     }
 
+    // ==========================================
+    // PEMUTAR MUSIK & PLAYLIST (BISA UNTUK ANAK)
+    // ==========================================
     const audioEl = document.getElementById('bg-audio');
     const vinylEl = document.getElementById('vinyl-disc');
     const playBtn = document.getElementById('play-pause-btn');
 
+    function openPlaylistModal() { document.getElementById('playlist-modal').classList.remove('hidden'); }
+    function closePlaylistModal() { document.getElementById('playlist-modal').classList.add('hidden'); }
+
     async function loadSongs() {
-      const { data } = await db.from('songs').select('*').order('id', { ascending: true });
+      const { data, error } = await db.from('songs').select('*').order('id', { ascending: true });
+      if (error) console.error('Error loadSongs:', error);
       songsList = data || [];
-      renderGuardianSongs();
-      if (songsList.length > 0) loadSongAtIndex(0, false);
+      renderSongListUI();
+      if (songsList.length > 0 && !audioEl.src) {
+        loadSongAtIndex(0, false);
+      } else if (songsList.length === 0) {
+        document.getElementById('song-title').textContent = 'Belum ada lagu';
+        document.getElementById('song-artist').textContent = 'Tekan + Lagu untuk pilih musik';
+      }
     }
 
     function loadSongAtIndex(idx, autoPlay = true) {
@@ -338,15 +365,22 @@
       currentSongIdx = (idx + songsList.length) % songsList.length;
       const song = songsList[currentSongIdx];
       document.getElementById('song-title').textContent = song.title;
-      document.getElementById('song-artist').textContent = 'Playlist Spesial 💖';
+      document.getElementById('song-artist').textContent = `Lagu ${currentSongIdx + 1} dari ${songsList.length} 💖`;
       audioEl.src = song.audio_url;
-      if (autoPlay) audioEl.play().then(() => updatePlayUI(true)).catch(() => updatePlayUI(false));
+      if (autoPlay) {
+        audioEl.play().then(() => updatePlayUI(true)).catch(() => updatePlayUI(false));
+      }
     }
 
     function togglePlay() {
-      if (songsList.length === 0) { alert('Belum ada lagu di playlist. Orang tua bisa menambahkannya dengan mengetuk judul "My Sweet Diary" 3 kali.'); return; }
-      if (audioEl.paused) audioEl.play().then(() => updatePlayUI(true));
-      else { audioEl.pause(); updatePlayUI(false); }
+      if (songsList.length === 0) { openPlaylistModal(); return; }
+      if (audioEl.paused) {
+        if (!audioEl.src) loadSongAtIndex(0, true);
+        else audioEl.play().then(() => updatePlayUI(true)).catch(e => alert('Klik lagi untuk memutar lagu: ' + e.message));
+      } else {
+        audioEl.pause();
+        updatePlayUI(false);
+      }
     }
 
     function nextSong() { loadSongAtIndex(currentSongIdx + 1, true); }
@@ -359,13 +393,58 @@
       else vinylEl.classList.add('paused-spin');
     }
 
-    document.body.addEventListener('click', function firstTouchPlay() {
-      if (songsList.length > 0 && audioEl.paused && audioEl.currentTime === 0) {
-        audioEl.play().then(() => updatePlayUI(true)).catch(() => {});
-      }
-      document.body.removeEventListener('click', firstTouchPlay);
-    }, { once: true });
+    async function uploadSongFromChild() {
+      const titleInput = document.getElementById('child-song-title');
+      const fileInput = document.getElementById('child-song-file');
+      const file = fileInput.files[0];
+      if (!file) { alert('Pilih file lagu MP3/audio dari HP dulu ya 🎵'); return; }
+      const title = titleInput.value.trim() || file.name.replace(/\.[^/.]+$/, "");
+      const btn = document.getElementById('child-upload-song-btn');
+      btn.disabled = true; btn.textContent = '⏳ Sedang mengunggah lagu...';
+      try {
+        const ext = file.name.split('.').pop();
+        const fileName = `song_${Date.now()}.${ext}`;
+        const { error: upErr } = await db.storage.from('diary-media').upload(fileName, file);
+        if (upErr) throw upErr;
+        const { data: pub } = db.storage.from('diary-media').getPublicUrl(fileName);
+        const { error: dbErr } = await db.from('songs').insert([{ title: title, audio_url: pub.publicUrl }]);
+        if (dbErr) throw dbErr;
 
+        titleInput.value = ''; fileInput.value = '';
+        await loadSongs();
+        loadSongAtIndex(songsList.length - 1, true);
+        alert('Hore! Lagu "' + title + '" berhasil ditambahkan dan diputar 🎶');
+      } catch (err) {
+        alert('Gagal mengunggah lagu: ' + err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = '✨ Simpan ke Playlist';
+      }
+    }
+
+    function renderSongListUI() {
+      const listEl = document.getElementById('child-song-list');
+      if (songsList.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-gray-400 text-center py-3">Belum ada lagu di daftar putar.</p>';
+        return;
+      }
+      listEl.innerHTML = songsList.map((s, idx) => `
+        <div class="flex items-center justify-between bg-pink-50/70 px-3 py-2 rounded-xl border border-pink-100 text-xs">
+          <button onclick="loadSongAtIndex(${idx}, true); closePlaylistModal();" class="text-left flex-1 truncate font-semibold text-gray-700 pr-2">
+            ▶️ ${escapeHtml(s.title)}
+          </button>
+          <button onclick="deleteSong(${s.id})" class="text-red-400 hover:text-red-600 font-bold text-[11px] px-1.5">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    async function deleteSong(id) {
+      await db.from('songs').delete().eq('id', id);
+      await loadSongs();
+    }
+
+    // ==========================================
+    // PINTU RAHASIA PENGAWAS (KETUK JUDUL 3X)
+    // ==========================================
     let tapCount = 0, tapTimer = null;
     document.getElementById('secret-title').addEventListener('click', () => {
       tapCount++;
@@ -391,47 +470,15 @@
 
     async function updateGuardianNote() {
       const note = document.getElementById('edit-guardian-note').value.trim();
-      await db.from('app_settings').update({ guardian_note: note }).eq('id', 1);
+      await db.from('app_settings').upsert({ id: 1, guardian_note: note, guardian_pin: guardianPin });
       document.getElementById('guardian-note-display').textContent = note;
       alert('Pesan hangat berhasil diperbarui!');
     }
 
-    async function uploadNewSong() {
-      const title = document.getElementById('new-song-title').value.trim();
-      const fileInput = document.getElementById('new-song-file');
-      const file = fileInput.files[0];
-      if (!title || !file) { alert('Isi judul lagu dan pilih file MP3-nya dulu ya.'); return; }
-      const btn = document.getElementById('upload-song-btn');
-      btn.disabled = true; btn.textContent = 'Mengunggah lagu...';
-      try {
-        const ext = file.name.split('.').pop();
-        const fileName = `song_${Date.now()}.${ext}`;
-        const { error: upErr } = await db.storage.from('diary-media').upload(fileName, file);
-        if (upErr) throw upErr;
-        const { data: pub } = db.storage.from('diary-media').getPublicUrl(fileName);
-        await db.from('songs').insert([{ title, audio_url: pub.publicUrl }]);
-        document.getElementById('new-song-title').value = ''; fileInput.value = '';
-        await loadSongs();
-        alert('Lagu berhasil ditambahkan ke playlist!');
-      } catch (err) {
-        alert('Gagal unggah lagu: ' + err.message);
-      } finally {
-        btn.disabled = false; btn.textContent = 'Unggah & Tambah ke Playlist';
-      }
-    }
-
-    function renderGuardianSongs() {
-      const listEl = document.getElementById('guardian-song-list');
-      if (songsList.length === 0) { listEl.innerHTML = '<p class="text-[11px] text-gray-400">Belum ada lagu.</p>'; return; }
-      listEl.innerHTML = songsList.map(s => `<div class="flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border text-xs"><span class="truncate pr-2">🎵 ${escapeHtml(s.title)}</span><button onclick="deleteSong(${s.id})" class="text-red-500 font-bold text-[11px]">Hapus</button></div>`).join('');
-    }
-
-    async function deleteSong(id) { await db.from('songs').delete().eq('id', id); await loadSongs(); }
-
     async function changeGuardianPin() {
       const newPin = document.getElementById('new-pin-input').value.trim();
       if (newPin.length < 4) { alert('PIN minimal 4 angka ya.'); return; }
-      await db.from('app_settings').update({ guardian_pin: newPin }).eq('id', 1);
+      await db.from('app_settings').upsert({ id: 1, guardian_pin: newPin });
       guardianPin = newPin; document.getElementById('new-pin-input').value = '';
       alert('PIN Pengawas berhasil diubah!');
     }
