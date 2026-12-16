@@ -25,13 +25,7 @@
     .spin-slow { animation: spin 6s linear infinite; }
     .paused-spin { animation-play-state: paused; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
-    @keyframes limbSwingA { 0%, 100% { transform: rotate(-28deg); } 50% { transform: rotate(28deg); } }
-    @keyframes limbSwingB { 0%, 100% { transform: rotate(28deg); } 50% { transform: rotate(-28deg); } }
-    @keyframes wingFlap { 0%, 100% { transform: rotate(-24deg) scaleY(1); } 50% { transform: rotate(26deg) scaleY(0.75); } }
-    @keyframes shakeWild { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(-4px, -2px) rotate(-7deg); } 75% { transform: translate(4px, 2px) rotate(7deg); } }
-    .limb-a { transform-origin: top center; animation: limbSwingA 0.35s ease-in-out infinite; }
-    .limb-b { transform-origin: top center; animation: limbSwingB 0.35s ease-in-out infinite; }
-    .wing-flap { transform-origin: center; animation: wingFlap 0.25s ease-in-out infinite; }
+    @keyframes shakeWild { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(-4px, -2px) rotate(-6deg); } 75% { transform: translate(4px, 2px) rotate(6deg); } }
     .wild-shake { animation: shakeWild 0.28s ease-in-out infinite; }
     .mood-btn.active { background-color: var(--accent-soft); border-color: var(--accent); transform: scale(1.06); }
     .tab-btn.active { background: var(--btn-grad); color: white; border-color: transparent; }
@@ -42,8 +36,6 @@
   </style>
 </head>
 <body>
-  <canvas id="ocean-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75"></canvas>
-
   <div id="lock-screen" class="fixed inset-0 z-50 bg-pink-50/95 backdrop-blur-md flex items-center justify-center p-4">
     <div class="glass-card rounded-3xl max-w-xs w-full p-6 text-center space-y-4 shadow-2xl">
       <div class="w-14 h-14 mx-auto rounded-2xl accent-btn text-white text-2xl flex items-center justify-center shadow">🔒</div>
@@ -79,7 +71,6 @@
       </div>
     </div>
     <div class="flex items-center gap-1 shrink-0">
-      <button onclick="toggleOceanLayer()" id="ocean-toggle-btn" title="Air Lumba-Lumba" class="w-7 h-7 rounded-full bg-white/85 border border-pink-100 text-xs flex items-center justify-center shadow-sm">🐬</button>
       <button onclick="openChangePinModal()" title="Ganti PIN 4 Digit" class="w-7 h-7 rounded-full bg-white/85 border border-pink-100 text-xs flex items-center justify-center shadow-sm">🔑</button>
       <button onclick="lockAppNow()" title="Kunci Layar" class="w-7 h-7 rounded-full bg-white/85 border border-pink-100 text-xs flex items-center justify-center shadow-sm">🔒</button>
       <button id="sfx-toggle-btn" onclick="toggleSfx()" class="w-7 h-7 rounded-full bg-white/85 border border-pink-100 text-xs flex items-center justify-center shadow-sm">🔊</button>
@@ -108,14 +99,14 @@
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-xs font-bold accent-text">🐾 Kawanan Hewan Liar & Gemoy</span>
+            <span class="text-xs font-bold accent-text">🐾 Kawanan GIF & Kumo-Mochi</span>
             <span id="calm-mode-badge" class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⚡ Aktif Mengganggu</span>
           </div>
           <p id="pet-status" class="text-[10px] text-gray-600 font-medium mt-0.5">Klik 🍓 lalu klik tepat ke badan hewan untuk memberi makan!</p>
         </div>
         <button onclick="openGameHub()" class="shrink-0 accent-btn text-white font-bold text-[10px] px-3 py-2.5 rounded-2xl shadow text-center leading-tight">
           <div class="text-base">🎮</div>
-          <div>10 Game<br/>Ingatan</div>
+          <div>11 Game<br/>& Arkanoid</div>
         </button>
       </div>
 
@@ -123,7 +114,7 @@
 
       <div class="bg-pink-50/70 rounded-2xl p-2.5 border border-pink-100 space-y-1.5">
         <div class="flex items-center justify-between text-[10px] font-bold">
-          <span>Target Terpilih: <span id="selected-pet-title" class="accent-text">Monyet Lincah</span></span>
+          <span>Target Terpilih: <span id="selected-pet-title" class="accent-text">Kumo-Mochi</span></span>
           <span id="tame-label" class="text-gray-600">0%</span>
         </div>
         <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-pink-100">
@@ -213,7 +204,12 @@
 
     <footer class="text-center pt-3 pb-2"><p class="text-[11px] font-semibold text-gray-400">Made with 💖 by <span class="accent-text font-bold">Vardomseas</span></p></footer>
     </main>
-      <div id="roaming-arena" class="fixed inset-0 pointer-events-none z-20 overflow-hidden"></div>
+      <div id="ocean-overlay-wrap" class="fixed inset-0 z-30 pointer-events-none overflow-hidden">
+    <canvas id="ocean-bg-canvas" class="w-full h-full pointer-events-none"></canvas>
+    <div id="dolphin-gif-layer" class="absolute inset-0 pointer-events-none"></div>
+  </div>
+
+  <div id="roaming-arena" class="fixed inset-0 pointer-events-none z-20 overflow-hidden"></div>
 
   <div id="music-dock" class="fixed bottom-2.5 left-2.5 right-2.5 max-w-lg mx-auto z-40 transition-transform duration-200">
     <div class="glass-card rounded-full px-3 py-2 shadow-lg flex items-center justify-between gap-1.5">
@@ -239,8 +235,8 @@
     <div id="game-hub-card" class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-4 shadow-2xl border-2 border-pink-200 space-y-3 transition-transform duration-200">
       <div class="flex items-center justify-between border-b border-pink-100 pb-2">
         <div>
-          <h3 class="font-bold text-sm accent-text">🎮 Arena 10 Game Latih Ingatan</h3>
-          <p class="text-[10px] text-gray-500">Menang 1 ronde = <b>+1 Makanan 🍓</b> • Stok: <b id="hub-food-badge">3</b> 🍓</p>
+          <h3 class="font-bold text-sm accent-text">🎮 Arena 11 Game + Arkanoid</h3>
+          <p class="text-[10px] text-gray-500">Menang = <b>+1 🍓</b> • Stok: <b id="hub-food-badge">3</b> 🍓</p>
         </div>
         <button onclick="closeGameHub()" class="text-gray-400 font-bold text-lg px-1">✕</button>
       </div>
@@ -255,9 +251,10 @@
         <button onclick="startMiniGame(8)" class="text-left p-2 rounded-2xl bg-teal-50 border border-teal-100 text-[11px] font-bold">8. 🔤 Kata Rahasia</button>
         <button onclick="startMiniGame(9)" class="text-left p-2 rounded-2xl bg-orange-50 border border-orange-100 text-[11px] font-bold">9. 🧮 Hitung Ingat</button>
         <button onclick="startMiniGame(10)" class="text-left p-2 rounded-2xl bg-fuchsia-50 border border-fuchsia-100 text-[11px] font-bold">10. 📖 Kuis Diary</button>
+        <button onclick="startMiniGame(11)" class="col-span-2 text-center p-2 rounded-2xl bg-cyan-50 border border-cyan-200 text-[11px] font-bold text-cyan-800">11. 🏓 Arkanoid / Breakout — Kena 3 Hewan!</button>
       </div>
-      <div id="game-stage" class="bg-pink-50/40 rounded-2xl p-3.5 border border-pink-100 min-h-[185px] flex flex-col items-center justify-center text-center">
-        <p class="text-xs font-semibold text-gray-500">Pilih permainan di atas untuk panen 🍓 & menenangkan hewan!</p>
+      <div id="game-stage" class="bg-pink-50/40 rounded-2xl p-3.5 border border-pink-100 min-h-[210px] flex flex-col items-center justify-center text-center">
+        <p class="text-xs font-semibold text-gray-500">Pilih permainan di atas (termasuk Arkanoid 3 Hewan) untuk panen 🍓!</p>
       </div>
     </div>
   </div>
@@ -291,12 +288,19 @@
       </div>
     </div>
   </div>
-    <script>
+
+  <script>
     const SUPABASE_URL = 'https://icxeicgdlorasehkpkaj.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_zsPZ_ai0OtB70294RvEAqg_jI2Hp_0c';
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    let seaPin = localStorage.getItem('diary_sea_pin') || '0000', guardianPin = '1234';
+    // Ganti URL di bawah dengan Public URL GIF dari Supabase bucket diary-media milikmu
+    const PET_GIFS = {
+      dolphin: 'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/1000665610.gif',
+      winged:  'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/1000660458.gif',
+      agile:   'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/1000660458.gif'
+    };
+        let seaPin = localStorage.getItem('diary_sea_pin') || '0000', guardianPin = '1234';
     function isAppLocked() { return !document.getElementById('lock-screen').classList.contains('hidden'); }
     function checkUnlockPin() {
       const val = document.getElementById('lock-pin-input').value.trim();
@@ -360,7 +364,8 @@
         document.body.appendChild(p); setTimeout(() => p.remove(), 950);
       }
     });
-          const themeList = ['', 'theme-lilac', 'theme-mint', 'theme-peach'];
+
+    const themeList = ['', 'theme-lilac', 'theme-mint', 'theme-peach'];
     let autoThemeTimer = null;
     function setTheme(t, keepAuto = false) {
       document.body.className = t; localStorage.setItem('diary_theme', t); updateLockscreenArtwork();
@@ -371,126 +376,92 @@
       else { localStorage.setItem('diary_auto_theme', 'on'); document.getElementById('auto-theme-btn').classList.add('animate-spin'); let idx = themeList.indexOf(document.body.className); autoThemeTimer = setInterval(() => { idx = (idx + 1) % themeList.length; setTheme(themeList[idx], true); }, 7000); }
     }
 
-    // Background Laut Lumba-Lumba + Percikan Air
+    // Beberapa Ikan Lumba-Lumba GIF Melompat + Percikan Air di Lapisan Atas (Tanpa Tombol Toggle)
     const oceanCanvas = document.getElementById('ocean-bg-canvas'), oCtx = oceanCanvas.getContext('2d');
-    let oceanEnabled = localStorage.getItem('diary_ocean') !== 'off', wavePhase = 0, splashes = [];
-    const dolphins = [
-      { x: 60, y: 0.72, vx: 1.5, dir: 1, jumpT: 0, jumping: false, nextJump: 120 },
-      { x: 240, y: 0.84, vx: -1.3, dir: -1, jumpT: 0, jumping: false, nextJump: 220 }
+    const dolphinLayer = document.getElementById('dolphin-gif-layer');
+    let splashes = [];
+    const dolphinPack = [
+      { x: 40, baseY: 0.72, vx: 2.3, dir: 1, jumpT: 0, jumping: false, nextJump: 70, size: 62 },
+      { x: 210, baseY: 0.80, vx: -2.0, dir: -1, jumpT: 0, jumping: false, nextJump: 140, size: 54 },
+      { x: 130, baseY: 0.65, vx: 2.6, dir: 1, jumpT: 0, jumping: false, nextJump: 210, size: 48 }
     ];
     function resizeOcean() { oceanCanvas.width = window.innerWidth; oceanCanvas.height = window.innerHeight; }
     window.addEventListener('resize', resizeOcean); resizeOcean();
-    function toggleOceanLayer() { oceanEnabled = !oceanEnabled; localStorage.setItem('diary_ocean', oceanEnabled ? 'on' : 'off'); document.getElementById('ocean-toggle-btn').classList.toggle('opacity-40', !oceanEnabled); }
-    function spawnSplash(x, y, count = 14) {
+    function initDolphinGifs() {
+      dolphinLayer.innerHTML = dolphinPack.map((d, i) => `<img id="dgif-${i}" src="${PET_GIFS.dolphin}" alt="Lumba-lumba" style="width:${d.size}px;height:auto;left:${d.x}px;top:${oceanCanvas.height*d.baseY}px;" class="absolute pointer-events-none opacity-85 drop-shadow" />`).join('');
+    }
+    function spawnSplash(x, y, count = 16) {
       for (let i = 0; i < count; i++) {
-        const ang = -Math.PI * Math.random(), spd = 1.5 + Math.random() * 4.2;
-        splashes.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.5, r: 2.5 + Math.random() * 3.5, life: 36 });
+        const ang = -Math.PI * Math.random(), spd = 2.0 + Math.random() * 4.5;
+        splashes.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.8, r: 2.5 + Math.random() * 3.8, life: 34 });
       }
     }
-    function drawDolphin(d, waterY) {
-      let py = waterY + (d.y - 0.75) * 140, pitch = 0;
-      if (d.jumping) {
-        d.jumpT += 0.045;
-        py = waterY - Math.sin(d.jumpT * Math.PI) * 105;
-        pitch = Math.cos(d.jumpT * Math.PI) * -0.75;
-        if (d.jumpT >= 1) { d.jumping = false; d.jumpT = 0; spawnSplash(d.x, waterY, 18); }
-      }
-      oCtx.save(); oCtx.translate(d.x, py); oCtx.scale(d.dir, 1); oCtx.rotate(pitch);
-      oCtx.fillStyle = 'rgba(125, 211, 252, 0.55)';
-      oCtx.beginPath(); oCtx.ellipse(0, 0, 26, 11, 0, 0, Math.PI * 2); oCtx.fill();
-      oCtx.beginPath(); oCtx.moveTo(-22, 0); oCtx.lineTo(-34, -10); oCtx.lineTo(-30, 0); oCtx.lineTo(-34, 10); oCtx.closePath(); oCtx.fill();
-      oCtx.beginPath(); oCtx.moveTo(-2, -9); oCtx.quadraticCurveTo(4, -21, 10, -9); oCtx.fill();
-      oCtx.beginPath(); oCtx.moveTo(4, 8); oCtx.lineTo(-4, 17); oCtx.lineTo(10, 9); oCtx.fill();
-      oCtx.fillStyle = 'rgba(255,255,255,0.85)'; oCtx.beginPath(); oCtx.arc(14, -2, 2.2, 0, Math.PI * 2); oCtx.fill();
-      oCtx.restore();
-    }
-    setInterval(() => {
+        setInterval(() => {
+      if (!document.getElementById('dgif-0')) initDolphinGifs();
       oCtx.clearRect(0, 0, oceanCanvas.width, oceanCanvas.height);
-      if (!oceanEnabled) return;
-      wavePhase += 0.035;
-      const waterY = oceanCanvas.height * 0.74;
-      dolphins.forEach(d => {
+      const waterY = oceanCanvas.height * 0.76;
+      dolphinPack.forEach((d, i) => {
         d.x += d.vx;
-        if (d.x > oceanCanvas.width + 40) { d.x = -40; d.dir = 1; d.vx = Math.abs(d.vx); }
-        if (d.x < -40) { d.x = oceanCanvas.width + 40; d.dir = -1; d.vx = -Math.abs(d.vx); }
-        if (!d.jumping && --d.nextJump <= 0) { d.jumping = true; d.jumpT = 0; d.nextJump = 180 + Math.floor(Math.random() * 180); spawnSplash(d.x, waterY, 12); }
-        drawDolphin(d, waterY);
+        if (d.x > oceanCanvas.width + 50) { d.x = -50; d.dir = 1; d.vx = Math.abs(d.vx); }
+        if (d.x < -50) { d.x = oceanCanvas.width + 50; d.dir = -1; d.vx = -Math.abs(d.vx); }
+        let py = waterY + (d.baseY - 0.75) * 110, pitch = 0;
+        if (!d.jumping && --d.nextJump <= 0) { d.jumping = true; d.jumpT = 0; d.nextJump = 110 + Math.floor(Math.random() * 130); spawnSplash(d.x + d.size * 0.5, waterY, 14); }
+        if (d.jumping) {
+          d.jumpT += 0.042;
+          py = waterY - Math.sin(d.jumpT * Math.PI) * 135;
+          pitch = Math.cos(d.jumpT * Math.PI) * -42;
+          if (d.jumpT >= 1) { d.jumping = false; d.jumpT = 0; spawnSplash(d.x + d.size * 0.5, waterY, 18); }
+        }
+        const el = document.getElementById('dgif-' + i);
+        if (el) { el.style.left = d.x + 'px'; el.style.top = py + 'px'; el.style.transform = `scaleX(${d.dir}) rotate(${pitch * d.dir}deg)`; }
       });
-      oCtx.fillStyle = 'rgba(186, 230, 253, 0.34)';
-      oCtx.beginPath(); oCtx.moveTo(0, oceanCanvas.height);
-      for (let x = 0; x <= oceanCanvas.width + 20; x += 20) oCtx.lineTo(x, waterY + Math.sin(x * 0.02 + wavePhase) * 8);
-      oCtx.lineTo(oceanCanvas.width, oceanCanvas.height); oCtx.closePath(); oCtx.fill();
       for (let i = splashes.length - 1; i >= 0; i--) {
-        const s = splashes[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.18; s.life--;
-        oCtx.fillStyle = `rgba(255, 255, 255, ${Math.max(0, s.life / 36)})`;
+        const s = splashes[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.2; s.life--;
+        oCtx.fillStyle = `rgba(125, 211, 252, ${Math.max(0, s.life / 34)})`;
         oCtx.beginPath(); oCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); oCtx.fill();
+        oCtx.fillStyle = `rgba(255, 255, 255, ${Math.max(0, s.life / 34)})`;
+        oCtx.beginPath(); oCtx.arc(s.x, s.y, s.r * 0.55, 0, Math.PI * 2); oCtx.fill();
         if (s.life <= 0) splashes.splice(i, 1);
       }
     }, 33);
-          // 3 Hewan Berkeliaran Bertangan-Kaki/Sayap (Monyet Lincah, Gemoy Bersayap, Tupai Terbang)
+
+    // Kumo-Mochi (Imajinasi Gemoy Naik Awan) + 2 Karakter GIF Berkeliaran Seluruh Layar
     const wildPets = [
-      { id: 'monkey', name: 'Monyet Lincah', short: '🐒 Monyet', need: 4, speed: 3.1, x: 50, y: 180, vx: 2.6, vy: 1.5, dir: 1, prankCd: 90,
-        wildSay: ['Haha! Tangkap aku! 🐒', 'Pinjam dulu 🍓-nya!', 'Usil dikit ah~ 😜'], calmSay: ['Oke aku anteng 🍌', 'Jangan sedih ya 🥺💖', 'Aku temani ngetik!'] },
-      { id: 'wingpuffy', name: 'Gemoy Bersayap', short: '🪽 Gemoy', need: 5, speed: 2.3, x: 180, y: 260, vx: -2.0, vy: 1.6, dir: -1, prankCd: 120,
-        wildSay: ['Wusshh! Terbang! 🪽', 'Klik aku kalau kena!', 'Lagi iseng nih ✨'], calmSay: ['Mengepak pelan~ 🕊️', 'Tenang ya sayang 💖', 'Di sini buatmu ✨'] },
-      { id: 'flysquirrel', name: 'Tupai Terbang', short: '🐿️ Tupai', need: 6, speed: 4.3, x: 120, y: 360, vx: 3.8, vy: 2.4, dir: 1, prankCd: 75,
-        wildSay: ['Zzztt! Gesit banget! 🐿️', 'Meleset tuh! Wlee!', 'Susah kena kan? 😜'], calmSay: ['Meluncur pelan~ 🍃', 'Peluk hangat ya 🥺', 'Aku jaga di sini 💖'] }
+      { id: 'kumomochi', name: 'Kumo-Mochi', short: '☁️ Kumo-Mochi', need: 4, speed: 2.5, x: 55, y: 170, vx: 2.2, vy: 1.5, dir: 1, prankCd: 95,
+        wildSay: ['Melayang di awan~ ☁️😜', 'Coba klik aku pas gerak!', 'Lagi iseng nih Kumo!'], calmSay: ['Awan empuk buatmu ☁️💖', 'Jangan sedih ya 🥺', 'Kumo temani ngetik ✨'] },
+      { id: 'wingstar', name: 'Bintang Bersayap', short: '🪽 Sayap', need: 5, speed: 3.1, x: 190, y: 250, vx: -2.5, vy: 1.8, dir: -1, prankCd: 110,
+        wildSay: ['Wusshh! Terbang tinggi! 🪽', 'Meleset ya? Wlee!', 'Usil dikit ah~ ✨'], calmSay: ['Mengepak tenang~ 🕊️💖', 'Peluk hangat ya 🥺', 'Di sini buatmu ✨'] },
+      { id: 'zippygif', name: 'Gesit Lincah', short: '⚡ Gesit', need: 6, speed: 4.1, x: 120, y: 340, vx: 3.5, vy: 2.3, dir: 1, prankCd: 80,
+        wildSay: ['Zzztt! Gesit banget! ⚡', 'Susah kena kan? 😜', 'Tangkap kalau bisa!'], calmSay: ['Jalan pelan ya~ 💖', 'Tenang aja aku jaga 🥺', 'Semangat ya!'] }
     ];
     let selectedPetIdx = 0, aimingFood = false, isTypingDiary = false, isSadMood = false;
     let petFood = parseInt(localStorage.getItem('diary_pet_food') ?? '3', 10);
-    let petFedMap = JSON.parse(localStorage.getItem('diary_pet_fed_map') || '{"monkey":0,"wingpuffy":0,"flysquirrel":0}');
+    let petFedMap = JSON.parse(localStorage.getItem('diary_pet_fed_map') || '{"kumomochi":0,"wingstar":0,"zippygif":0}');
 
     function isCalmState() { return isTypingDiary || isSadMood; }
     function isPetCalm(p) { return (petFedMap[p.id] || 0) >= p.need || isCalmState(); }
     function updateFoodUI() { document.getElementById('food-count').textContent = petFood; const hb = document.getElementById('hub-food-badge'); if (hb) hb.textContent = petFood; localStorage.setItem('diary_pet_food', petFood); }
     function addPetFood(amount, reason) { petFood += amount; updateFoodUI(); document.getElementById('pet-status').textContent = `+${amount} 🍓 dari ${reason}!`; }
 
-    function renderCharacterSvg(p, calm) {
-      if (p.id === 'monkey') {
-        return `<svg width="56" height="56" viewBox="0 0 64 64" class="drop-shadow">
-          <path d="M44 40 Q58 34 54 22" fill="none" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
-          <g class="limb-a"><line x1="22" y1="36" x2="14" y2="52" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="54" r="4" fill="#fcd34d"/></g>
-          <g class="limb-b"><line x1="40" y1="36" x2="48" y2="52" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="54" r="4" fill="#fcd34d"/></g>
-          <g class="limb-b"><line x1="20" y1="26" x2="8" y2="34" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/><circle cx="7" cy="35" r="3.5" fill="#fcd34d"/></g>
-          <g class="limb-a"><line x1="42" y1="26" x2="54" y2="20" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/><circle cx="55" cy="19" r="3.5" fill="#fcd34d"/></g>
-          <ellipse cx="31" cy="34" rx="12" ry="13" fill="#92400e"/><ellipse cx="31" cy="35" rx="8" ry="9" fill="#fde68a"/>
-          <circle cx="17" cy="18" r="6" fill="#92400e"/><circle cx="45" cy="18" r="6" fill="#92400e"/>
-          <circle cx="31" cy="18" r="13" fill="#92400e"/><ellipse cx="31" cy="21" rx="9" ry="7" fill="#fde68a"/>
-          <circle cx="27" cy="17" r="2.2" fill="#1f2937"/><circle cx="35" cy="17" r="2.2" fill="#1f2937"/>
-          <path d="${calm ? 'M27 24 Q31 27 35 24' : 'M26 23 Q31 29 36 23'}" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/>
-        </svg>`;
+    function renderPetVisual(p, calm) {
+      if (p.id === 'kumomochi') {
+        return `<div class="flex flex-col items-center leading-none">
+          <div class="w-11 h-11 rounded-full bg-pink-100 border-2 border-pink-300 flex flex-col items-center justify-center shadow-sm">
+            <div class="flex gap-2 text-[10px] font-bold text-gray-700">${calm ? '<span>◡</span><span>◡</span>' : '<span>•</span><span>•</span>'}</div>
+            <div class="text-[10px] text-rose-500 font-bold">${calm ? '♥' : 'ω'}</div>
+          </div>
+          <div class="px-2 py-0.5 -mt-2 rounded-full bg-white border border-sky-200 text-[11px] shadow-sm whitespace-nowrap">☁️✨</div>
+        </div>`;
       }
-      if (p.id === 'wingpuffy') {
-        return `<svg width="58" height="56" viewBox="0 0 64 64" class="drop-shadow">
-          <g class="wing-flap"><ellipse cx="14" cy="28" rx="12" ry="6" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.5"/></g>
-          <g class="wing-flap"><ellipse cx="50" cy="28" rx="12" ry="6" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.5"/></g>
-          <g class="limb-a"><line x1="25" y1="44" x2="22" y2="56" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/></g>
-          <g class="limb-b"><line x1="39" y1="44" x2="42" y2="56" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/></g>
-          <g class="limb-b"><line x1="19" y1="32" x2="11" y2="38" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/></g>
-          <g class="limb-a"><line x1="45" y1="32" x2="53" y2="38" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/></g>
-          <circle cx="32" cy="31" r="16" fill="#fff1f2" stroke="#f9a8d4" stroke-width="2"/>
-          <circle cx="26" cy="29" r="2.4" fill="#4a3b47"/><circle cx="38" cy="29" r="2.4" fill="#4a3b47"/>
-          <circle cx="22" cy="33" r="3" fill="#fda4af" opacity="0.7"/><circle cx="42" cy="33" r="3" fill="#fda4af" opacity="0.7"/>
-          <path d="M29 35 Q32 38 35 35" fill="none" stroke="#db2777" stroke-width="2" stroke-linecap="round"/>
-        </svg>`;
-      }
-      return `<svg width="62" height="56" viewBox="0 0 68 64" class="drop-shadow">
-        <path d="M18 32 Q34 22 50 32 Q34 46 18 32 Z" fill="#fed7aa" stroke="#fb923c" stroke-width="1.5"/>
-        <path d="M18 34 Q4 26 8 42 Q12 48 20 38 Z" fill="#c2410c"/>
-        <g class="limb-a"><line x1="23" y1="38" x2="17" y2="52" stroke="#9a3412" stroke-width="4" stroke-linecap="round"/></g>
-        <g class="limb-b"><line x1="43" y1="38" x2="49" y2="52" stroke="#9a3412" stroke-width="4" stroke-linecap="round"/></g>
-        <g class="limb-b"><line x1="25" y1="28" x2="16" y2="20" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/></g>
-        <g class="limb-a"><line x1="43" y1="28" x2="52" y2="20" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/></g>
-        <circle cx="36" cy="24" r="11" fill="#ea580c"/><circle cx="38" cy="26" r="7" fill="#ffedd5"/>
-        <circle cx="39" cy="22" r="2.2" fill="#1f2937"/><circle cx="46" cy="23" r="2" fill="#4a3b47"/>
-      </svg>`;
+      const src = p.id === 'wingstar' ? PET_GIFS.winged : PET_GIFS.agile;
+      return `<img src="${src}" alt="${p.name}" class="w-16 h-16 object-contain drop-shadow ${calm ? 'opacity-90' : ''}" />`;
     }
-          function buildRoamingArena() {
+        function buildRoamingArena() {
       const arena = document.getElementById('roaming-arena');
       arena.innerHTML = wildPets.map((p, i) => `
         <div id="wpet-wrap-${i}" style="left:${p.x}px;top:${p.y}px;" class="absolute pointer-events-auto select-none cursor-pointer transition-transform duration-150" onclick="hitWildPet(${i},event)">
           <div id="wpet-bub-${i}" class="hidden mb-0.5 bg-white/95 border border-pink-200 text-gray-700 text-[9px] font-bold px-2 py-0.5 rounded-xl shadow whitespace-nowrap text-center"></div>
-          <div id="wpet-body-${i}">${renderCharacterSvg(p, false)}</div>
+          <div id="wpet-body-${i}">${renderPetVisual(p, false)}</div>
         </div>`).join('');
       renderPetPanel();
     }
@@ -509,8 +480,7 @@
     function armFoodMode() {
       if (isAppLocked()) return;
       if (petFood <= 0) { document.getElementById('pet-status').textContent = 'Stok 🍓 habis! Check-in, nulis, atau main game dulu ya'; return; }
-      aimingFood = !aimingFood;
-      document.body.classList.toggle('aiming-food', aimingFood);
+      aimingFood = !aimingFood; document.body.classList.toggle('aiming-food', aimingFood);
       document.getElementById('pet-status').textContent = aimingFood ? `🎯 Bidik & klik tepat ke badan ${wildPets[selectedPetIdx].name}!` : 'Bidik makanan dibatalkan.';
       renderPetPanel();
     }
@@ -519,35 +489,29 @@
       ev.stopPropagation(); if (isAppLocked()) return;
       const p = wildPets[i];
       if (!aimingFood) {
-        selectedPetIdx = i;
-        const pool = isPetCalm(p) ? p.calmSay : p.wildSay;
+        selectedPetIdx = i; const pool = isPetCalm(p) ? p.calmSay : p.wildSay;
         const msg = pool[Math.floor(Math.random() * pool.length)];
         showPetBubble(i, msg); document.getElementById('pet-status').textContent = `${p.name}: "${msg}"`;
         p.vx = -p.vx * 1.15; p.vy = -p.vy * 1.15; renderPetPanel(); return;
       }
       if (petFood <= 0) { aimingFood = false; document.body.classList.remove('aiming-food'); renderPetPanel(); return; }
       petFood--; aimingFood = false; document.body.classList.remove('aiming-food');
-      petFedMap[p.id] = (petFedMap[p.id] || 0) + 1;
-      localStorage.setItem('diary_pet_fed_map', JSON.stringify(petFedMap));
+      petFedMap[p.id] = (petFedMap[p.id] || 0) + 1; localStorage.setItem('diary_pet_fed_map', JSON.stringify(petFedMap));
       if (window.confetti) confetti({ particleCount: 30, spread: 55, origin: { x: ev.clientX / window.innerWidth, y: ev.clientY / window.innerHeight } });
       showPetBubble(i, 'Kena! Nyam 🍓💖');
-      document.getElementById('pet-status').textContent = `🎯 Kena! ${p.name} makan 🍓 (${petFedMap[p.id]}/${p.need})!`;
-      renderPetPanel();
+      document.getElementById('pet-status').textContent = `🎯 Kena! ${p.name} makan 🍓 (${petFedMap[p.id]}/${p.need})!`; renderPetPanel();
     }
     document.addEventListener('pointerdown', (e) => {
       if (!aimingFood || isAppLocked() || e.target.closest('#arm-food-btn')) return;
       aimingFood = false; document.body.classList.remove('aiming-food');
       const p = wildPets[selectedPetIdx];
-      p.vx = (Math.random() > 0.5 ? 1 : -1) * (p.speed * 1.35);
-      p.vy = (Math.random() > 0.5 ? 1 : -1) * (p.speed * 1.1);
-      document.getElementById('pet-status').textContent = `💨 Meleset! Kliknya belum kena ${p.name}!`;
-      renderPetPanel();
+      p.vx = (Math.random() > 0.5 ? 1 : -1) * (p.speed * 1.35); p.vy = (Math.random() > 0.5 ? 1 : -1) * (p.speed * 1.1);
+      document.getElementById('pet-status').textContent = `💨 Meleset! Kliknya belum kena ${p.name}!`; renderPetPanel();
     });
 
     function triggerPrank(i, p) {
       if (isAppLocked() || isCalmState() || isPetCalm(p)) return;
-      const msg = p.wildSay[Math.floor(Math.random() * p.wildSay.length)];
-      showPetBubble(i, msg);
+      const msg = p.wildSay[Math.floor(Math.random() * p.wildSay.length)]; showPetBubble(i, msg);
       if (!document.getElementById('game-hub-modal').classList.contains('hidden')) {
         const gc = document.getElementById('game-hub-card'); gc.classList.add('wild-shake'); setTimeout(() => gc.classList.remove('wild-shake'), 600);
       } else if (songsList.length && Math.random() < 0.45) {
@@ -561,40 +525,71 @@
       wildPets.forEach((p, i) => {
         const spdMul = calmAll ? 0.25 : (isPetCalm(p) ? 0.55 : 1.0);
         p.x += p.vx * spdMul * 2.2; p.y += p.vy * spdMul * 2.2;
-        if (p.x >= maxX) { p.x = maxX; p.vx = -Math.abs(p.vx); }
-        if (p.x <= 8) { p.x = 8; p.vx = Math.abs(p.vx); }
-        if (p.y >= maxY) { p.y = maxY; p.vy = -Math.abs(p.vy); }
-        if (p.y <= 68) { p.y = 68; p.vy = Math.abs(p.vy); }
+        if (p.x >= maxX) { p.x = maxX; p.vx = -Math.abs(p.vx); } if (p.x <= 8) { p.x = 8; p.vx = Math.abs(p.vx); }
+        if (p.y >= maxY) { p.y = maxY; p.vy = -Math.abs(p.vy); } if (p.y <= 68) { p.y = 68; p.vy = Math.abs(p.vy); }
         if (Math.random() < 0.04) { p.vx += (Math.random() - 0.5) * 1.8; p.vy += (Math.random() - 0.5) * 1.8; }
         p.dir = p.vx >= 0 ? 1 : -1;
         const wrap = document.getElementById('wpet-wrap-' + i), bodyEl = document.getElementById('wpet-body-' + i);
-        if (wrap && bodyEl) { wrap.style.left = p.x + 'px'; wrap.style.top = p.y + 'px'; bodyEl.innerHTML = renderCharacterSvg(p, isPetCalm(p)); bodyEl.style.transform = `scaleX(${p.dir})`; }
+        if (wrap && bodyEl) { wrap.style.left = p.x + 'px'; wrap.style.top = p.y + 'px'; bodyEl.innerHTML = renderPetVisual(p, isPetCalm(p)); bodyEl.style.transform = `scaleX(${p.dir})`; }
         if (!calmAll && --p.prankCd <= 0) { p.prankCd = 85 + Math.floor(Math.random() * 90); triggerPrank(i, p); }
       });
     }, 60);
-          function openGameHub() { updateFoodUI(); document.getElementById('game-hub-modal').classList.remove('hidden'); }
-    function closeGameHub() { document.getElementById('game-hub-modal').classList.add('hidden'); }
-    function winGameRound(name) { addPetFood(1, name); if (window.confetti) confetti({ particleCount: 35, spread: 50, origin: { y: 0.6 } }); document.getElementById('game-stage').innerHTML = `<div class="space-y-2"><div class="text-4xl">🎉🍓</div><p class="text-sm font-bold accent-text">Hebat! Ingatanmu Tajam!</p><p class="text-xs text-gray-600">Dapat <b>+1 Makanan 🍓</b></p></div>`; }
+
+    let arkTimer = null;
+    function stopArkanoid() { if (arkTimer) { clearInterval(arkTimer); arkTimer = null; } }
+    function openGameHub() { updateFoodUI(); document.getElementById('game-hub-modal').classList.remove('hidden'); }
+    function closeGameHub() { stopArkanoid(); document.getElementById('game-hub-modal').classList.add('hidden'); }
+    function winGameRound(name) { stopArkanoid(); addPetFood(1, name); if (window.confetti) confetti({ particleCount: 35, spread: 50, origin: { y: 0.6 } }); document.getElementById('game-stage').innerHTML = `<div class="space-y-2"><div class="text-4xl">🎉🍓</div><p class="text-sm font-bold accent-text">Hebat! Target Selesai!</p><p class="text-xs text-gray-600">Dapat <b>+1 Makanan 🍓</b></p></div>`; }
     let gState = {};
     function startMiniGame(num) {
-      const stage = document.getElementById('game-stage');
-      if (num === 1) { const items = ['🍓','🐒','🌸','⭐','🍓','🐒','🌸','⭐'].sort(() => Math.random() - 0.5); gState = { items, open: [], matched: 0 }; stage.innerHTML = `<p class="text-[11px] font-bold mb-2">Temukan 4 Pasang Kartu!</p><div class="grid grid-cols-4 gap-2">${items.map((_, i) => `<button id="mc-${i}" onclick="flipMc(${i})" class="w-12 h-12 rounded-xl bg-white border border-pink-200 text-xl font-bold">❓</button>`).join('')}</div>`; }
+      stopArkanoid(); const stage = document.getElementById('game-stage');
+      if (num === 1) { const items = ['🍓','☁️','🌸','⭐','🍓','☁️','🌸','⭐'].sort(() => Math.random() - 0.5); gState = { items, open: [], matched: 0 }; stage.innerHTML = `<p class="text-[11px] font-bold mb-2">Temukan 4 Pasang Kartu!</p><div class="grid grid-cols-4 gap-2">${items.map((_, i) => `<button id="mc-${i}" onclick="flipMc(${i})" class="w-12 h-12 rounded-xl bg-white border border-pink-200 text-xl font-bold">❓</button>`).join('')}</div>`; }
       else if (num === 2) { const cols = ['bg-pink-400','bg-purple-400','bg-emerald-400','bg-amber-400'], seq = [0,1,2,3].map(() => Math.floor(Math.random()*4)); gState = { seq, step: 0, locked: true }; stage.innerHTML = `<p id="sim-msg" class="text-xs font-bold mb-2">Perhatikan urutan lampu...</p><div class="grid grid-cols-2 gap-2.5">${cols.map((c, i) => `<button id="sim-${i}" onclick="pressSim(${i})" class="w-16 h-16 rounded-2xl ${c} opacity-40 transition"></button>`).join('')}</div>`; seq.forEach((cIdx, t) => setTimeout(() => { const b = document.getElementById('sim-'+cIdx); if(!b) return; b.classList.remove('opacity-40'); playTouchChime(440 + cIdx*110); setTimeout(() => b.classList.add('opacity-40'), 450); if (t === seq.length - 1) setTimeout(() => { gState.locked = false; const m = document.getElementById('sim-msg'); if(m) m.textContent = 'Ulangi urutannya!'; }, 550); }, (t + 1) * 750)); }
       else if (num === 3) { const code = String(Math.floor(10000 + Math.random() * 90000)); stage.innerHTML = `<p class="text-xs font-bold mb-1">Ingat 5 angka ini (3 detik):</p><div id="fn-disp" class="text-3xl font-bold tracking-widest accent-text my-3">${code}</div>`; setTimeout(() => { if (!document.getElementById('fn-disp')) return; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketik 5 angka tadi:</p><input id="fn-inp" type="number" class="w-36 text-center text-lg rounded-xl border py-1 mb-2" /><button onclick="if(document.getElementById('fn-inp').value==='${code}')winGameRound('Angka Kilat');else alert('Coba lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`; }, 3000); }
       else if (num === 4) { const pool = ['🍓','🍰','🥛','🍎','🍪','🥕','🍌','🧁'], want = [...pool].sort(() => Math.random()-0.5).slice(0,3); gState = { want, picked: [] }; stage.innerHTML = `<p class="text-xs font-bold mb-2">Pesanan hewan (3.5 detik):</p><div class="text-3xl space-x-3 my-2">${want.join(' ')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Pilih 3 pesanan tadi:</p><div class="grid grid-cols-4 gap-2">${pool.map(ic => `<button onclick="pickShop(this,'${ic}')" class="p-2 bg-white rounded-xl border text-2xl">${ic}</button>`).join('')}</div>`; }, 3500); }
-      else if (num === 5) { const base = ['🌸','🦋','⭐','🎀','🍓','🐿️'], chIdx = Math.floor(Math.random()*6), changed = [...base]; changed[chIdx] = '🦄'; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat posisi 6 gambar ini:</p><div class="grid grid-cols-3 gap-2 text-2xl">${base.map(x => `<div class="bg-white p-2 rounded-xl border">${x}</div>`).join('')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk yang baru berubah!</p><div class="grid grid-cols-3 gap-2 text-2xl">${changed.map((x, i) => `<button onclick="if(${i}===${chIdx})winGameRound('Tebak Perubahan');else alert('Bukan itu!');" class="bg-white p-2 rounded-xl border">${x}</button>`).join('')}</div>`; }, 3500); }
+      else if (num === 5) { const base = ['🌸','🦋','⭐','🎀','🍓','☁️'], chIdx = Math.floor(Math.random()*6), changed = [...base]; changed[chIdx] = '🦄'; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat posisi 6 gambar ini:</p><div class="grid grid-cols-3 gap-2 text-2xl">${base.map(x => `<div class="bg-white p-2 rounded-xl border">${x}</div>`).join('')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk yang baru berubah!</p><div class="grid grid-cols-3 gap-2 text-2xl">${changed.map((x, i) => `<button onclick="if(${i}===${chIdx})winGameRound('Tebak Perubahan');else alert('Bukan itu!');" class="bg-white p-2 rounded-xl border">${x}</button>`).join('')}</div>`; }, 3500); }
       else if (num === 6) { const seq = ['🌸','🦋','⭐','🍓'].sort(() => Math.random()-0.5); gState = { rev: [...seq].reverse(), idx: 0 }; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat urutan ini:</p><div class="text-2xl space-x-2 my-2">${seq.join(' ➔ ')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Tekan dari BELAKANG ke DEPAN:</p><div class="flex gap-2">${['🌸','🦋','⭐','🍓'].map(ic => `<button onclick="pressRev(this,'${ic}')" class="p-3 bg-white rounded-xl border text-2xl">${ic}</button>`).join('')}</div>`; }, 3000); }
       else if (num === 7) { const lit = [0,1,2,3,4,5,6,7,8].sort(() => Math.random()-0.5).slice(0,3); gState = { lit, found: [] }; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat 3 kotak pink:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<div class="w-11 h-11 rounded-xl border ${lit.includes(i)?'bg-pink-400':'bg-white'}"></div>`).join('')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk 3 kotak tadi:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<button onclick="tapGrid(this,${i})" class="w-11 h-11 rounded-xl border bg-white"></button>`).join('')}</div>`; }, 2800); }
       else if (num === 8) { const words = ['BAHAGIA','PELANGI','BINTANG','TERSENYUM','SEMANGAT'], w = words[Math.floor(Math.random()*words.length)]; stage.innerHTML = `<p class="text-xs font-bold mb-1">Ingat kata ini:</p><div class="text-2xl font-bold accent-text my-3">${w}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketik kata tadi:</p><input id="wr-inp" class="w-40 text-center uppercase text-sm font-bold rounded-xl border py-1.5 mb-2" /><button onclick="if(document.getElementById('wr-inp').value.trim().toUpperCase()==='${w}')winGameRound('Kata Rahasia');else alert('Coba lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`; }, 2500); }
       else if (num === 9) { const a = Math.floor(3 + Math.random()*9), b = Math.floor(2 + Math.random()*8); stage.innerHTML = `<p class="text-xs font-bold">Angka pertama:</p><div class="text-4xl font-bold accent-text my-3">${a}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ditambah <b>${b}</b> jadi berapa?</p><input id="mt-inp" type="number" class="w-28 text-center text-lg rounded-xl border py-1 mb-2" /><button onclick="if(parseInt(document.getElementById('mt-inp').value)===${a+b})winGameRound('Hitung Ingat');else alert('Belum tepat!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Jawab</button>`; }, 2200); }
       else if (num === 10) { if (!allDiaries.length) { stage.innerHTML = `<p class="text-xs text-gray-500">Tulis 1 diary dulu supaya kuis kenangan muncul! 💖</p>`; return; } const pick = allDiaries[Math.floor(Math.random()*allDiaries.length)], dStr = new Date(pick.created_at).toLocaleDateString('id-ID', { day:'numeric', month:'short' }); const moods = ['Senang 😊','Semangat ✨','Biasa Aja 😌','Lelah 😴','Sedih 🥺']; stage.innerHTML = `<p class="text-xs font-bold mb-1">Pada <b>${dStr}</b> ("${escapeHtml((pick.content||'Kenangan foto').slice(0,26))}..."), perasaanmu saat itu?</p><div class="grid grid-cols-2 gap-1.5 mt-2 w-full">${moods.map(m => `<button onclick="if('${m}'==='${pick.mood}')winGameRound('Kuis Diary');else alert('Ingat lagi yuk!');" class="p-2 bg-white rounded-xl border text-[11px] font-bold">${m}</button>`).join('')}</div>`; }
+      else if (num === 11) {
+        stage.innerHTML = `<p id="ark-info" class="text-[11px] font-bold mb-1 text-cyan-800">Geser papan • Kenaikan 3 Hewan: <span id="ark-hit-cnt">0</span>/3</p><canvas id="ark-canvas" width="290" height="175" class="rounded-xl bg-sky-50 border border-cyan-200 touch-none"></canvas>`;
+        const ac = document.getElementById('ark-canvas'), actx = ac.getContext('2d');
+        const targets = [
+          { x: 45, y: 36, vx: 1.5, r: 16, hit: false, label: '☁️' },
+          { x: 145, y: 54, vx: -1.7, r: 16, hit: false, label: '🪽' },
+          { x: 240, y: 36, vx: 1.9, r: 16, hit: false, label: '⚡' }
+        ];
+        let padX = 115, padW = 64, ball = { x: 145, y: 120, vx: 2.3, vy: -2.5, r: 6 }, hits = 0;
+        const movePad = (ev) => { const rect = ac.getBoundingClientRect(), cx = ev.touches ? ev.touches[0].clientX : ev.clientX; padX = Math.max(0, Math.min(ac.width - padW, cx - rect.left - padW / 2)); };
+        ac.addEventListener('pointermove', movePad); ac.addEventListener('touchmove', movePad, { passive: true });
+        arkTimer = setInterval(() => {
+          actx.clearRect(0, 0, ac.width, ac.height);
+          ball.x += ball.vx; ball.y += ball.vy;
+          if (ball.x - ball.r < 0 || ball.x + ball.r > ac.width) ball.vx *= -1;
+          if (ball.y - ball.r < 0) ball.vy *= -1;
+          if (ball.y + ball.r >= ac.height - 14 && ball.y - ball.r <= ac.height - 6 && ball.x >= padX && ball.x <= padX + padW && ball.vy > 0) ball.vy = -Math.abs(ball.vy);
+          if (ball.y > ac.height + 10) { ball.x = padX + padW / 2; ball.y = ac.height - 24; ball.vy = -2.4; }
+          targets.forEach(t => {
+            t.x += t.vx; if (t.x - t.r < 4 || t.x + t.r > ac.width - 4) t.vx *= -1;
+            const dx = ball.x - t.x, dy = ball.y - t.y;
+            if (!t.hit && Math.hypot(dx, dy) < ball.r + t.r) { t.hit = true; hits++; ball.vy *= -1; playTouchChime(780); const hc = document.getElementById('ark-hit-cnt'); if (hc) hc.textContent = hits; }
+            actx.font = '20px sans-serif'; actx.textAlign = 'center'; actx.textBaseline = 'middle';
+            actx.globalAlpha = t.hit ? 0.35 : 1; actx.fillText(t.label, t.x, t.y); actx.globalAlpha = 1;
+          });
+          actx.fillStyle = '#db2777'; actx.beginPath(); actx.roundRect(padX, ac.height - 14, padW, 7, 4); actx.fill();
+          actx.fillStyle = '#0284c7'; actx.beginPath(); actx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); actx.fill();
+          if (hits >= 3) winGameRound('Arkanoid 3 Hewan');
+        }, 25);
+      }
     }
     function flipMc(i) { if (gState.open.length >= 2 || gState.open.includes(i)) return; const b = document.getElementById('mc-'+i); b.textContent = gState.items[i]; gState.open.push(i); if (gState.open.length === 2) { const [a, c] = gState.open; if (gState.items[a] === gState.items[c]) { gState.matched++; gState.open = []; if (gState.matched === 4) setTimeout(() => winGameRound('Cocok Kartu'), 300); } else setTimeout(() => { document.getElementById('mc-'+a).textContent = '❓'; document.getElementById('mc-'+c).textContent = '❓'; gState.open = []; }, 650); } }
     function pressSim(i) { if (gState.locked) return; playTouchChime(440 + i*110); if (gState.seq[gState.step] === i) { gState.step++; if (gState.step === gState.seq.length) winGameRound('Simon Warna'); } else { alert('Urutan salah!'); startMiniGame(2); } }
     function pickShop(btn, ic) { if (gState.want.includes(ic) && !gState.picked.includes(ic)) { gState.picked.push(ic); btn.classList.add('bg-emerald-100'); if (gState.picked.length === 3) winGameRound('Belanja Hewan'); } else alert('Bukan itu!'); }
     function pressRev(btn, ic) { if (gState.rev[gState.idx] === ic) { btn.classList.add('bg-pink-100'); gState.idx++; if (gState.idx === 4) winGameRound('Urutan Balik'); } else { alert('Urutan terbalik salah!'); startMiniGame(6); } }
     function tapGrid(btn, i) { if (gState.lit.includes(i) && !gState.found.includes(i)) { gState.found.push(i); btn.classList.replace('bg-white','bg-pink-400'); if (gState.found.length === 3) winGameRound('Kotak Nyala'); } else alert('Bukan kotak yang menyala!'); }
-         let todos = JSON.parse(localStorage.getItem('diary_todos') || '[]');
+        let todos = JSON.parse(localStorage.getItem('diary_todos') || '[]');
     function renderTodos() { const listEl = document.getElementById('todo-list'); document.getElementById('todo-count').textContent = `${todos.filter(t => !t.done).length} aktif`; listEl.innerHTML = !todos.length ? '<p class="text-[10px] text-gray-400 italic">Belum ada pengingat.</p>' : todos.map((t, idx) => `<div class="flex items-center justify-between bg-pink-50/70 px-2.5 py-1 rounded-lg text-[11px]"><button onclick="toggleTodo(${idx})" class="text-left flex-1 truncate ${t.done ? 'line-through text-gray-400' : 'text-gray-700 font-medium'}">${t.done ? '✅' : '⬜'} ${escapeHtml(t.text)}</button><button onclick="removeTodo(${idx})" class="text-[10px] text-gray-400 pl-1">✕</button></div>`).join(''); }
     function addTodo() { const inp = document.getElementById('todo-input'), val = inp.value.trim(); if (!val) return; todos.unshift({ text: val, done: false }); localStorage.setItem('diary_todos', JSON.stringify(todos)); inp.value = ''; renderTodos(); }
     function toggleTodo(idx) { todos[idx].done = !todos[idx].done; localStorage.setItem('diary_todos', JSON.stringify(todos)); renderTodos(); }
@@ -621,7 +616,7 @@
     let currentQuoteIndex = new Date().getDate() % dailyQuotes.length, selectedMood = 'Senang 😊', selectedFile = null, selectedMediaKind = null, allDiaries = [], currentTab = 'all', songsList = [], currentSongIdx = 0;
 
     window.addEventListener('DOMContentLoaded', async () => {
-      updateSfxIcon(); renderCheckinUI(); buildRoamingArena(); renderTodos();
+      updateSfxIcon(); renderCheckinUI(); initDolphinGifs(); buildRoamingArena(); renderTodos();
       const ta = document.getElementById('diary-content');
       ta.addEventListener('focus', () => { isTypingDiary = true; renderPetPanel(); });
       ta.addEventListener('blur', () => { isTypingDiary = false; renderPetPanel(); });
@@ -659,7 +654,8 @@
         document.getElementById('diary-content').value = ''; document.getElementById('diary-tags').value = ''; clearMedia(); await loadDiaries();
       } catch (err) { alert('Gagal: ' + err.message); } finally { btn.disabled = false; }
     }
-          async function loadDiaries() { const { data } = await db.from('diaries').select('*').order('created_at', { ascending: false }); if (data) { allDiaries = data; document.getElementById('star-counter').textContent = `⭐ ${allDiaries.length}`; renderCurrentView(); } }
+
+    async function loadDiaries() { const { data } = await db.from('diaries').select('*').order('created_at', { ascending: false }); if (data) { allDiaries = data; document.getElementById('star-counter').textContent = `⭐ ${allDiaries.length}`; renderCurrentView(); } }
     async function deleteDiary(id) { if (!confirm('Hapus kenangan ini?')) return; await db.from('diaries').delete().eq('id', id); await loadDiaries(); }
     function openRandomMemory() { if (!allDiaries.length) return; document.getElementById('random-memory-body').innerHTML = renderSingleCard(allDiaries[Math.floor(Math.random() * allDiaries.length)]); document.getElementById('random-modal').classList.remove('hidden'); }
     function closeRandomModal() { document.getElementById('random-modal').classList.add('hidden'); }
@@ -696,36 +692,20 @@
       const c = document.createElement('canvas'); c.width = 512; c.height = 512;
       const g = c.getContext('2d'), st = getComputedStyle(document.body);
       const grad = g.createLinearGradient(0, 0, 512, 512);
-      grad.addColorStop(0, st.getPropertyValue('--art-c1').trim() || '#f472b6');
-      grad.addColorStop(1, st.getPropertyValue('--art-c2').trim() || '#c084fc');
+      grad.addColorStop(0, st.getPropertyValue('--art-c1').trim() || '#f472b6'); grad.addColorStop(1, st.getPropertyValue('--art-c2').trim() || '#c084fc');
       g.fillStyle = grad; g.fillRect(0, 0, 512, 512);
       g.fillStyle = 'rgba(255,255,255,0.22)'; g.beginPath(); g.arc(256, 256, 195, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#ffffff'; g.font = 'bold 58px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText('VARDOMSEAS', 256, 256);
-      c.toBlob((blob) => {
-        if (!blob) return;
-        if (currentArtBlobUrl) URL.revokeObjectURL(currentArtBlobUrl);
-        currentArtBlobUrl = URL.createObjectURL(blob);
-        const s = songsList[currentSongIdx];
-        navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: 'VARDOMSEAS', album: 'My Sweet Diary', artwork: [{ src: currentArtBlobUrl, sizes: '512x512', type: 'image/png' }] });
-      }, 'image/png');
+      g.fillStyle = '#ffffff'; g.font = 'bold 58px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('VARDOMSEAS', 256, 256);
+      c.toBlob((blob) => { if (!blob) return; if (currentArtBlobUrl) URL.revokeObjectURL(currentArtBlobUrl); currentArtBlobUrl = URL.createObjectURL(blob); const s = songsList[currentSongIdx]; navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: 'VARDOMSEAS', album: 'My Sweet Diary', artwork: [{ src: currentArtBlobUrl, sizes: '512x512', type: 'image/png' }] }); }, 'image/png');
     }
     function openPlaylistModal() { document.getElementById('playlist-modal').classList.remove('hidden'); }
     function closePlaylistModal() { document.getElementById('playlist-modal').classList.add('hidden'); }
     async function loadSongs() { const { data } = await db.from('songs').select('*').order('id', { ascending: true }); songsList = data || []; document.getElementById('song-count-label').textContent = songsList.length; renderSongListUI(); if (songsList.length > 0 && !audioEl.src) loadSongAtIndex(0, false); }
     function loadSongAtIndex(idx, autoPlay = true) {
-      if (!songsList.length) return;
-      currentSongIdx = (idx + songsList.length) % songsList.length;
-      const s = songsList[currentSongIdx];
-      document.getElementById('song-title').textContent = s.title;
-      document.getElementById('song-artist').textContent = `Lagu ${currentSongIdx + 1}/${songsList.length} • Ketuk daftar 📋`;
+      if (!songsList.length) return; currentSongIdx = (idx + songsList.length) % songsList.length; const s = songsList[currentSongIdx];
+      document.getElementById('song-title').textContent = s.title; document.getElementById('song-artist').textContent = `Lagu ${currentSongIdx + 1}/${songsList.length} • Ketuk daftar 📋`;
       audioEl.src = s.audio_url; updateLockscreenArtwork();
-      if ('mediaSession' in navigator) {
-        navigator.mediaSession.setActionHandler('play', () => { if (!isAppLocked()) togglePlay(); });
-        navigator.mediaSession.setActionHandler('pause', () => { if (!isAppLocked()) togglePlay(); });
-        navigator.mediaSession.setActionHandler('previoustrack', () => { if (!isAppLocked()) prevSong(); });
-        navigator.mediaSession.setActionHandler('nexttrack', () => { if (!isAppLocked()) nextSong(); });
-      }
+      if ('mediaSession' in navigator) { navigator.mediaSession.setActionHandler('play', () => { if (!isAppLocked()) togglePlay(); }); navigator.mediaSession.setActionHandler('pause', () => { if (!isAppLocked()) togglePlay(); }); navigator.mediaSession.setActionHandler('previoustrack', () => { if (!isAppLocked()) prevSong(); }); navigator.mediaSession.setActionHandler('nexttrack', () => { if (!isAppLocked()) nextSong(); }); }
       if (autoPlay) audioEl.play().then(() => updatePlayUI(true)).catch(() => updatePlayUI(false));
     }
     function togglePlay() { if (!songsList.length) { openPlaylistModal(); return; } if (audioEl.paused) { if (!audioEl.src) loadSongAtIndex(0, true); else audioEl.play().then(() => updatePlayUI(true)).catch(() => {}); } else { audioEl.pause(); updatePlayUI(false); } }
@@ -733,16 +713,73 @@
     function prevSong() { loadSongAtIndex(currentSongIdx - 1, true); }
     audioEl.addEventListener('ended', () => { if (loopMode === 'one') loadSongAtIndex(currentSongIdx, true); else nextSong(); });
     function updatePlayUI(p) { playBtn.textContent = p ? '⏸️' : '▶️'; vinylEl.classList.toggle('paused-spin', !p); }
-    async function uploadMultipleSongs() { const files = Array.from(document.getElementById('child-song-file').files); if (!files.length) return; const btn = document.getElementById('child-upload-song-btn'); btn.disabled = true; let ok = 0; try { for (let i = 0; i < files.length; i++) { const f = files[i], title = f.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim() || `Lagu ${i + 1}`; btn.textContent = `⏳ ${i + 1}/${files.length}...`; const fn = `song_${Date.now()}_${i}.${f.name.split('.').pop()}`; await db.storage.from('diary-media').upload(fn, f); await db.from('songs').insert([{ title, audio_url: db.storage.from('diary-media').getPublicUrl(fn).data.publicUrl }]); ok++; } document.getElementById('child-song-file').value = ''; await loadSongs(); alert(`Berhasil ${ok} lagu 🎶`); } finally { btn.disabled = false; btn.textContent = '🚀 Unggah Banyak Lagu'; } }
-    function renderSongListUI() { document.getElementById('child-song-list').innerHTML = songsList.map((s, idx) => `<div class="flex justify-between bg-pink-50 px-3 py-2 rounded-xl text-xs"><button onclick="loadSongAtIndex(${idx},true);closePlaylistModal();" class="truncate flex-1 text-left font-semibold">▶️ ${escapeHtml(s.title)}</button><button onclick="deleteSong(${s.id})" class="text-red-400 font-bold pl-2">Hapus</button></div>`).join(''); }
+        async function uploadMultipleSongs() {
+      const files = Array.from(document.getElementById('child-song-file').files);
+      if (!files.length) return;
+      const btn = document.getElementById('child-upload-song-btn');
+      btn.disabled = true;
+      let ok = 0;
+      try {
+        for (let i = 0; i < files.length; i++) {
+          const f = files[i];
+          const title = f.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim() || `Lagu ${i + 1}`;
+          btn.textContent = `⏳ ${i + 1}/${files.length}...`;
+          const fn = `song_${Date.now()}_${i}.${f.name.split('.').pop()}`;
+          await db.storage.from('diary-media').upload(fn, f);
+          const url = db.storage.from('diary-media').getPublicUrl(fn).data.publicUrl;
+          await db.from('songs').insert([{ title, audio_url: url }]);
+          ok++;
+        }
+        document.getElementById('child-song-file').value = '';
+        await loadSongs();
+        alert(`Berhasil ${ok} lagu 🎶`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚀 Unggah Banyak Lagu';
+      }
+    }
+
+    function renderSongListUI() {
+      document.getElementById('child-song-list').innerHTML = songsList.map((s, idx) =>
+        `<div class="flex justify-between bg-pink-50 px-3 py-2 rounded-xl text-xs">
+          <button onclick="loadSongAtIndex(${idx},true);closePlaylistModal();" class="truncate flex-1 text-left font-semibold">▶️ ${escapeHtml(s.title)}</button>
+          <button onclick="deleteSong(${s.id})" class="text-red-400 font-bold pl-2">Hapus</button>
+        </div>`
+      ).join('');
+    }
     async function deleteSong(id) { await db.from('songs').delete().eq('id', id); await loadSongs(); }
 
     let tapCount = 0, tapTimer = null;
-    document.getElementById('secret-title').addEventListener('click', () => { tapCount++; clearTimeout(tapTimer); tapTimer = setTimeout(() => tapCount = 0, 1500); if (tapCount >= 10) { tapCount = 0; document.getElementById('guardian-modal').classList.remove('hidden'); document.getElementById('pin-gate').classList.remove('hidden'); document.getElementById('guardian-panel').classList.add('hidden'); } });
+    document.getElementById('secret-title').addEventListener('click', () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => tapCount = 0, 1500);
+      if (tapCount >= 10) {
+        tapCount = 0;
+        document.getElementById('guardian-modal').classList.remove('hidden');
+        document.getElementById('pin-gate').classList.remove('hidden');
+        document.getElementById('guardian-panel').classList.add('hidden');
+      }
+    });
     function closeGuardianModal() { document.getElementById('guardian-modal').classList.add('hidden'); }
-    function verifyGuardianPin() { if (document.getElementById('pin-input').value === guardianPin) { document.getElementById('pin-gate').classList.add('hidden'); document.getElementById('guardian-panel').classList.remove('hidden'); } else alert('PIN salah!'); }
-    async function changeGuardianPin() { const np = document.getElementById('new-pin-input').value.trim(); if (np.length < 4) return; await db.from('app_settings').upsert({ id: 1, guardian_pin: np }); guardianPin = np; alert('PIN diubah!'); }
-    function resetSeaPinByGuardian() { seaPin = '0000'; localStorage.setItem('diary_sea_pin', '0000'); alert('PIN Sea berhasil direset ke 0000!'); }
+    function verifyGuardianPin() {
+      if (document.getElementById('pin-input').value === guardianPin) {
+        document.getElementById('pin-gate').classList.add('hidden');
+        document.getElementById('guardian-panel').classList.remove('hidden');
+      } else alert('PIN salah!');
+    }
+    async function changeGuardianPin() {
+      const np = document.getElementById('new-pin-input').value.trim();
+      if (np.length < 4) return;
+      await db.from('app_settings').upsert({ id: 1, guardian_pin: np });
+      guardianPin = np;
+      alert('PIN diubah!');
+    }
+    function resetSeaPinByGuardian() {
+      seaPin = '0000';
+      localStorage.setItem('diary_sea_pin', '0000');
+      alert('PIN Sea berhasil direset ke 0000!');
+    }
   </script>
 </body>
 </html>
