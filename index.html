@@ -99,30 +99,30 @@
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-xs font-bold accent-text">🐾 Kawanan GIF & Kumo-Mochi</span>
+            <span class="text-xs font-bold accent-text">🐾 Kawanan GIF Aktif</span>
             <span id="calm-mode-badge" class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⚡ Aktif Mengganggu</span>
           </div>
-          <p id="pet-status" class="text-[10px] text-gray-600 font-medium mt-0.5">Klik 🍓 lalu klik tepat ke badan hewan untuk memberi makan!</p>
+          <p id="pet-status" class="text-[10px] text-gray-600 font-medium mt-0.5">Klik 🍓 lalu klik tepat ke badan hewan GIF untuk memberi makan!</p>
         </div>
-        <button onclick="openGameHub()" class="shrink-0 accent-btn text-white font-bold text-[10px] px-3 py-2.5 rounded-2xl shadow text-center leading-tight">
-          <div class="text-base">🎮</div>
-          <div>11 Game<br/>& Arkanoid</div>
+        <button onclick="openGameHub()" class="shrink-0 accent-btn text-white font-bold text-[10px] px-2.5 py-2 rounded-2xl shadow text-center leading-tight">
+          <div>🎮 11 Game</div>
+          <div>&amp; Arkanoid</div>
         </button>
       </div>
 
       <div id="pet-roster-pills" class="grid grid-cols-3 gap-1.5"></div>
 
       <div class="bg-pink-50/70 rounded-2xl p-2.5 border border-pink-100 space-y-1.5">
-        <div class="flex items-center justify-between text-[10px] font-bold">
-          <span>Target Terpilih: <span id="selected-pet-title" class="accent-text">Kumo-Mochi</span></span>
-          <span id="tame-label" class="text-gray-600">0%</span>
+        <div class="flex items-center justify-between text-[10px] font-bold gap-2">
+          <span class="truncate">Target: <span id="selected-pet-title" class="accent-text">Kumo-Mochi</span></span>
+          <span id="tame-label" class="text-gray-600 shrink-0">0%</span>
         </div>
         <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-pink-100">
           <div id="tame-bar" class="h-full accent-btn transition-all duration-500" style="width: 0%"></div>
         </div>
         <div class="flex items-center gap-2 pt-1">
-          <button id="arm-food-btn" onclick="armFoodMode()" class="flex-1 text-[10px] font-bold bg-amber-100 text-amber-900 py-2 rounded-xl border border-amber-300 shadow-sm">
-            🍓 Ambil Makanan (<span id="food-count">3</span>) → Lalu Klik Hewan!
+          <button id="arm-food-btn" onclick="armFoodMode()" class="flex-1 text-[10px] font-bold bg-amber-100 text-amber-900 py-2 px-2 rounded-xl border border-amber-300 shadow-sm truncate">
+            🍓 Ambil Makanan (<span id="food-count">3</span>) → Klik Hewan!
           </button>
         </div>
       </div>
@@ -241,17 +241,17 @@
         <button onclick="closeGameHub()" class="text-gray-400 font-bold text-lg px-1">✕</button>
       </div>
       <div class="grid grid-cols-2 gap-1.5">
-        <button onclick="startMiniGame(1)" class="text-left p-2 rounded-2xl bg-pink-50 border border-pink-100 text-[11px] font-bold">1. 🃏 Cocok Kartu</button>
-        <button onclick="startMiniGame(2)" class="text-left p-2 rounded-2xl bg-purple-50 border border-purple-100 text-[11px] font-bold">2. 🎵 Simon Warna</button>
-        <button onclick="startMiniGame(3)" class="text-left p-2 rounded-2xl bg-amber-50 border border-amber-100 text-[11px] font-bold">3. 🔢 Angka Kilat</button>
-        <button onclick="startMiniGame(4)" class="text-left p-2 rounded-2xl bg-emerald-50 border border-emerald-100 text-[11px] font-bold">4. 🛍️ Belanja Hewan</button>
-        <button onclick="startMiniGame(5)" class="text-left p-2 rounded-2xl bg-sky-50 border border-sky-100 text-[11px] font-bold">5. 🔍 Apa Berubah?</button>
-        <button onclick="startMiniGame(6)" class="text-left p-2 rounded-2xl bg-rose-50 border border-rose-100 text-[11px] font-bold">6. ⏪ Urutan Balik</button>
-        <button onclick="startMiniGame(7)" class="text-left p-2 rounded-2xl bg-indigo-50 border border-indigo-100 text-[11px] font-bold">7. 📍 Kotak Nyala</button>
-        <button onclick="startMiniGame(8)" class="text-left p-2 rounded-2xl bg-teal-50 border border-teal-100 text-[11px] font-bold">8. 🔤 Kata Rahasia</button>
-        <button onclick="startMiniGame(9)" class="text-left p-2 rounded-2xl bg-orange-50 border border-orange-100 text-[11px] font-bold">9. 🧮 Hitung Ingat</button>
-        <button onclick="startMiniGame(10)" class="text-left p-2 rounded-2xl bg-fuchsia-50 border border-fuchsia-100 text-[11px] font-bold">10. 📖 Kuis Diary</button>
-        <button onclick="startMiniGame(11)" class="col-span-2 text-center p-2 rounded-2xl bg-cyan-50 border border-cyan-200 text-[11px] font-bold text-cyan-800">11. 🏓 Arkanoid / Breakout — Kena 3 Hewan!</button>
+        <button onclick="startMiniGame(1)" class="text-left p-2 rounded-2xl bg-pink-50 border border-pink-100 text-[10px] font-bold">1. 🃏 Cocok Kartu</button>
+        <button onclick="startMiniGame(2)" class="text-left p-2 rounded-2xl bg-purple-50 border border-purple-100 text-[10px] font-bold">2. 🎵 Simon Warna</button>
+        <button onclick="startMiniGame(3)" class="text-left p-2 rounded-2xl bg-amber-50 border border-amber-100 text-[10px] font-bold">3. 🔢 Angka Kilat</button>
+        <button onclick="startMiniGame(4)" class="text-left p-2 rounded-2xl bg-emerald-50 border border-emerald-100 text-[10px] font-bold">4. 🛍️ Belanja Hewan</button>
+        <button onclick="startMiniGame(5)" class="text-left p-2 rounded-2xl bg-sky-50 border border-sky-100 text-[10px] font-bold">5. 🔍 Apa Berubah?</button>
+        <button onclick="startMiniGame(6)" class="text-left p-2 rounded-2xl bg-rose-50 border border-rose-100 text-[10px] font-bold">6. ⏪ Urutan Balik</button>
+        <button onclick="startMiniGame(7)" class="text-left p-2 rounded-2xl bg-indigo-50 border border-indigo-100 text-[10px] font-bold">7. 📍 Kotak Nyala</button>
+        <button onclick="startMiniGame(8)" class="text-left p-2 rounded-2xl bg-teal-50 border border-teal-100 text-[10px] font-bold">8. 🔤 Kata Rahasia</button>
+        <button onclick="startMiniGame(9)" class="text-left p-2 rounded-2xl bg-orange-50 border border-orange-100 text-[10px] font-bold">9. 🧮 Hitung Ingat</button>
+        <button onclick="startMiniGame(10)" class="text-left p-2 rounded-2xl bg-fuchsia-50 border border-fuchsia-100 text-[10px] font-bold">10. 📖 Kuis Diary</button>
+        <button onclick="startMiniGame(11)" class="col-span-2 text-center p-2 rounded-2xl bg-cyan-50 border border-cyan-200 text-[10px] font-bold text-cyan-800">11. 🏓 Arkanoid / Breakout — Kena 3 Hewan GIF!</button>
       </div>
       <div id="game-stage" class="bg-pink-50/40 rounded-2xl p-3.5 border border-pink-100 min-h-[210px] flex flex-col items-center justify-center text-center">
         <p class="text-xs font-semibold text-gray-500">Pilih permainan di atas (termasuk Arkanoid 3 Hewan) untuk panen 🍓!</p>
@@ -294,11 +294,11 @@
     const SUPABASE_KEY = 'sb_publishable_zsPZ_ai0OtB70294RvEAqg_jI2Hp_0c';
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // Ganti URL di bawah dengan Public URL GIF dari Supabase bucket diary-media milikmu
     const PET_GIFS = {
-      dolphin: 'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/1000665610.gif',
-      winged:  'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/1000660458.gif',
-      agile:   'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/1000660458.gif'
+      dolphin: 'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/file_000000002a2082079a255edf3dfe624c.gif',
+      pet1:    'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/1797397297254_rh1pd.gif',
+      pet2:    'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/file_0000000072788211806575171280ee1a.gif',
+      pet3:    'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/monster_tumbuhan_female_transparan_bersih.gif'
     };
         let seaPin = localStorage.getItem('diary_sea_pin') || '0000', guardianPin = '1234';
     function isAppLocked() { return !document.getElementById('lock-screen').classList.contains('hidden'); }
@@ -376,19 +376,18 @@
       else { localStorage.setItem('diary_auto_theme', 'on'); document.getElementById('auto-theme-btn').classList.add('animate-spin'); let idx = themeList.indexOf(document.body.className); autoThemeTimer = setInterval(() => { idx = (idx + 1) % themeList.length; setTheme(themeList[idx], true); }, 7000); }
     }
 
-    // Beberapa Ikan Lumba-Lumba GIF Melompat + Percikan Air di Lapisan Atas (Tanpa Tombol Toggle)
     const oceanCanvas = document.getElementById('ocean-bg-canvas'), oCtx = oceanCanvas.getContext('2d');
     const dolphinLayer = document.getElementById('dolphin-gif-layer');
     let splashes = [];
     const dolphinPack = [
-      { x: 40, baseY: 0.72, vx: 2.3, dir: 1, jumpT: 0, jumping: false, nextJump: 70, size: 62 },
-      { x: 210, baseY: 0.80, vx: -2.0, dir: -1, jumpT: 0, jumping: false, nextJump: 140, size: 54 },
-      { x: 130, baseY: 0.65, vx: 2.6, dir: 1, jumpT: 0, jumping: false, nextJump: 210, size: 48 }
+      { x: 40, baseY: 0.72, vx: 2.3, dir: 1, jumpT: 0, jumping: false, nextJump: 70, size: 54 },
+      { x: 200, baseY: 0.80, vx: -2.0, dir: -1, jumpT: 0, jumping: false, nextJump: 140, size: 48 },
+      { x: 120, baseY: 0.66, vx: 2.5, dir: 1, jumpT: 0, jumping: false, nextJump: 210, size: 44 }
     ];
     function resizeOcean() { oceanCanvas.width = window.innerWidth; oceanCanvas.height = window.innerHeight; }
     window.addEventListener('resize', resizeOcean); resizeOcean();
     function initDolphinGifs() {
-      dolphinLayer.innerHTML = dolphinPack.map((d, i) => `<img id="dgif-${i}" src="${PET_GIFS.dolphin}" alt="Lumba-lumba" style="width:${d.size}px;height:auto;left:${d.x}px;top:${oceanCanvas.height*d.baseY}px;" class="absolute pointer-events-none opacity-85 drop-shadow" />`).join('');
+      dolphinLayer.innerHTML = dolphinPack.map((d, i) => `<img id="dgif-${i}" src="${PET_GIFS.dolphin}" alt="" onerror="this.style.display='none'" style="width:${d.size}px;height:${d.size}px;left:${d.x}px;top:${oceanCanvas.height*d.baseY}px;" class="absolute object-contain pointer-events-none opacity-85" />`).join('');
     }
     function spawnSplash(x, y, count = 16) {
       for (let i = 0; i < count; i++) {
@@ -425,18 +424,17 @@
       }
     }, 33);
 
-    // Kumo-Mochi (Imajinasi Gemoy Naik Awan) + 2 Karakter GIF Berkeliaran Seluruh Layar
     const wildPets = [
-      { id: 'kumomochi', name: 'Kumo-Mochi', short: '☁️ Kumo-Mochi', need: 4, speed: 2.5, x: 55, y: 170, vx: 2.2, vy: 1.5, dir: 1, prankCd: 95,
-        wildSay: ['Melayang di awan~ ☁️😜', 'Coba klik aku pas gerak!', 'Lagi iseng nih Kumo!'], calmSay: ['Awan empuk buatmu ☁️💖', 'Jangan sedih ya 🥺', 'Kumo temani ngetik ✨'] },
-      { id: 'wingstar', name: 'Bintang Bersayap', short: '🪽 Sayap', need: 5, speed: 3.1, x: 190, y: 250, vx: -2.5, vy: 1.8, dir: -1, prankCd: 110,
-        wildSay: ['Wusshh! Terbang tinggi! 🪽', 'Meleset ya? Wlee!', 'Usil dikit ah~ ✨'], calmSay: ['Mengepak tenang~ 🕊️💖', 'Peluk hangat ya 🥺', 'Di sini buatmu ✨'] },
-      { id: 'zippygif', name: 'Gesit Lincah', short: '⚡ Gesit', need: 6, speed: 4.1, x: 120, y: 340, vx: 3.5, vy: 2.3, dir: 1, prankCd: 80,
-        wildSay: ['Zzztt! Gesit banget! ⚡', 'Susah kena kan? 😜', 'Tangkap kalau bisa!'], calmSay: ['Jalan pelan ya~ 💖', 'Tenang aja aku jaga 🥺', 'Semangat ya!'] }
+      { id: 'pet1', gif: PET_GIFS.pet1, name: 'Hewan 1', short: 'Hewan 1', need: 4, speed: 2.5, x: 45, y: 165, vx: 2.1, vy: 1.4, dir: 1, prankCd: 95,
+        wildSay: ['Coba klik aku pas gerak!', 'Lagi iseng nih!', 'Wlee meleset!'], calmSay: ['Tenang ya sayang 💖', 'Jangan sedih ya 🥺', 'Temani ngetik ✨'] },
+      { id: 'pet2', gif: PET_GIFS.pet2, name: 'Hewan 2', short: 'Hewan 2', need: 5, speed: 3.1, x: 185, y: 245, vx: -2.4, vy: 1.7, dir: -1, prankCd: 110,
+        wildSay: ['Wusshh! Terbang!', 'Susah kena kan?', 'Usil dikit ah~'], calmSay: ['Peluk hangat ya 💖', 'Di sini buatmu 🥺', 'Semangat terus ✨'] },
+      { id: 'pet3', gif: PET_GIFS.pet3, name: 'Hewan 3', short: 'Hewan 3', need: 6, speed: 3.9, x: 115, y: 330, vx: 3.2, vy: 2.1, dir: 1, prankCd: 80,
+        wildSay: ['Zzztt! Gesit!', 'Tangkap kalau bisa!', 'Awas kelewat!'], calmSay: ['Jalan pelan ya 💖', 'Aku jaga kamu 🥺', 'Tetap ceria ya ✨'] }
     ];
     let selectedPetIdx = 0, aimingFood = false, isTypingDiary = false, isSadMood = false;
     let petFood = parseInt(localStorage.getItem('diary_pet_food') ?? '3', 10);
-    let petFedMap = JSON.parse(localStorage.getItem('diary_pet_fed_map') || '{"kumomochi":0,"wingstar":0,"zippygif":0}');
+    let petFedMap = JSON.parse(localStorage.getItem('diary_pet_fed_map') || '{"pet1":0,"pet2":0,"pet3":0}');
 
     function isCalmState() { return isTypingDiary || isSadMood; }
     function isPetCalm(p) { return (petFedMap[p.id] || 0) >= p.need || isCalmState(); }
@@ -444,23 +442,17 @@
     function addPetFood(amount, reason) { petFood += amount; updateFoodUI(); document.getElementById('pet-status').textContent = `+${amount} 🍓 dari ${reason}!`; }
 
     function renderPetVisual(p, calm) {
-      if (p.id === 'kumomochi') {
-        return `<div class="flex flex-col items-center leading-none">
-          <div class="w-11 h-11 rounded-full bg-pink-100 border-2 border-pink-300 flex flex-col items-center justify-center shadow-sm">
-            <div class="flex gap-2 text-[10px] font-bold text-gray-700">${calm ? '<span>◡</span><span>◡</span>' : '<span>•</span><span>•</span>'}</div>
-            <div class="text-[10px] text-rose-500 font-bold">${calm ? '♥' : 'ω'}</div>
-          </div>
-          <div class="px-2 py-0.5 -mt-2 rounded-full bg-white border border-sky-200 text-[11px] shadow-sm whitespace-nowrap">☁️✨</div>
-        </div>`;
-      }
-      const src = p.id === 'wingstar' ? PET_GIFS.winged : PET_GIFS.agile;
-      return `<img src="${src}" alt="${p.name}" class="w-16 h-16 object-contain drop-shadow ${calm ? 'opacity-90' : ''}" />`;
+      return `<img src="${p.gif}" alt="" onerror="this.style.display='none'" class="w-14 h-14 object-contain drop-shadow ${calm ? 'opacity-90' : ''}" />`;
     }
         function buildRoamingArena() {
       const arena = document.getElementById('roaming-arena');
       arena.innerHTML = wildPets.map((p, i) => `
-        <div id="wpet-wrap-${i}" style="left:${p.x}px;top:${p.y}px;" class="absolute pointer-events-auto select-none cursor-pointer transition-transform duration-150" onclick="hitWildPet(${i},event)">
-          <div id="wpet-bub-${i}" class="hidden mb-0.5 bg-white/95 border border-pink-200 text-gray-700 text-[9px] font-bold px-2 py-0.5 rounded-xl shadow whitespace-nowrap text-center"></div>
+        <div id="wpet-wrap-${i}"
+          style="left:${p.x}px;top:${p.y}px;"
+          class="absolute pointer-events-auto select-none cursor-pointer flex flex-col items-center"
+          onclick="hitWildPet(${i},event)">
+          <div id="wpet-bub-${i}"
+            class="hidden max-w-[125px] whitespace-normal leading-tight mb-0.5 bg-white/95 border border-pink-200 text-gray-700 text-[9px] font-bold px-2 py-0.5 rounded-xl shadow text-center"></div>
           <div id="wpet-body-${i}">${renderPetVisual(p, false)}</div>
         </div>`).join('');
       renderPetPanel();
@@ -468,70 +460,126 @@
     function renderPetPanel() {
       const p = wildPets[selectedPetIdx], fed = petFedMap[p.id] || 0, calm = isPetCalm(p);
       const pct = calm ? 100 : Math.min(100, Math.round((fed / p.need) * 100));
-      document.getElementById('pet-roster-pills').innerHTML = wildPets.map((item, idx) => `<button onclick="selectedPetIdx=${idx};renderPetPanel();" class="py-1.5 px-2 rounded-xl text-[10px] font-bold border truncate ${idx === selectedPetIdx ? 'accent-btn text-white border-transparent' : 'bg-white/80 text-gray-600 border-pink-100'}">${item.short} (${isPetCalm(item) ? '💖' : (petFedMap[item.id]||0)+'/'+item.need})</button>`).join('');
+      document.getElementById('pet-roster-pills').innerHTML = wildPets.map((item, idx) =>
+        `<button onclick="selectedPetIdx=${idx};renderPetPanel();"
+          class="py-1.5 px-1.5 rounded-xl text-[10px] font-bold border truncate ${idx === selectedPetIdx ? 'accent-btn text-white border-transparent' : 'bg-white/85 text-gray-600 border-pink-100'}">${item.short} (${isPetCalm(item) ? '💖' : (petFedMap[item.id]||0)+'/'+item.need})</button>`
+      ).join('');
       document.getElementById('selected-pet-title').textContent = p.name;
       document.getElementById('tame-label').textContent = calm ? (isCalmState() ? 'Tenang 🥺💖' : '100% Jinak 💖') : `${pct}% (${fed}/${p.need} 🍓)`;
       document.getElementById('tame-bar').style.width = pct + '%';
       document.getElementById('calm-mode-badge').textContent = isCalmState() ? '🥺 Mode Tenang' : (calm ? '💖 Jinak' : '⚡ Aktif Mengganggu');
       const armBtn = document.getElementById('arm-food-btn');
-      armBtn.classList.toggle('ring-2', aimingFood); armBtn.classList.toggle('ring-amber-500', aimingFood);
+      armBtn.classList.toggle('ring-2', aimingFood);
+      armBtn.classList.toggle('ring-amber-500', aimingFood);
       updateFoodUI();
     }
     function armFoodMode() {
       if (isAppLocked()) return;
-      if (petFood <= 0) { document.getElementById('pet-status').textContent = 'Stok 🍓 habis! Check-in, nulis, atau main game dulu ya'; return; }
-      aimingFood = !aimingFood; document.body.classList.toggle('aiming-food', aimingFood);
-      document.getElementById('pet-status').textContent = aimingFood ? `🎯 Bidik & klik tepat ke badan ${wildPets[selectedPetIdx].name}!` : 'Bidik makanan dibatalkan.';
+      if (petFood <= 0) {
+        document.getElementById('pet-status').textContent = 'Stok 🍓 habis! Check-in, nulis, atau main game dulu ya';
+        return;
+      }
+      aimingFood = !aimingFood;
+      document.body.classList.toggle('aiming-food', aimingFood);
+      document.getElementById('pet-status').textContent = aimingFood
+        ? `🎯 Bidik & klik tepat ke badan ${wildPets[selectedPetIdx].name}!`
+        : 'Bidik makanan dibatalkan.';
       renderPetPanel();
     }
-    function showPetBubble(i, msg) { const b = document.getElementById('wpet-bub-' + i); if (!b) return; b.textContent = msg; b.classList.remove('hidden'); setTimeout(() => b.classList.add('hidden'), 2400); }
+    function showPetBubble(i, msg) {
+      const b = document.getElementById('wpet-bub-' + i);
+      if (!b) return;
+      b.textContent = msg;
+      b.classList.remove('hidden');
+      setTimeout(() => b.classList.add('hidden'), 2200);
+    }
     function hitWildPet(i, ev) {
-      ev.stopPropagation(); if (isAppLocked()) return;
+      ev.stopPropagation();
+      if (isAppLocked()) return;
       const p = wildPets[i];
       if (!aimingFood) {
-        selectedPetIdx = i; const pool = isPetCalm(p) ? p.calmSay : p.wildSay;
+        selectedPetIdx = i;
+        const pool = isPetCalm(p) ? p.calmSay : p.wildSay;
         const msg = pool[Math.floor(Math.random() * pool.length)];
-        showPetBubble(i, msg); document.getElementById('pet-status').textContent = `${p.name}: "${msg}"`;
-        p.vx = -p.vx * 1.15; p.vy = -p.vy * 1.15; renderPetPanel(); return;
+        showPetBubble(i, msg);
+        document.getElementById('pet-status').textContent = `${p.name}: "${msg}"`;
+        p.vx = -p.vx * 1.15;
+        p.vy = -p.vy * 1.15;
+        renderPetPanel();
+        return;
       }
-      if (petFood <= 0) { aimingFood = false; document.body.classList.remove('aiming-food'); renderPetPanel(); return; }
-      petFood--; aimingFood = false; document.body.classList.remove('aiming-food');
-      petFedMap[p.id] = (petFedMap[p.id] || 0) + 1; localStorage.setItem('diary_pet_fed_map', JSON.stringify(petFedMap));
+      if (petFood <= 0) {
+        aimingFood = false;
+        document.body.classList.remove('aiming-food');
+        renderPetPanel();
+        return;
+      }
+      petFood--;
+      aimingFood = false;
+      document.body.classList.remove('aiming-food');
+      petFedMap[p.id] = (petFedMap[p.id] || 0) + 1;
+      localStorage.setItem('diary_pet_fed_map', JSON.stringify(petFedMap));
       if (window.confetti) confetti({ particleCount: 30, spread: 55, origin: { x: ev.clientX / window.innerWidth, y: ev.clientY / window.innerHeight } });
       showPetBubble(i, 'Kena! Nyam 🍓💖');
-      document.getElementById('pet-status').textContent = `🎯 Kena! ${p.name} makan 🍓 (${petFedMap[p.id]}/${p.need})!`; renderPetPanel();
+      document.getElementById('pet-status').textContent = `🎯 Kena! ${p.name} makan 🍓 (${petFedMap[p.id]}/${p.need})!`;
+      renderPetPanel();
     }
-    document.addEventListener('pointerdown', (e) => {
+        document.addEventListener('pointerdown', (e) => {
       if (!aimingFood || isAppLocked() || e.target.closest('#arm-food-btn')) return;
-      aimingFood = false; document.body.classList.remove('aiming-food');
+      aimingFood = false;
+      document.body.classList.remove('aiming-food');
       const p = wildPets[selectedPetIdx];
-      p.vx = (Math.random() > 0.5 ? 1 : -1) * (p.speed * 1.35); p.vy = (Math.random() > 0.5 ? 1 : -1) * (p.speed * 1.1);
-      document.getElementById('pet-status').textContent = `💨 Meleset! Kliknya belum kena ${p.name}!`; renderPetPanel();
+      p.vx = (Math.random() > 0.5 ? 1 : -1) * (p.speed * 1.35);
+      p.vy = (Math.random() > 0.5 ? 1 : -1) * (p.speed * 1.1);
+      document.getElementById('pet-status').textContent = `💨 Meleset! Kliknya belum kena ${p.name}!`;
+      renderPetPanel();
     });
 
     function triggerPrank(i, p) {
       if (isAppLocked() || isCalmState() || isPetCalm(p)) return;
-      const msg = p.wildSay[Math.floor(Math.random() * p.wildSay.length)]; showPetBubble(i, msg);
+      const msg = p.wildSay[Math.floor(Math.random() * p.wildSay.length)];
+      showPetBubble(i, msg);
       if (!document.getElementById('game-hub-modal').classList.contains('hidden')) {
-        const gc = document.getElementById('game-hub-card'); gc.classList.add('wild-shake'); setTimeout(() => gc.classList.remove('wild-shake'), 600);
+        const gc = document.getElementById('game-hub-card');
+        gc.classList.add('wild-shake');
+        setTimeout(() => gc.classList.remove('wild-shake'), 600);
       } else if (songsList.length && Math.random() < 0.45) {
-        const md = document.getElementById('music-dock'); md.classList.add('wild-shake'); setTimeout(() => md.classList.remove('wild-shake'), 600);
+        const md = document.getElementById('music-dock');
+        md.classList.add('wild-shake');
+        setTimeout(() => md.classList.remove('wild-shake'), 600);
         if (!audioEl.paused && songsList.length > 1) nextSong();
       }
     }
     setInterval(() => {
       if (isAppLocked()) return;
-      const calmAll = isCalmState(), maxX = Math.max(40, window.innerWidth - 72), maxY = Math.max(90, window.innerHeight - 135);
+      const calmAll = isCalmState();
+      const maxX = Math.max(40, window.innerWidth - 64);
+      const maxY = Math.max(90, window.innerHeight - 135);
       wildPets.forEach((p, i) => {
         const spdMul = calmAll ? 0.25 : (isPetCalm(p) ? 0.55 : 1.0);
-        p.x += p.vx * spdMul * 2.2; p.y += p.vy * spdMul * 2.2;
-        if (p.x >= maxX) { p.x = maxX; p.vx = -Math.abs(p.vx); } if (p.x <= 8) { p.x = 8; p.vx = Math.abs(p.vx); }
-        if (p.y >= maxY) { p.y = maxY; p.vy = -Math.abs(p.vy); } if (p.y <= 68) { p.y = 68; p.vy = Math.abs(p.vy); }
-        if (Math.random() < 0.04) { p.vx += (Math.random() - 0.5) * 1.8; p.vy += (Math.random() - 0.5) * 1.8; }
+        p.x += p.vx * spdMul * 2.1;
+        p.y += p.vy * spdMul * 2.1;
+        if (p.x >= maxX) { p.x = maxX; p.vx = -Math.abs(p.vx); }
+        if (p.x <= 8) { p.x = 8; p.vx = Math.abs(p.vx); }
+        if (p.y >= maxY) { p.y = maxY; p.vy = -Math.abs(p.vy); }
+        if (p.y <= 68) { p.y = 68; p.vy = Math.abs(p.vy); }
+        if (Math.random() < 0.04) {
+          p.vx += (Math.random() - 0.5) * 1.7;
+          p.vy += (Math.random() - 0.5) * 1.7;
+        }
         p.dir = p.vx >= 0 ? 1 : -1;
-        const wrap = document.getElementById('wpet-wrap-' + i), bodyEl = document.getElementById('wpet-body-' + i);
-        if (wrap && bodyEl) { wrap.style.left = p.x + 'px'; wrap.style.top = p.y + 'px'; bodyEl.innerHTML = renderPetVisual(p, isPetCalm(p)); bodyEl.style.transform = `scaleX(${p.dir})`; }
-        if (!calmAll && --p.prankCd <= 0) { p.prankCd = 85 + Math.floor(Math.random() * 90); triggerPrank(i, p); }
+        const wrap = document.getElementById('wpet-wrap-' + i);
+        const bodyEl = document.getElementById('wpet-body-' + i);
+        if (wrap && bodyEl) {
+          wrap.style.left = p.x + 'px';
+          wrap.style.top = p.y + 'px';
+          bodyEl.innerHTML = renderPetVisual(p, isPetCalm(p));
+          bodyEl.style.transform = `scaleX(${p.dir})`;
+        }
+        if (!calmAll && --p.prankCd <= 0) {
+          p.prankCd = 85 + Math.floor(Math.random() * 90);
+          triggerPrank(i, p);
+        }
       });
     }, 60);
 
@@ -539,31 +587,101 @@
     function stopArkanoid() { if (arkTimer) { clearInterval(arkTimer); arkTimer = null; } }
     function openGameHub() { updateFoodUI(); document.getElementById('game-hub-modal').classList.remove('hidden'); }
     function closeGameHub() { stopArkanoid(); document.getElementById('game-hub-modal').classList.add('hidden'); }
-    function winGameRound(name) { stopArkanoid(); addPetFood(1, name); if (window.confetti) confetti({ particleCount: 35, spread: 50, origin: { y: 0.6 } }); document.getElementById('game-stage').innerHTML = `<div class="space-y-2"><div class="text-4xl">🎉🍓</div><p class="text-sm font-bold accent-text">Hebat! Target Selesai!</p><p class="text-xs text-gray-600">Dapat <b>+1 Makanan 🍓</b></p></div>`; }
+    function winGameRound(name) {
+      stopArkanoid();
+      addPetFood(1, name);
+      if (window.confetti) confetti({ particleCount: 35, spread: 50, origin: { y: 0.6 } });
+      document.getElementById('game-stage').innerHTML = `<div class="space-y-2"><div class="text-4xl">🎉🍓</div><p class="text-sm font-bold accent-text">Hebat! Target Selesai!</p><p class="text-xs text-gray-600">Dapat <b>+1 Makanan 🍓</b></p></div>`;
+    }
     let gState = {};
     function startMiniGame(num) {
-      stopArkanoid(); const stage = document.getElementById('game-stage');
-      if (num === 1) { const items = ['🍓','☁️','🌸','⭐','🍓','☁️','🌸','⭐'].sort(() => Math.random() - 0.5); gState = { items, open: [], matched: 0 }; stage.innerHTML = `<p class="text-[11px] font-bold mb-2">Temukan 4 Pasang Kartu!</p><div class="grid grid-cols-4 gap-2">${items.map((_, i) => `<button id="mc-${i}" onclick="flipMc(${i})" class="w-12 h-12 rounded-xl bg-white border border-pink-200 text-xl font-bold">❓</button>`).join('')}</div>`; }
-      else if (num === 2) { const cols = ['bg-pink-400','bg-purple-400','bg-emerald-400','bg-amber-400'], seq = [0,1,2,3].map(() => Math.floor(Math.random()*4)); gState = { seq, step: 0, locked: true }; stage.innerHTML = `<p id="sim-msg" class="text-xs font-bold mb-2">Perhatikan urutan lampu...</p><div class="grid grid-cols-2 gap-2.5">${cols.map((c, i) => `<button id="sim-${i}" onclick="pressSim(${i})" class="w-16 h-16 rounded-2xl ${c} opacity-40 transition"></button>`).join('')}</div>`; seq.forEach((cIdx, t) => setTimeout(() => { const b = document.getElementById('sim-'+cIdx); if(!b) return; b.classList.remove('opacity-40'); playTouchChime(440 + cIdx*110); setTimeout(() => b.classList.add('opacity-40'), 450); if (t === seq.length - 1) setTimeout(() => { gState.locked = false; const m = document.getElementById('sim-msg'); if(m) m.textContent = 'Ulangi urutannya!'; }, 550); }, (t + 1) * 750)); }
-      else if (num === 3) { const code = String(Math.floor(10000 + Math.random() * 90000)); stage.innerHTML = `<p class="text-xs font-bold mb-1">Ingat 5 angka ini (3 detik):</p><div id="fn-disp" class="text-3xl font-bold tracking-widest accent-text my-3">${code}</div>`; setTimeout(() => { if (!document.getElementById('fn-disp')) return; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketik 5 angka tadi:</p><input id="fn-inp" type="number" class="w-36 text-center text-lg rounded-xl border py-1 mb-2" /><button onclick="if(document.getElementById('fn-inp').value==='${code}')winGameRound('Angka Kilat');else alert('Coba lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`; }, 3000); }
-      else if (num === 4) { const pool = ['🍓','🍰','🥛','🍎','🍪','🥕','🍌','🧁'], want = [...pool].sort(() => Math.random()-0.5).slice(0,3); gState = { want, picked: [] }; stage.innerHTML = `<p class="text-xs font-bold mb-2">Pesanan hewan (3.5 detik):</p><div class="text-3xl space-x-3 my-2">${want.join(' ')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Pilih 3 pesanan tadi:</p><div class="grid grid-cols-4 gap-2">${pool.map(ic => `<button onclick="pickShop(this,'${ic}')" class="p-2 bg-white rounded-xl border text-2xl">${ic}</button>`).join('')}</div>`; }, 3500); }
-      else if (num === 5) { const base = ['🌸','🦋','⭐','🎀','🍓','☁️'], chIdx = Math.floor(Math.random()*6), changed = [...base]; changed[chIdx] = '🦄'; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat posisi 6 gambar ini:</p><div class="grid grid-cols-3 gap-2 text-2xl">${base.map(x => `<div class="bg-white p-2 rounded-xl border">${x}</div>`).join('')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk yang baru berubah!</p><div class="grid grid-cols-3 gap-2 text-2xl">${changed.map((x, i) => `<button onclick="if(${i}===${chIdx})winGameRound('Tebak Perubahan');else alert('Bukan itu!');" class="bg-white p-2 rounded-xl border">${x}</button>`).join('')}</div>`; }, 3500); }
-      else if (num === 6) { const seq = ['🌸','🦋','⭐','🍓'].sort(() => Math.random()-0.5); gState = { rev: [...seq].reverse(), idx: 0 }; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat urutan ini:</p><div class="text-2xl space-x-2 my-2">${seq.join(' ➔ ')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Tekan dari BELAKANG ke DEPAN:</p><div class="flex gap-2">${['🌸','🦋','⭐','🍓'].map(ic => `<button onclick="pressRev(this,'${ic}')" class="p-3 bg-white rounded-xl border text-2xl">${ic}</button>`).join('')}</div>`; }, 3000); }
-      else if (num === 7) { const lit = [0,1,2,3,4,5,6,7,8].sort(() => Math.random()-0.5).slice(0,3); gState = { lit, found: [] }; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat 3 kotak pink:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<div class="w-11 h-11 rounded-xl border ${lit.includes(i)?'bg-pink-400':'bg-white'}"></div>`).join('')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk 3 kotak tadi:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<button onclick="tapGrid(this,${i})" class="w-11 h-11 rounded-xl border bg-white"></button>`).join('')}</div>`; }, 2800); }
-      else if (num === 8) { const words = ['BAHAGIA','PELANGI','BINTANG','TERSENYUM','SEMANGAT'], w = words[Math.floor(Math.random()*words.length)]; stage.innerHTML = `<p class="text-xs font-bold mb-1">Ingat kata ini:</p><div class="text-2xl font-bold accent-text my-3">${w}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketik kata tadi:</p><input id="wr-inp" class="w-40 text-center uppercase text-sm font-bold rounded-xl border py-1.5 mb-2" /><button onclick="if(document.getElementById('wr-inp').value.trim().toUpperCase()==='${w}')winGameRound('Kata Rahasia');else alert('Coba lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`; }, 2500); }
-      else if (num === 9) { const a = Math.floor(3 + Math.random()*9), b = Math.floor(2 + Math.random()*8); stage.innerHTML = `<p class="text-xs font-bold">Angka pertama:</p><div class="text-4xl font-bold accent-text my-3">${a}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ditambah <b>${b}</b> jadi berapa?</p><input id="mt-inp" type="number" class="w-28 text-center text-lg rounded-xl border py-1 mb-2" /><button onclick="if(parseInt(document.getElementById('mt-inp').value)===${a+b})winGameRound('Hitung Ingat');else alert('Belum tepat!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Jawab</button>`; }, 2200); }
-      else if (num === 10) { if (!allDiaries.length) { stage.innerHTML = `<p class="text-xs text-gray-500">Tulis 1 diary dulu supaya kuis kenangan muncul! 💖</p>`; return; } const pick = allDiaries[Math.floor(Math.random()*allDiaries.length)], dStr = new Date(pick.created_at).toLocaleDateString('id-ID', { day:'numeric', month:'short' }); const moods = ['Senang 😊','Semangat ✨','Biasa Aja 😌','Lelah 😴','Sedih 🥺']; stage.innerHTML = `<p class="text-xs font-bold mb-1">Pada <b>${dStr}</b> ("${escapeHtml((pick.content||'Kenangan foto').slice(0,26))}..."), perasaanmu saat itu?</p><div class="grid grid-cols-2 gap-1.5 mt-2 w-full">${moods.map(m => `<button onclick="if('${m}'==='${pick.mood}')winGameRound('Kuis Diary');else alert('Ingat lagi yuk!');" class="p-2 bg-white rounded-xl border text-[11px] font-bold">${m}</button>`).join('')}</div>`; }
-      else if (num === 11) {
-        stage.innerHTML = `<p id="ark-info" class="text-[11px] font-bold mb-1 text-cyan-800">Geser papan • Kenaikan 3 Hewan: <span id="ark-hit-cnt">0</span>/3</p><canvas id="ark-canvas" width="290" height="175" class="rounded-xl bg-sky-50 border border-cyan-200 touch-none"></canvas>`;
+      stopArkanoid();
+      const stage = document.getElementById('game-stage');
+      if (num === 1) {
+        const items = ['🍓','🌸','⭐','💖','🍓','🌸','⭐','💖'].sort(() => Math.random() - 0.5);
+        gState = { items, open: [], matched: 0 };
+        stage.innerHTML = `<p class="text-[11px] font-bold mb-2">Temukan 4 Pasang Kartu!</p><div class="grid grid-cols-4 gap-2">${items.map((_, i) => `<button id="mc-${i}" onclick="flipMc(${i})" class="w-12 h-12 rounded-xl bg-white border border-pink-200 text-xl font-bold">❓</button>`).join('')}</div>`;
+      } else if (num === 2) {
+        const cols = ['bg-pink-400','bg-purple-400','bg-emerald-400','bg-amber-400'], seq = [0,1,2,3].map(() => Math.floor(Math.random()*4));
+        gState = { seq, step: 0, locked: true };
+        stage.innerHTML = `<p id="sim-msg" class="text-xs font-bold mb-2">Perhatikan urutan lampu...</p><div class="grid grid-cols-2 gap-2.5">${cols.map((c, i) => `<button id="sim-${i}" onclick="pressSim(${i})" class="w-16 h-16 rounded-2xl ${c} opacity-40 transition"></button>`).join('')}</div>`;
+        seq.forEach((cIdx, t) => setTimeout(() => {
+          const b = document.getElementById('sim-'+cIdx);
+          if(!b) return;
+          b.classList.remove('opacity-40');
+          playTouchChime(440 + cIdx*110);
+          setTimeout(() => b.classList.add('opacity-40'), 450);
+          if (t === seq.length - 1) setTimeout(() => {
+            gState.locked = false;
+            const m = document.getElementById('sim-msg');
+            if(m) m.textContent = 'Ulangi urutannya!';
+          }, 550);
+        }, (t + 1) * 750));
+      } else if (num === 3) {
+        const code = String(Math.floor(10000 + Math.random() * 90000));
+        stage.innerHTML = `<p class="text-xs font-bold mb-1">Ingat 5 angka ini (3 detik):</p><div id="fn-disp" class="text-3xl font-bold tracking-widest accent-text my-3">${code}</div>`;
+        setTimeout(() => {
+          if (!document.getElementById('fn-disp')) return;
+          stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketik 5 angka tadi:</p><input id="fn-inp" type="number" class="w-36 text-center text-lg rounded-xl border py-1 mb-2" /><button onclick="if(document.getElementById('fn-inp').value==='${code}')winGameRound('Angka Kilat');else alert('Coba lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`;
+        }, 3000);
+      } else if (num === 4) {
+        const pool = ['🍓','🍰','🥛','🍎','🍪','🥕','🍌','🧁'], want = [...pool].sort(() => Math.random()-0.5).slice(0,3);
+        gState = { want, picked: [] };
+        stage.innerHTML = `<p class="text-xs font-bold mb-2">Pesanan hewan (3.5 detik):</p><div class="text-3xl space-x-3 my-2">${want.join(' ')}</div>`;
+        setTimeout(() => {
+          stage.innerHTML = `<p class="text-xs font-bold mb-2">Pilih 3 pesanan tadi:</p><div class="grid grid-cols-4 gap-2">${pool.map(ic => `<button onclick="pickShop(this,'${ic}')" class="p-2 bg-white rounded-xl border text-2xl">${ic}</button>`).join('')}</div>`;
+        }, 3500);
+      } else if (num === 5) {
+        const base = ['🌸','🦋','⭐','🎀','🍓','💖'], chIdx = Math.floor(Math.random()*6), changed = [...base];
+        changed[chIdx] = '🌟';
+        stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat posisi 6 gambar ini:</p><div class="grid grid-cols-3 gap-2 text-2xl">${base.map(x => `<div class="bg-white p-2 rounded-xl border">${x}</div>`).join('')}</div>`;
+        setTimeout(() => {
+          stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk yang baru berubah!</p><div class="grid grid-cols-3 gap-2 text-2xl">${changed.map((x, i) => `<button onclick="if(${i}===${chIdx})winGameRound('Tebak Perubahan');else alert('Bukan itu!');" class="bg-white p-2 rounded-xl border">${x}</button>`).join('')}</div>`;
+        }, 3500);
+      } else if (num === 6) {
+        const seq = ['🌸','🦋','⭐','🍓'].sort(() => Math.random()-0.5);
+        gState = { rev: [...seq].reverse(), idx: 0 };
+        stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat urutan ini:</p><div class="text-2xl space-x-2 my-2">${seq.join(' ➔ ')}</div>`;
+        setTimeout(() => {
+          stage.innerHTML = `<p class="text-xs font-bold mb-2">Tekan dari BELAKANG ke DEPAN:</p><div class="flex gap-2">${['🌸','🦋','⭐','🍓'].map(ic => `<button onclick="pressRev(this,'${ic}')" class="p-3 bg-white rounded-xl border text-2xl">${ic}</button>`).join('')}</div>`;
+        }, 3000);
+      } else if (num === 7) {
+        const lit = [0,1,2,3,4,5,6,7,8].sort(() => Math.random()-0.5).slice(0,3);
+        gState = { lit, found: [] };
+        stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat 3 kotak pink:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<div class="w-11 h-11 rounded-xl border ${lit.includes(i)?'bg-pink-400':'bg-white'}"></div>`).join('')}</div>`;
+        setTimeout(() => {
+          stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk 3 kotak tadi:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<button onclick="tapGrid(this,${i})" class="w-11 h-11 rounded-xl border bg-white"></button>`).join('')}</div>`;
+        }, 2800);
+      } else if (num === 8) {
+        const words = ['BAHAGIA','PELANGI','BINTANG','TERSENYUM','SEMANGAT'], w = words[Math.floor(Math.random()*words.length)];
+        stage.innerHTML = `<p class="text-xs font-bold mb-1">Ingat kata ini:</p><div class="text-2xl font-bold accent-text my-3">${w}</div>`;
+        setTimeout(() => {
+          stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketik kata tadi:</p><input id="wr-inp" class="w-40 text-center uppercase text-sm font-bold rounded-xl border py-1.5 mb-2" /><button onclick="if(document.getElementById('wr-inp').value.trim().toUpperCase()==='${w}')winGameRound('Kata Rahasia');else alert('Coba lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`;
+        }, 2500);
+      } else if (num === 9) {
+        const a = Math.floor(3 + Math.random()*9), b = Math.floor(2 + Math.random()*8);
+        stage.innerHTML = `<p class="text-xs font-bold">Angka pertama:</p><div class="text-4xl font-bold accent-text my-3">${a}</div>`;
+        setTimeout(() => {
+          stage.innerHTML = `<p class="text-xs font-bold mb-2">Ditambah <b>${b}</b> jadi berapa?</p><input id="mt-inp" type="number" class="w-28 text-center text-lg rounded-xl border py-1 mb-2" /><button onclick="if(parseInt(document.getElementById('mt-inp').value)===${a+b})winGameRound('Hitung Ingat');else alert('Belum tepat!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Jawab</button>`;
+        }, 2200);
+      } else if (num === 10) {
+        if (!allDiaries.length) { stage.innerHTML = `<p class="text-xs text-gray-500">Tulis 1 diary dulu supaya kuis kenangan muncul! 💖</p>`; return; }
+        const pick = allDiaries[Math.floor(Math.random()*allDiaries.length)], dStr = new Date(pick.created_at).toLocaleDateString('id-ID', { day:'numeric', month:'short' });
+        const moods = ['Senang 😊','Semangat ✨','Biasa Aja 😌','Lelah 😴','Sedih 🥺'];
+        stage.innerHTML = `<p class="text-xs font-bold mb-1">Pada <b>${dStr}</b> ("${escapeHtml((pick.content||'Kenangan foto').slice(0,26))}..."), perasaanmu saat itu?</p><div class="grid grid-cols-2 gap-1.5 mt-2 w-full">${moods.map(m => `<button onclick="if('${m}'==='${pick.mood}')winGameRound('Kuis Diary');else alert('Ingat lagi yuk!');" class="p-2 bg-white rounded-xl border text-[11px] font-bold">${m}</button>`).join('')}</div>`;
+      } else if (num === 11) {
+        stage.innerHTML = `<p id="ark-info" class="text-[11px] font-bold mb-1 text-cyan-800">Geser papan • Kenaikan 3 Hewan GIF: <span id="ark-hit-cnt">0</span>/3</p><canvas id="ark-canvas" width="290" height="175" class="rounded-xl bg-sky-50 border border-cyan-200 touch-none"></canvas>`;
         const ac = document.getElementById('ark-canvas'), actx = ac.getContext('2d');
+        const imgs = [0, 1, 2].map(idx => { const im = new Image(); im.src = wildPets[idx].gif; return im; });
         const targets = [
-          { x: 45, y: 36, vx: 1.5, r: 16, hit: false, label: '☁️' },
-          { x: 145, y: 54, vx: -1.7, r: 16, hit: false, label: '🪽' },
-          { x: 240, y: 36, vx: 1.9, r: 16, hit: false, label: '⚡' }
+          { x: 45, y: 36, vx: 1.5, r: 17, hit: false, idx: 0 },
+          { x: 145, y: 54, vx: -1.7, r: 17, hit: false, idx: 1 },
+          { x: 240, y: 36, vx: 1.9, r: 17, hit: false, idx: 2 }
         ];
         let padX = 115, padW = 64, ball = { x: 145, y: 120, vx: 2.3, vy: -2.5, r: 6 }, hits = 0;
         const movePad = (ev) => { const rect = ac.getBoundingClientRect(), cx = ev.touches ? ev.touches[0].clientX : ev.clientX; padX = Math.max(0, Math.min(ac.width - padW, cx - rect.left - padW / 2)); };
-        ac.addEventListener('pointermove', movePad); ac.addEventListener('touchmove', movePad, { passive: true });
+        ac.addEventListener('pointermove', movePad);
+        ac.addEventListener('touchmove', movePad, { passive: true });
         arkTimer = setInterval(() => {
           actx.clearRect(0, 0, ac.width, ac.height);
           ball.x += ball.vx; ball.y += ball.vy;
@@ -572,25 +690,59 @@
           if (ball.y + ball.r >= ac.height - 14 && ball.y - ball.r <= ac.height - 6 && ball.x >= padX && ball.x <= padX + padW && ball.vy > 0) ball.vy = -Math.abs(ball.vy);
           if (ball.y > ac.height + 10) { ball.x = padX + padW / 2; ball.y = ac.height - 24; ball.vy = -2.4; }
           targets.forEach(t => {
-            t.x += t.vx; if (t.x - t.r < 4 || t.x + t.r > ac.width - 4) t.vx *= -1;
-            const dx = ball.x - t.x, dy = ball.y - t.y;
-            if (!t.hit && Math.hypot(dx, dy) < ball.r + t.r) { t.hit = true; hits++; ball.vy *= -1; playTouchChime(780); const hc = document.getElementById('ark-hit-cnt'); if (hc) hc.textContent = hits; }
-            actx.font = '20px sans-serif'; actx.textAlign = 'center'; actx.textBaseline = 'middle';
-            actx.globalAlpha = t.hit ? 0.35 : 1; actx.fillText(t.label, t.x, t.y); actx.globalAlpha = 1;
+            t.x += t.vx;
+            if (t.x - t.r < 4 || t.x + t.r > ac.width - 4) t.vx *= -1;
+            if (!t.hit && Math.hypot(ball.x - t.x, ball.y - t.y) < ball.r + t.r) {
+              t.hit = true; hits++; ball.vy *= -1; playTouchChime(780);
+              const hc = document.getElementById('ark-hit-cnt'); if (hc) hc.textContent = hits;
+            }
+            actx.globalAlpha = t.hit ? 0.3 : 1;
+            const im = imgs[t.idx];
+            if (im.complete && im.naturalWidth > 0) actx.drawImage(im, t.x - t.r, t.y - t.r, t.r * 2, t.r * 2);
+            else { actx.fillStyle = '#ec4899'; actx.beginPath(); actx.arc(t.x, t.y, t.r * 0.7, 0, Math.PI * 2); actx.fill(); }
+            actx.globalAlpha = 1;
           });
           actx.fillStyle = '#db2777'; actx.beginPath(); actx.roundRect(padX, ac.height - 14, padW, 7, 4); actx.fill();
           actx.fillStyle = '#0284c7'; actx.beginPath(); actx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); actx.fill();
-          if (hits >= 3) winGameRound('Arkanoid 3 Hewan');
+          if (hits >= 3) winGameRound('Arkanoid 3 Hewan GIF');
         }, 25);
       }
+      }
+        function flipMc(i) {
+      if (gState.open.length >= 2 || gState.open.includes(i)) return;
+      const b = document.getElementById('mc-'+i); b.textContent = gState.items[i]; gState.open.push(i);
+      if (gState.open.length === 2) {
+        const [a, c] = gState.open;
+        if (gState.items[a] === gState.items[c]) { gState.matched++; gState.open = []; if (gState.matched === 4) setTimeout(() => winGameRound('Cocok Kartu'), 300); }
+        else setTimeout(() => { document.getElementById('mc-'+a).textContent = '❓'; document.getElementById('mc-'+c).textContent = '❓'; gState.open = []; }, 650);
+      }
     }
-    function flipMc(i) { if (gState.open.length >= 2 || gState.open.includes(i)) return; const b = document.getElementById('mc-'+i); b.textContent = gState.items[i]; gState.open.push(i); if (gState.open.length === 2) { const [a, c] = gState.open; if (gState.items[a] === gState.items[c]) { gState.matched++; gState.open = []; if (gState.matched === 4) setTimeout(() => winGameRound('Cocok Kartu'), 300); } else setTimeout(() => { document.getElementById('mc-'+a).textContent = '❓'; document.getElementById('mc-'+c).textContent = '❓'; gState.open = []; }, 650); } }
-    function pressSim(i) { if (gState.locked) return; playTouchChime(440 + i*110); if (gState.seq[gState.step] === i) { gState.step++; if (gState.step === gState.seq.length) winGameRound('Simon Warna'); } else { alert('Urutan salah!'); startMiniGame(2); } }
-    function pickShop(btn, ic) { if (gState.want.includes(ic) && !gState.picked.includes(ic)) { gState.picked.push(ic); btn.classList.add('bg-emerald-100'); if (gState.picked.length === 3) winGameRound('Belanja Hewan'); } else alert('Bukan itu!'); }
-    function pressRev(btn, ic) { if (gState.rev[gState.idx] === ic) { btn.classList.add('bg-pink-100'); gState.idx++; if (gState.idx === 4) winGameRound('Urutan Balik'); } else { alert('Urutan terbalik salah!'); startMiniGame(6); } }
-    function tapGrid(btn, i) { if (gState.lit.includes(i) && !gState.found.includes(i)) { gState.found.push(i); btn.classList.replace('bg-white','bg-pink-400'); if (gState.found.length === 3) winGameRound('Kotak Nyala'); } else alert('Bukan kotak yang menyala!'); }
-        let todos = JSON.parse(localStorage.getItem('diary_todos') || '[]');
-    function renderTodos() { const listEl = document.getElementById('todo-list'); document.getElementById('todo-count').textContent = `${todos.filter(t => !t.done).length} aktif`; listEl.innerHTML = !todos.length ? '<p class="text-[10px] text-gray-400 italic">Belum ada pengingat.</p>' : todos.map((t, idx) => `<div class="flex items-center justify-between bg-pink-50/70 px-2.5 py-1 rounded-lg text-[11px]"><button onclick="toggleTodo(${idx})" class="text-left flex-1 truncate ${t.done ? 'line-through text-gray-400' : 'text-gray-700 font-medium'}">${t.done ? '✅' : '⬜'} ${escapeHtml(t.text)}</button><button onclick="removeTodo(${idx})" class="text-[10px] text-gray-400 pl-1">✕</button></div>`).join(''); }
+    function pressSim(i) {
+      if (gState.locked) return; playTouchChime(440 + i*110);
+      if (gState.seq[gState.step] === i) { gState.step++; if (gState.step === gState.seq.length) winGameRound('Simon Warna'); }
+      else { alert('Urutan salah!'); startMiniGame(2); }
+    }
+    function pickShop(btn, ic) {
+      if (gState.want.includes(ic) && !gState.picked.includes(ic)) { gState.picked.push(ic); btn.classList.add('bg-emerald-100'); if (gState.picked.length === 3) winGameRound('Belanja Hewan'); }
+      else alert('Bukan itu!');
+    }
+    function pressRev(btn, ic) {
+      if (gState.rev[gState.idx] === ic) { btn.classList.add('bg-pink-100'); gState.idx++; if (gState.idx === 4) winGameRound('Urutan Balik'); }
+      else { alert('Urutan terbalik salah!'); startMiniGame(6); }
+    }
+    function tapGrid(btn, i) {
+      if (gState.lit.includes(i) && !gState.found.includes(i)) { gState.found.push(i); btn.classList.replace('bg-white','bg-pink-400'); if (gState.found.length === 3) winGameRound('Kotak Nyala'); }
+      else alert('Bukan kotak yang menyala!');
+    }
+
+    let todos = JSON.parse(localStorage.getItem('diary_todos') || '[]');
+    function renderTodos() {
+      const listEl = document.getElementById('todo-list');
+      document.getElementById('todo-count').textContent = `${todos.filter(t => !t.done).length} aktif`;
+      listEl.innerHTML = !todos.length
+        ? '<p class="text-[10px] text-gray-400 italic">Belum ada pengingat.</p>'
+        : todos.map((t, idx) => `<div class="flex items-center justify-between bg-pink-50/70 px-2.5 py-1 rounded-lg text-[11px]"><button onclick="toggleTodo(${idx})" class="text-left flex-1 truncate ${t.done ? 'line-through text-gray-400' : 'text-gray-700 font-medium'}">${t.done ? '✅' : '⬜'} ${escapeHtml(t.text)}</button><button onclick="removeTodo(${idx})" class="text-[10px] text-gray-400 pl-1">✕</button></div>`).join('');
+    }
     function addTodo() { const inp = document.getElementById('todo-input'), val = inp.value.trim(); if (!val) return; todos.unshift({ text: val, done: false }); localStorage.setItem('diary_todos', JSON.stringify(todos)); inp.value = ''; renderTodos(); }
     function toggleTodo(idx) { todos[idx].done = !todos[idx].done; localStorage.setItem('diary_todos', JSON.stringify(todos)); renderTodos(); }
     function removeTodo(idx) { todos.splice(idx, 1); localStorage.setItem('diary_todos', JSON.stringify(todos)); renderTodos(); }
@@ -705,81 +857,106 @@
       if (!songsList.length) return; currentSongIdx = (idx + songsList.length) % songsList.length; const s = songsList[currentSongIdx];
       document.getElementById('song-title').textContent = s.title; document.getElementById('song-artist').textContent = `Lagu ${currentSongIdx + 1}/${songsList.length} • Ketuk daftar 📋`;
       audioEl.src = s.audio_url; updateLockscreenArtwork();
-      if ('mediaSession' in navigator) { navigator.mediaSession.setActionHandler('play', () => { if (!isAppLocked()) togglePlay(); }); navigator.mediaSession.setActionHandler('pause', () => { if (!isAppLocked()) togglePlay(); }); navigator.mediaSession.setActionHandler('previoustrack', () => { if (!isAppLocked()) prevSong(); }); navigator.mediaSession.setActionHandler('nexttrack', () => { if (!isAppLocked()) nextSong(); }); }
-      if (autoPlay) audioEl.play().then(() => updatePlayUI(true)).catch(() => updatePlayUI(false));
+            navigator.mediaSession.setActionHandler('pause', () => { if (!isAppLocked()) togglePlay(); });
+      navigator.mediaSession.setActionHandler('previoustrack', () => { if (!isAppLocked()) prevSong(); });
+      navigator.mediaSession.setActionHandler('nexttrack', () => { if (!isAppLocked()) nextSong(); });
     }
-    function togglePlay() { if (!songsList.length) { openPlaylistModal(); return; } if (audioEl.paused) { if (!audioEl.src) loadSongAtIndex(0, true); else audioEl.play().then(() => updatePlayUI(true)).catch(() => {}); } else { audioEl.pause(); updatePlayUI(false); } }
-    function nextSong() { if (!songsList.length) return; if (isShuffle && songsList.length > 1) { let r; do { r = Math.floor(Math.random() * songsList.length); } while (r === currentSongIdx); loadSongAtIndex(r, true); } else loadSongAtIndex(currentSongIdx + 1, true); }
-    function prevSong() { loadSongAtIndex(currentSongIdx - 1, true); }
-    audioEl.addEventListener('ended', () => { if (loopMode === 'one') loadSongAtIndex(currentSongIdx, true); else nextSong(); });
-    function updatePlayUI(p) { playBtn.textContent = p ? '⏸️' : '▶️'; vinylEl.classList.toggle('paused-spin', !p); }
-        async function uploadMultipleSongs() {
-      const files = Array.from(document.getElementById('child-song-file').files);
-      if (!files.length) return;
-      const btn = document.getElementById('child-upload-song-btn');
-      btn.disabled = true;
-      let ok = 0;
-      try {
-        for (let i = 0; i < files.length; i++) {
-          const f = files[i];
-          const title = f.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim() || `Lagu ${i + 1}`;
-          btn.textContent = `⏳ ${i + 1}/${files.length}...`;
-          const fn = `song_${Date.now()}_${i}.${f.name.split('.').pop()}`;
-          await db.storage.from('diary-media').upload(fn, f);
-          const url = db.storage.from('diary-media').getPublicUrl(fn).data.publicUrl;
-          await db.from('songs').insert([{ title, audio_url: url }]);
-          ok++;
-        }
-        document.getElementById('child-song-file').value = '';
-        await loadSongs();
-        alert(`Berhasil ${ok} lagu 🎶`);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '🚀 Unggah Banyak Lagu';
-      }
-    }
+    if (autoPlay) audioEl.play().then(() => updatePlayUI(true)).catch(() => updatePlayUI(false));
+  }
 
-    function renderSongListUI() {
-      document.getElementById('child-song-list').innerHTML = songsList.map((s, idx) =>
-        `<div class="flex justify-between bg-pink-50 px-3 py-2 rounded-xl text-xs">
-          <button onclick="loadSongAtIndex(${idx},true);closePlaylistModal();" class="truncate flex-1 text-left font-semibold">▶️ ${escapeHtml(s.title)}</button>
-          <button onclick="deleteSong(${s.id})" class="text-red-400 font-bold pl-2">Hapus</button>
-        </div>`
-      ).join('');
+  function togglePlay() {
+    if (!songsList.length) { openPlaylistModal(); return; }
+    if (audioEl.paused) {
+      if (!audioEl.src) loadSongAtIndex(0, true);
+      else audioEl.play().then(() => updatePlayUI(true)).catch(() => {});
+    } else {
+      audioEl.pause();
+      updatePlayUI(false);
     }
-    async function deleteSong(id) { await db.from('songs').delete().eq('id', id); await loadSongs(); }
+  }
 
-    let tapCount = 0, tapTimer = null;
-    document.getElementById('secret-title').addEventListener('click', () => {
-      tapCount++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => tapCount = 0, 1500);
-      if (tapCount >= 10) {
-        tapCount = 0;
-        document.getElementById('guardian-modal').classList.remove('hidden');
-        document.getElementById('pin-gate').classList.remove('hidden');
-        document.getElementById('guardian-panel').classList.add('hidden');
+  function nextSong() {
+    if (!songsList.length) return;
+    if (isShuffle && songsList.length > 1) {
+      let r;
+      do { r = Math.floor(Math.random() * songsList.length); } while (r === currentSongIdx);
+      loadSongAtIndex(r, true);
+    } else {
+      loadSongAtIndex(currentSongIdx + 1, true);
+    }
+  }
+
+  function prevSong() { loadSongAtIndex(currentSongIdx - 1, true); }
+  audioEl.addEventListener('ended', () => { if (loopMode === 'one') loadSongAtIndex(currentSongIdx, true); else nextSong(); });
+  function updatePlayUI(p) { playBtn.textContent = p ? '⏸️' : '▶️'; vinylEl.classList.toggle('paused-spin', !p); }
+
+  async function uploadMultipleSongs() {
+    const files = Array.from(document.getElementById('child-song-file').files);
+    if (!files.length) return;
+    const btn = document.getElementById('child-upload-song-btn');
+    btn.disabled = true;
+    let ok = 0;
+    try {
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        const title = f.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim() || `Lagu ${i + 1}`;
+        btn.textContent = `⏳ ${i + 1}/${files.length}...`;
+        const fn = `song_${Date.now()}_${i}.${f.name.split('.').pop()}`;
+        await db.storage.from('diary-media').upload(fn, f);
+        const url = db.storage.from('diary-media').getPublicUrl(fn).data.publicUrl;
+        await db.from('songs').insert([{ title, audio_url: url }]);
+        ok++;
       }
-    });
-    function closeGuardianModal() { document.getElementById('guardian-modal').classList.add('hidden'); }
-    function verifyGuardianPin() {
-      if (document.getElementById('pin-input').value === guardianPin) {
-        document.getElementById('pin-gate').classList.add('hidden');
-        document.getElementById('guardian-panel').classList.remove('hidden');
-      } else alert('PIN salah!');
+      document.getElementById('child-song-file').value = '';
+      await loadSongs();
+      alert(`Berhasil ${ok} lagu 🎶`);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '🚀 Unggah Banyak Lagu';
     }
-    async function changeGuardianPin() {
-      const np = document.getElementById('new-pin-input').value.trim();
-      if (np.length < 4) return;
-      await db.from('app_settings').upsert({ id: 1, guardian_pin: np });
-      guardianPin = np;
-      alert('PIN diubah!');
+  }
+
+  function renderSongListUI() {
+    document.getElementById('child-song-list').innerHTML = songsList.map((s, idx) =>
+      `<div class="flex justify-between bg-pink-50 px-3 py-2 rounded-xl text-xs">
+        <button onclick="loadSongAtIndex(${idx},true);closePlaylistModal();" class="truncate flex-1 text-left font-semibold">▶️ ${escapeHtml(s.title)}</button>
+        <button onclick="deleteSong(${s.id})" class="text-red-400 font-bold pl-2">Hapus</button>
+      </div>`
+    ).join('');
+  }
+  async function deleteSong(id) { await db.from('songs').delete().eq('id', id); await loadSongs(); }
+
+  let tapCount = 0, tapTimer = null;
+  document.getElementById('secret-title').addEventListener('click', () => {
+    tapCount++;
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => tapCount = 0, 1500);
+    if (tapCount >= 10) {
+      tapCount = 0;
+      document.getElementById('guardian-modal').classList.remove('hidden');
+      document.getElementById('pin-gate').classList.remove('hidden');
+      document.getElementById('guardian-panel').classList.add('hidden');
     }
-    function resetSeaPinByGuardian() {
-      seaPin = '0000';
-      localStorage.setItem('diary_sea_pin', '0000');
-      alert('PIN Sea berhasil direset ke 0000!');
-    }
+  });
+  function closeGuardianModal() { document.getElementById('guardian-modal').classList.add('hidden'); }
+  function verifyGuardianPin() {
+    if (document.getElementById('pin-input').value === guardianPin) {
+      document.getElementById('pin-gate').classList.add('hidden');
+      document.getElementById('guardian-panel').classList.remove('hidden');
+    } else alert('PIN salah!');
+  }
+  async function changeGuardianPin() {
+    const np = document.getElementById('new-pin-input').value.trim();
+    if (np.length < 4) return;
+    await db.from('app_settings').upsert({ id: 1, guardian_pin: np });
+    guardianPin = np;
+    alert('PIN diubah!');
+  }
+  function resetSeaPinByGuardian() {
+    seaPin = '0000';
+    localStorage.setItem('diary_sea_pin', '0000');
+    alert('PIN Sea berhasil direset ke 0000!');
+  }
   </script>
 </body>
 </html>
