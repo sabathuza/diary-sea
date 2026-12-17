@@ -1591,7 +1591,7 @@
         }, 25);
       }
     }
-            function formatAudioTitle(rawName) {
+                 function formatAudioTitle(rawName) {
       const clean = String(rawName || '')
         .replace(/\.[^/.]+$/, '')
         .replace(/^song_\d+(_\d+)?/i, 'Lagu ')
@@ -1603,44 +1603,38 @@
     async function loadSongs() {
       const merged = [];
       const seenUrls = new Set();
-
-      const { data: rootFiles } = await db.storage
-        .from('diary-media')
-        .list('', { limit: 200, sortBy: { column: 'created_at', order: 'desc' } });
-
-      (rootFiles || []).forEach((f) => {
-        if (!f || !f.name || f.id === null) return;
-        const lower = f.name.toLowerCase();
-        const isAudio = lower.startsWith('song_') || /\.(mp3|m4a|ogg|wav|webm|aac)$/i.test(lower);
-        if (!isAudio) return;
-        const url = db.storage.from('diary-media').getPublicUrl(f.name).data.publicUrl;
-        if (!seenUrls.has(url)) {
-          seenUrls.add(url);
-          merged.push({
-            title: formatAudioTitle(f.name),
-            artist: 'Koleksi Bucket',
-            file_url: url
-          });
+      try {
+        const res = await db.storage
+          .from('diary-media')
+          .list('', { limit: 200 });
+        const list = (res && res.data) || [];
+        for (let i = 0; i < list.length; i++) {
+          const f = list[i];
+          if (!f || !f.name || f.id === null) continue;
+          const low = f.name.toLowerCase();
+          const ok = low.startsWith('song_') || /\.(mp3|m4a|ogg|wav|webm|aac)$/.test(low);
+          if (!ok) continue;
+          const pub = db.storage.from('diary-media').getPublicUrl(f.name);
+          const url = pub && pub.data ? pub.data.publicUrl : '';
+          if (url && !seenUrls.has(url)) {
+            seenUrls.add(url);
+            merged.push({ title: formatAudioTitle(f.name), artist: 'Bucket', file_url: url });
+          }
         }
-      });
-
-      const { data: dbSongs } = await db
-        .from('songs')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      (dbSongs || []).forEach((s) => {
-        if (!s || !s.file_url || seenUrls.has(s.file_url)) return;
-        seenUrls.add(s.file_url);
-        merged.push({
-          title: s.title || formatAudioTitle(s.file_url),
-          artist: s.artist || 'Koleksi',
-          file_url: s.file_url
-        });
-      });
-
+      } catch (e) {}
+      try {
+        const dbRes = await db.from('songs').select('*');
+        const rows = (dbRes && dbRes.data) || [];
+        for (let i = 0; i < rows.length; i++) {
+          const s = rows[i];
+          if (!s || !s.file_url || seenUrls.has(s.file_url)) continue;
+          seenUrls.add(s.file_url);
+          merged.push({ title: s.title || formatAudioTitle(s.file_url), artist: s.artist || 'Koleksi', file_url: s.file_url });
+        }
+      } catch (e) {}
       songsList = merged;
-      document.getElementById('song-count-label').textContent = songsList.length;
+      const lbl = document.getElementById('song-count-label');
+      if (lbl) lbl.textContent = songsList.length;
       if (songsList.length > 0 && !audioEl.src) loadSong(0, false);
       renderPlaylistModal();
     }
@@ -1711,7 +1705,7 @@
       document.getElementById('todo-count').textContent = `${todos.filter(x => !x.done).length} aktif`;
       if (!todos.length) { list.innerHTML = '<p class="text-[10px] text-gray-400 text-center py-1">Belum ada pengingat.</p>'; return; }
       list.innerHTML = todos.map(x => `<div class="flex items-center justify-between gap-2 bg-white/80 px-2.5 py-1.5 rounded-xl border border-pink-50"><button type="button" onclick="toggleTodo(${x.id})" class="flex items-center gap-2 text-left flex-1 min-w-0"><span>${x.done ? '☑️' : '⬜'}</span><span class="text-[11px] truncate ${x.done ? 'line-through text-gray-400' : 'text-gray-700 font-medium'}">${escapeHtml(x.text)}</span></button><button type="button" onclick="deleteTodo(${x.id})" class="text-[10px] text-gray-300 hover:text-rose-500">✕</button></div>`).join('');
-      }
+    }
           const quotes = [
       { badge: '✨ Kata Hari Ini', text: '"Kamu tidak perlu sempurna untuk menjadi berharga. Langkah kecilmu hari ini sudah hebat!"' },
       { badge: '🌸 Pelan-Pelan Saja', text: '"Senyummu membawa warna cerah ke sekitar. Nikmati harimu pelan-pelan ya!"' },
@@ -1798,7 +1792,7 @@
     function stopVoiceRecording() {
       if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
       clearInterval(recInterval); document.getElementById('recording-bar').classList.add('hidden');
-    }
+          }
           let allDiaries = [], activeTab = 'all', starCount = 0;
     async function saveDiary() {
       const content = document.getElementById('diary-content').value.trim(), tagsRaw = document.getElementById('diary-tags').value.trim();
