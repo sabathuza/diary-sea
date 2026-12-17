@@ -1591,69 +1591,59 @@
         }, 25);
       }
     }
-          function flipMc(i) {
-      const b = document.getElementById('mc-' + i);
-      if (!b || b.dataset.done || gState.open.length >= 2 || gState.open.includes(i)) return;
-      b.textContent = gState.items[i]; gState.open.push(i);
-      if (gState.open.length === 2) {
-        const [a, c] = gState.open, ba = document.getElementById('mc-' + a), bc = document.getElementById('mc-' + c);
-        if (gState.items[a] === gState.items[c]) {
-          ba.dataset.done = '1'; bc.dataset.done = '1'; gState.matched++; gState.open = [];
-          if (gState.matched === 4) winGameRound('Cocok Kartu');
-        } else {
-          setTimeout(() => { ba.textContent = '❓'; bc.textContent = '❓'; gState.open = []; }, 650);
-        }
-      }
+            function formatAudioTitle(rawName) {
+      const clean = String(rawName || '')
+        .replace(/\.[^/.]+$/, '')
+        .replace(/^song_\d+(_\d+)?/i, 'Lagu ')
+        .replace(/[_-]+/g, ' ')
+        .trim();
+      return clean || 'Lagu Favorit';
     }
-    function pressSim(i) {
-      if (gState.locked) return;
-      const b = document.getElementById('sim-' + i);
-      if (b) { b.classList.remove('opacity-40'); setTimeout(() => b.classList.add('opacity-40'), 220); }
-      playTouchChime(440 + i * 110);
-      if (i === gState.seq[gState.step]) { gState.step++; if (gState.step === gState.seq.length) winGameRound('Simon Warna'); }
-      else { alert('Urutan kurang tepat, ulangi lagi ya!'); startMiniGame(2); }
-    }
-    function pickShop(btn, ic) {
-      if (gState.picked.includes(ic)) return;
-      if (gState.want.includes(ic)) {
-        btn.classList.add('bg-emerald-100', 'border-emerald-400'); gState.picked.push(ic);
-        if (gState.picked.length === 3) winGameRound('Belanja Hewan');
-      } else { alert('Itu bukan pesanan tadi, coba lagi!'); startMiniGame(4); }
-    }
-    function pressRev(btn, ic) {
-      if (ic === gState.rev[gState.idx]) {
-        btn.classList.add('bg-pink-100', 'border-pink-400'); gState.idx++;
-        if (gState.idx === gState.rev.length) winGameRound('Urutan Balik');
-      } else { alert('Bukan urutan balik yang ini, coba lagi!'); startMiniGame(6); }
-    }
-    function tapGrid(btn, i) {
-      if (gState.found.includes(i)) return;
-      if (gState.lit.includes(i)) {
-        btn.classList.add('bg-pink-400'); gState.found.push(i);
-        if (gState.found.length === 3) winGameRound('Kotak Nyala');
-      } else { alert('Kotak ini tidak menyala tadi!'); startMiniGame(7); }
-    }
-    let songsList = [], currentSongIdx = 0, isShuffle = false, loopMode = 'all';
-    const audioEl = document.getElementById('bg-audio');
-    function openPlaylistModal() { document.getElementById('playlist-modal').classList.remove('hidden'); renderPlaylistModal(); }
-    function closePlaylistModal() { document.getElementById('playlist-modal').classList.add('hidden'); }
-    function toggleShuffle() {
-      isShuffle = !isShuffle;
-      const b = document.getElementById('shuffle-btn');
-      b.classList.toggle('bg-pink-100', isShuffle); b.classList.toggle('accent-text', isShuffle); b.classList.toggle('text-gray-400', !isShuffle);
-    }
-    function cycleLoopMode() {
-      loopMode = loopMode === 'all' ? 'one' : (loopMode === 'one' ? 'off' : 'all');
-      const b = document.getElementById('loop-btn');
-      b.textContent = loopMode === 'one' ? '🔂' : (loopMode === 'off' ? '➡️' : '🔁');
-    }
+
     async function loadSongs() {
-      const { data } = await db.from('songs').select('*').order('created_at', { ascending: false });
-      songsList = data || [];
+      const merged = [];
+      const seenUrls = new Set();
+
+      const { data: rootFiles } = await db.storage
+        .from('diary-media')
+        .list('', { limit: 200, sortBy: { column: 'created_at', order: 'desc' } });
+
+      (rootFiles || []).forEach((f) => {
+        if (!f || !f.name || f.id === null) return;
+        const lower = f.name.toLowerCase();
+        const isAudio = lower.startsWith('song_') || /\.(mp3|m4a|ogg|wav|webm|aac)$/i.test(lower);
+        if (!isAudio) return;
+        const url = db.storage.from('diary-media').getPublicUrl(f.name).data.publicUrl;
+        if (!seenUrls.has(url)) {
+          seenUrls.add(url);
+          merged.push({
+            title: formatAudioTitle(f.name),
+            artist: 'Koleksi Bucket',
+            file_url: url
+          });
+        }
+      });
+
+      const { data: dbSongs } = await db
+        .from('songs')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      (dbSongs || []).forEach((s) => {
+        if (!s || !s.file_url || seenUrls.has(s.file_url)) return;
+        seenUrls.add(s.file_url);
+        merged.push({
+          title: s.title || formatAudioTitle(s.file_url),
+          artist: s.artist || 'Koleksi',
+          file_url: s.file_url
+        });
+      });
+
+      songsList = merged;
       document.getElementById('song-count-label').textContent = songsList.length;
       if (songsList.length > 0 && !audioEl.src) loadSong(0, false);
       renderPlaylistModal();
-          }
+    }
           function loadSong(idx, autoPlay = true) {
       if (!songsList.length) return;
       currentSongIdx = (idx + songsList.length) % songsList.length;
@@ -1695,12 +1685,9 @@
       if (!files.length) return alert('Pilih minimal 1 file lagu dulu ya!');
       const btn = document.getElementById('child-upload-song-btn'); btn.disabled = true;
       for (let i = 0; i < files.length; i++) {
-        const f = files[i], clean = f.name.replace(/[^a-zA-Z0-9._-]/g, '_'), path = `songs/${Date.now()}_${i}_${clean}`;
+        const f = files[i], clean = f.name.replace(/[^a-zA-Z0-9._-]/g, '_'), path = `song_${Date.now()}_${i}_${clean}`;
         btn.textContent = `⏳ Mengunggah ${i + 1}/${files.length}...`;
-        const { error: upErr } = await db.storage.from('diary-media').upload(path, f);
-        if (upErr) continue;
-        const { data: pub } = db.storage.from('diary-media').getPublicUrl(path);
-        await db.from('songs').insert([{ title: f.name.replace(/\.[^/.]+$/, ''), artist: 'Koleksi', file_url: pub.publicUrl }]);
+        await db.storage.from('diary-media').upload(path, f);
       }
       inp.value = ''; btn.disabled = false; btn.textContent = '🚀 Unggah Banyak Lagu';
       await loadSongs(); if (songsList.length && !audioEl.src) loadSong(0, false);
@@ -1724,7 +1711,7 @@
       document.getElementById('todo-count').textContent = `${todos.filter(x => !x.done).length} aktif`;
       if (!todos.length) { list.innerHTML = '<p class="text-[10px] text-gray-400 text-center py-1">Belum ada pengingat.</p>'; return; }
       list.innerHTML = todos.map(x => `<div class="flex items-center justify-between gap-2 bg-white/80 px-2.5 py-1.5 rounded-xl border border-pink-50"><button type="button" onclick="toggleTodo(${x.id})" class="flex items-center gap-2 text-left flex-1 min-w-0"><span>${x.done ? '☑️' : '⬜'}</span><span class="text-[11px] truncate ${x.done ? 'line-through text-gray-400' : 'text-gray-700 font-medium'}">${escapeHtml(x.text)}</span></button><button type="button" onclick="deleteTodo(${x.id})" class="text-[10px] text-gray-300 hover:text-rose-500">✕</button></div>`).join('');
-    }
+      }
           const quotes = [
       { badge: '✨ Kata Hari Ini', text: '"Kamu tidak perlu sempurna untuk menjadi berharga. Langkah kecilmu hari ini sudah hebat!"' },
       { badge: '🌸 Pelan-Pelan Saja', text: '"Senyummu membawa warna cerah ke sekitar. Nikmati harimu pelan-pelan ya!"' },
