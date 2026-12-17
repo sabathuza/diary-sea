@@ -53,7 +53,7 @@
       --art-c1: #f97316;
       --art-c2: #fb7185;
     }
-        body {
+    body {
       font-family: 'Quicksand', sans-serif;
       background: var(--bg-grad);
       min-height: 100vh;
@@ -185,7 +185,8 @@
       </button>
     </div>
   </div>
-    <header class="sticky top-0 z-30 glass-card rounded-b-3xl px-4 py-3 mb-4 flex items-center justify-between gap-2">
+
+  <header class="sticky top-0 z-30 glass-card rounded-b-3xl px-4 py-3 mb-4 flex items-center justify-between gap-2">
     <div id="secret-title" class="cursor-pointer select-none min-w-0">
       <h1 class="font-handwriting text-2xl font-bold accent-text tracking-wide whitespace-nowrap leading-none">
         My Sweet Diary 🎀
@@ -259,7 +260,8 @@
       </div>
       <div id="streak-dots" class="grid grid-cols-7 gap-1 text-center"></div>
     </section>
-        <section class="glass-card rounded-3xl p-3.5 space-y-2.5">
+
+    <section class="glass-card rounded-3xl p-3.5 space-y-2.5">
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
@@ -332,7 +334,8 @@
       </div>
       <div id="todo-list" class="space-y-1 max-h-24 overflow-y-auto"></div>
     </section>
-        <section class="glass-card rounded-3xl p-4">
+
+    <section class="glass-card rounded-3xl p-4">
       <div class="flex items-center justify-between mb-1">
         <span
           id="daily-quote-badge"
@@ -390,7 +393,7 @@
           📌 Pengingat
         </button>
       </div>
-            <textarea
+      <textarea
         id="diary-content"
         rows="3"
         placeholder="Tulis ceritamu, gambar sesuatu, atau rekam suara..."
@@ -473,7 +476,8 @@
         </button>
       </div>
     </section>
-        <section class="space-y-3">
+
+    <section class="space-y-3">
       <div class="flex items-center justify-between gap-1">
         <div class="flex gap-1 overflow-x-auto pb-1">
           <button type="button" onclick="switchAlbumTab('all', this)" class="tab-btn active text-[10px] font-bold px-2.5 py-1.5 rounded-full glass-card">
@@ -559,7 +563,8 @@
       </p>
     </footer>
   </main>
-    <div
+
+  <div
     id="ocean-overlay-wrap"
     class="fixed inset-0 z-10 pointer-events-none overflow-hidden"
   >
@@ -642,7 +647,8 @@
     </div>
     <audio id="bg-audio" preload="auto"></audio>
   </div>
-    <div
+
+  <div
     id="game-hub-modal"
     class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3"
   >
@@ -711,7 +717,8 @@
       <div id="child-song-list" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
     </div>
   </div>
-    <div
+
+  <div
     id="doodle-modal"
     class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4"
   >
@@ -787,7 +794,8 @@
       </div>
     </div>
   </div>
-    <script>
+
+  <script>
     const SUPABASE_URL = 'https://icxeicgdlorasehkpkaj.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_zsPZ_ai0OtB70294RvEAqg_jI2Hp_0c';
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -811,7 +819,8 @@
     function isScreenOffOrBlocked() {
       return Boolean(document.hidden) || isAppLocked();
     }
-          function checkUnlockPin() {
+
+    function checkUnlockPin() {
       const inp = document.getElementById('lock-pin-input');
       const hint = document.getElementById('lock-hint');
       const screen = document.getElementById('lock-screen');
@@ -872,7 +881,8 @@
       d.setDate(d.getDate() - 1);
       return d.toISOString().split('T')[0];
     }
-          function renderCheckinUI() {
+
+    function renderCheckinUI() {
       const lastDate = localStorage.getItem('diary_checkin_date') || '';
       let streak = parseInt(localStorage.getItem('diary_checkin_streak') || '0', 10);
       if (lastDate && lastDate !== getTodayKey() && lastDate !== getYesterdayKey()) {
@@ -928,7 +938,8 @@
       localStorage.setItem('diary_sfx', sfxEnabled ? 'on' : 'off');
       updateSfxIcon();
     }
-          function playTouchChime(customFreq) {
+
+    function playTouchChime(customFreq) {
       if (!sfxEnabled || isScreenOffOrBlocked()) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -997,8 +1008,9 @@
           setTheme(themeList[idx], true);
         }, 7000);
       }
-      }
-          const oceanCanvas = document.getElementById('ocean-bg-canvas');
+    }
+
+    const oceanCanvas = document.getElementById('ocean-bg-canvas');
     const oCtx = oceanCanvas.getContext('2d');
     const dolphinLayer = document.getElementById('dolphin-gif-layer');
     let splashes = [];
@@ -1062,7 +1074,8 @@
       const ratio = Math.max(0, Math.min(1, count / need));
       return Math.max(0, 1 - Math.pow(ratio, 1.25));
     }
-          function feedDolphin(i, ev) {
+
+    function feedDolphin(i, ev) {
       if (ev) ev.stopPropagation();
       if (isScreenOffOrBlocked() || !aimingFood) return;
       if (petFood <= 0) {
@@ -1133,7 +1146,8 @@
         if (s.life <= 0) splashes.splice(i, 1);
       }
     }, 45);
-          const wildPets = [
+
+    const wildPets = [
       {
         id: 'mochi', gif: PET_GIFS.mochi, name: 'Mochi Kepak', short: 'Mochi Kepak',
         need: 5, speed: 2.3, x: 45, y: 180, vx: 1.8, vy: 1.3, dir: 1, lastMusicHit: 0,
@@ -1199,7 +1213,8 @@
         onerror="this.style.display='none'"
         class="w-14 h-14 object-contain drop-shadow ${cls}" />`;
     }
-          function buildRoamingArena() {
+
+    function buildRoamingArena() {
       const arena = document.getElementById('roaming-arena');
       arena.innerHTML = wildPets.map((p, i) => {
         const sy = p.y - window.scrollY;
@@ -1262,7 +1277,8 @@
         : 'Bidik makanan dibatalkan.';
       renderPetPanel();
     }
-          function showPetBubble(i, msg) {
+
+    function showPetBubble(i, msg) {
       const b = document.getElementById('wpet-bub-' + i);
       if (!b) return;
       b.textContent = msg;
@@ -1318,7 +1334,8 @@
       document.getElementById('pet-status').textContent = '💨 Meleset! Kliknya harus pas di badan hewan atau lumba-lumba.';
       renderPetPanel();
     });
-          const MUSIC_TOUCH_COOLDOWN_MS = 180000;
+
+    const MUSIC_TOUCH_COOLDOWN_MS = 180000;
 
     function checkPetTouchMusic(i, p, screenY) {
       if (isScreenOffOrBlocked() || songsList.length < 2) return;
@@ -1390,7 +1407,8 @@
         renderPetPanel();
       }
     }, 35000);
-          const FRUIT_COLORS = ['#fb7185', '#f59e0b', '#34d399', '#60a5fa', '#c084fc', '#f472b6'];
+
+    const FRUIT_COLORS = ['#fb7185', '#f59e0b', '#34d399', '#60a5fa', '#c084fc', '#f472b6'];
     const TREE_FRUIT_SLOTS = [
       { rx: 0.24, ry: 0.34, c: FRUIT_COLORS[0] },
       { rx: 0.37, ry: 0.24, c: FRUIT_COLORS[1] },
@@ -1459,7 +1477,8 @@
         return `<div style="left:calc(${(f.rx * 100).toFixed(1)}% + ${sway.toFixed(1)}px);top:${(f.ry * 100).toFixed(1)}%;width:${sz}px;height:${sz}px;background:${f.c};" class="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-md"></div>`;
       }).join('');
     }
-          function finishHarvestChallenge(won) {
+
+    function finishHarvestChallenge(won) {
       if (!harvestChallenge) return;
       clearInterval(harvestChallenge.iv);
       const taps = harvestChallenge.taps;
@@ -1541,7 +1560,8 @@
       }
       if (treeState.hasFruit) renderTreeFruits();
     }, 50);
-          let arkTimer = null;
+
+    let arkTimer = null;
     function stopArkanoid() { if (arkTimer) { clearInterval(arkTimer); arkTimer = null; } }
     function openGameHub() { updateFoodUI(); document.getElementById('game-hub-modal').classList.remove('hidden'); }
     function closeGameHub() { stopArkanoid(); document.getElementById('game-hub-modal').classList.add('hidden'); }
@@ -1591,7 +1611,65 @@
         }, 25);
       }
     }
-                 function formatAudioTitle(rawName) {
+
+    function flipMc(i) {
+      const b = document.getElementById('mc-' + i);
+      if (!b || b.dataset.done || gState.open.length >= 2 || gState.open.includes(i)) return;
+      b.textContent = gState.items[i]; gState.open.push(i);
+      if (gState.open.length === 2) {
+        const [a, c] = gState.open, ba = document.getElementById('mc-' + a), bc = document.getElementById('mc-' + c);
+        if (gState.items[a] === gState.items[c]) {
+          ba.dataset.done = '1'; bc.dataset.done = '1'; gState.matched++; gState.open = [];
+          if (gState.matched === 4) winGameRound('Cocok Kartu');
+        } else {
+          setTimeout(() => { ba.textContent = '❓'; bc.textContent = '❓'; gState.open = []; }, 650);
+        }
+      }
+    }
+    function pressSim(i) {
+      if (gState.locked) return;
+      const b = document.getElementById('sim-' + i);
+      if (b) { b.classList.remove('opacity-40'); setTimeout(() => b.classList.add('opacity-40'), 220); }
+      playTouchChime(440 + i * 110);
+      if (i === gState.seq[gState.step]) { gState.step++; if (gState.step === gState.seq.length) winGameRound('Simon Warna'); }
+      else { alert('Urutan kurang tepat, ulangi lagi ya!'); startMiniGame(2); }
+    }
+    function pickShop(btn, ic) {
+      if (gState.picked.includes(ic)) return;
+      if (gState.want.includes(ic)) {
+        btn.classList.add('bg-emerald-100', 'border-emerald-400'); gState.picked.push(ic);
+        if (gState.picked.length === 3) winGameRound('Belanja Hewan');
+      } else { alert('Itu bukan pesanan tadi, coba lagi!'); startMiniGame(4); }
+    }
+    function pressRev(btn, ic) {
+      if (ic === gState.rev[gState.idx]) {
+        btn.classList.add('bg-pink-100', 'border-pink-400'); gState.idx++;
+        if (gState.idx === gState.rev.length) winGameRound('Urutan Balik');
+      } else { alert('Bukan urutan balik yang ini, coba lagi!'); startMiniGame(6); }
+    }
+    function tapGrid(btn, i) {
+      if (gState.found.includes(i)) return;
+      if (gState.lit.includes(i)) {
+        btn.classList.add('bg-pink-400'); gState.found.push(i);
+        if (gState.found.length === 3) winGameRound('Kotak Nyala');
+      } else { alert('Kotak ini tidak menyala tadi!'); startMiniGame(7); }
+    }
+
+    let songsList = [], currentSongIdx = 0, isShuffle = false, loopMode = 'all';
+    const audioEl = document.getElementById('bg-audio');
+    function openPlaylistModal() { document.getElementById('playlist-modal').classList.remove('hidden'); renderPlaylistModal(); }
+    function closePlaylistModal() { document.getElementById('playlist-modal').classList.add('hidden'); }
+    function toggleShuffle() {
+      isShuffle = !isShuffle;
+      const b = document.getElementById('shuffle-btn');
+      b.classList.toggle('bg-pink-100', isShuffle); b.classList.toggle('accent-text', isShuffle); b.classList.toggle('text-gray-400', !isShuffle);
+    }
+    function cycleLoopMode() {
+      loopMode = loopMode === 'all' ? 'one' : (loopMode === 'one' ? 'off' : 'all');
+      const b = document.getElementById('loop-btn');
+      b.textContent = loopMode === 'one' ? '🔂' : (loopMode === 'off' ? '➡️' : '🔁');
+    }
+    function formatAudioTitle(rawName) {
       const clean = String(rawName || '')
         .replace(/\.[^/.]+$/, '')
         .replace(/^song_\d+(_\d+)?/i, 'Lagu ')
@@ -1599,7 +1677,6 @@
         .trim();
       return clean || 'Lagu Favorit';
     }
-
     async function loadSongs() {
       const merged = [];
       const seenUrls = new Set();
@@ -1638,7 +1715,7 @@
       if (songsList.length > 0 && !audioEl.src) loadSong(0, false);
       renderPlaylistModal();
     }
-          function loadSong(idx, autoPlay = true) {
+    function loadSong(idx, autoPlay = true) {
       if (!songsList.length) return;
       currentSongIdx = (idx + songsList.length) % songsList.length;
       const s = songsList[currentSongIdx];
@@ -1706,7 +1783,8 @@
       if (!todos.length) { list.innerHTML = '<p class="text-[10px] text-gray-400 text-center py-1">Belum ada pengingat.</p>'; return; }
       list.innerHTML = todos.map(x => `<div class="flex items-center justify-between gap-2 bg-white/80 px-2.5 py-1.5 rounded-xl border border-pink-50"><button type="button" onclick="toggleTodo(${x.id})" class="flex items-center gap-2 text-left flex-1 min-w-0"><span>${x.done ? '☑️' : '⬜'}</span><span class="text-[11px] truncate ${x.done ? 'line-through text-gray-400' : 'text-gray-700 font-medium'}">${escapeHtml(x.text)}</span></button><button type="button" onclick="deleteTodo(${x.id})" class="text-[10px] text-gray-300 hover:text-rose-500">✕</button></div>`).join('');
     }
-          const quotes = [
+
+    const quotes = [
       { badge: '✨ Kata Hari Ini', text: '"Kamu tidak perlu sempurna untuk menjadi berharga. Langkah kecilmu hari ini sudah hebat!"' },
       { badge: '🌸 Pelan-Pelan Saja', text: '"Senyummu membawa warna cerah ke sekitar. Nikmati harimu pelan-pelan ya!"' },
       { badge: '📖 Pesan Hangat', text: '"Setiap cerita—senang maupun sedih—adalah bagian berharga dari perjalananmu."' },
@@ -1739,7 +1817,7 @@
         showPreview('image', URL.createObjectURL(selectedFile));
       } else if (file.type.startsWith('video/')) {
         if (file.size > 25 * 1024 * 1024) return alert('Ukuran video maksimal 25MB ya!');
-        selectedFile = file; showPreview('video', URL.createObjectURL(file));
+        selectedFile = file; showPreview('video', URL.createObjectURL(selectedFile));
       }
     }
     function showPreview(type, url) {
@@ -1792,8 +1870,9 @@
     function stopVoiceRecording() {
       if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
       clearInterval(recInterval); document.getElementById('recording-bar').classList.add('hidden');
-          }
-          let allDiaries = [], activeTab = 'all', starCount = 0;
+    }
+
+    let allDiaries = [], activeTab = 'all', starCount = 0;
     async function saveDiary() {
       const content = document.getElementById('diary-content').value.trim(), tagsRaw = document.getElementById('diary-tags').value.trim();
       const fileToUpload = recordedAudioBlob ? new File([recordedAudioBlob], `suara_${Date.now()}.webm`, { type: 'audio/webm' }) : selectedFile;
@@ -1808,7 +1887,8 @@
         mediaType = fileToUpload.type.startsWith('image/') ? 'image' : (fileToUpload.type.startsWith('video/') ? 'video' : 'audio');
       }
       const tags = tagsRaw ? tagsRaw.split(/\s+/).map(t => t.startsWith('#') ? t : '#' + t).join(' ') : '';
-      const { error } = await db.from('diaries').insert([{ content: content ? (tags ? `${content}\n${tags}` : content) : tags, mood: selectedMood, media_url: mediaUrl, media_type: mediaType }]);
+      const { error } = await db.from('diaries').insert([{ content: content ? (tags ? `${content}
+${tags}` : content) : tags, mood: selectedMood, media_url: mediaUrl, media_type: mediaType }]);
       btn.disabled = false; btn.innerHTML = '<span class="text-sm">💖</span><span>Simpan</span>';
       if (error) return alert('Gagal menyimpan: ' + error.message);
       document.getElementById('diary-content').value = ''; document.getElementById('diary-tags').value = ''; clearMedia();
