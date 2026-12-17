@@ -689,9 +689,12 @@
   >
     <div class="bg-white rounded-3xl max-w-md w-full max-h-[85vh] overflow-y-auto p-5 shadow-2xl border-2 border-purple-200 space-y-3">
       <div class="flex items-center justify-between border-b pb-2">
-        <h3 class="font-bold text-purple-600 text-base">
-          🎶 Daftar Lagu (<span id="song-count-label">0</span>)
-        </h3>
+        <div>
+          <h3 class="font-bold text-purple-600 text-base">
+            🎶 Daftar Lagu (<span id="song-count-label">0</span>)
+          </h3>
+          <p class="text-[10px] text-gray-400">Tekan lama salah satu lagu untuk pilih banyak &amp; hapus sekaligus</p>
+        </div>
         <button type="button" onclick="closePlaylistModal()" class="text-gray-400 font-bold text-lg">✕</button>
       </div>
       <div class="bg-purple-50/70 p-3 rounded-2xl space-y-2">
@@ -699,6 +702,25 @@
         <button type="button" id="child-upload-song-btn" onclick="uploadMultipleSongs()" class="bg-purple-500 text-white text-xs font-bold px-4 py-2 rounded-xl w-full">
           🚀 Unggah Banyak Lagu
         </button>
+      </div>
+      <div id="song-bulk-bar" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-2.5 flex flex-wrap items-center justify-between gap-1.5">
+        <span class="text-[11px] font-bold text-rose-700">
+          Dipilih: <span id="selected-song-count">0</span>
+        </span>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" onclick="toggleSelectAllSongs()" class="text-[10px] font-bold px-2.5 py-1 rounded-xl bg-white text-purple-700 border border-purple-200">
+            Pilih Semua
+          </button>
+          <button type="button" onclick="deleteSelectedSongs()" class="text-[10px] font-bold px-2.5 py-1 rounded-xl bg-rose-500 text-white shadow">
+            🗑️ Hapus Terpilih
+          </button>
+          <button type="button" onclick="deleteAllSongs()" class="text-[10px] font-bold px-2.5 py-1 rounded-xl bg-rose-700 text-white shadow">
+            💥 Hapus Semua
+          </button>
+          <button type="button" onclick="exitSongSelectMode()" class="text-[10px] font-bold px-2 py-1 rounded-xl bg-gray-100 text-gray-600">
+            Batal
+          </button>
+        </div>
       </div>
       <div id="child-song-list" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
     </div>
@@ -1417,14 +1439,14 @@
       }
     }, 35000);
 
-    const FRUIT_COLORS = ['#fb7185', '#f59e0b', '#34d399', '#60a5fa', '#c084fc', '#f472b6'];
+    const FRUIT_EMOJIS = ['🍓', '🍎', '🍊', '🍋', '🍑', '🍒'];
     const TREE_FRUIT_SLOTS = [
-      { rx: 0.24, ry: 0.34, c: FRUIT_COLORS[0] },
-      { rx: 0.37, ry: 0.24, c: FRUIT_COLORS[1] },
-      { rx: 0.50, ry: 0.20, c: FRUIT_COLORS[2] },
-      { rx: 0.63, ry: 0.26, c: FRUIT_COLORS[3] },
-      { rx: 0.75, ry: 0.36, c: FRUIT_COLORS[4] },
-      { rx: 0.44, ry: 0.42, c: FRUIT_COLORS[5] }
+      { rx: 0.24, ry: 0.34, e: FRUIT_EMOJIS[0] },
+      { rx: 0.37, ry: 0.24, e: FRUIT_EMOJIS[1] },
+      { rx: 0.50, ry: 0.20, e: FRUIT_EMOJIS[2] },
+      { rx: 0.63, ry: 0.26, e: FRUIT_EMOJIS[3] },
+      { rx: 0.75, ry: 0.36, e: FRUIT_EMOJIS[4] },
+      { rx: 0.44, ry: 0.42, e: FRUIT_EMOJIS[5] }
     ];
     let treeState = JSON.parse(localStorage.getItem('diary_tree_state') || 'null') || {
       hasFruit: true, totalWaters: 0, hourCount: 0, hourKey: ''
@@ -1480,10 +1502,11 @@
       } else {
         st.textContent = `Buah siap panen! Tap 60x dalam 10 detik = +100 🍓 (gagal = 0)`;
       }
-      const sz = Math.round(18 * fruitGrowScale);
+      const sz = Math.round(24 * fruitGrowScale);
       layer.innerHTML = TREE_FRUIT_SLOTS.map((f, idx) => {
         const sway = Math.sin(Date.now() * 0.003 + idx) * 3;
-        return `<div style="left:calc(${(f.rx * 100).toFixed(1)}% + ${sway.toFixed(1)}px);top:${(f.ry * 100).toFixed(1)}%;width:${sz}px;height:${sz}px;background:${f.c};" class="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-md"></div>`;
+        const rot = Math.sin(Date.now() * 0.004 + idx * 1.3) * 10;
+        return `<div style="left:calc(${(f.rx * 100).toFixed(1)}% + ${sway.toFixed(1)}px);top:${(f.ry * 100).toFixed(1)}%;font-size:${sz}px;transform:translate(-50%,-50%) rotate(${rot.toFixed(1)}deg);" class="absolute leading-none drop-shadow">${f.e}</div>`;
       }).join('');
     }
 
@@ -2043,20 +2066,177 @@
       inp.value = ''; btn.disabled = false; btn.textContent = '🚀 Unggah Banyak Lagu';
       await loadSongs(); if (songsList.length && !audioEl.src) loadSong(0, false);
     }
+    let songSelectMode = false;
+    let selectedSongIndices = new Set();
+    let longPressTimer = null;
+    let longPressTriggered = false;
+
+    function updateSongBulkBar() {
+      const bar = document.getElementById('song-bulk-bar');
+      const cnt = document.getElementById('selected-song-count');
+      if (!bar || !cnt) return;
+      if (!songSelectMode || !songsList.length) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      cnt.textContent = selectedSongIndices.size;
+    }
+
+    function enterSongSelectMode(initialIdx) {
+      if (!songsList.length) return;
+      songSelectMode = true;
+      selectedSongIndices = new Set();
+      if (typeof initialIdx === 'number' && initialIdx >= 0 && initialIdx < songsList.length) {
+        selectedSongIndices.add(initialIdx);
+      }
+      updateSongBulkBar();
+      renderPlaylistModal();
+    }
+
+    function exitSongSelectMode() {
+      songSelectMode = false;
+      selectedSongIndices.clear();
+      updateSongBulkBar();
+      renderPlaylistModal();
+    }
+
+    function toggleSongSelection(idx) {
+      if (selectedSongIndices.has(idx)) selectedSongIndices.delete(idx);
+      else selectedSongIndices.add(idx);
+      if (!selectedSongIndices.size) {
+        updateSongBulkBar();
+      } else {
+        updateSongBulkBar();
+      }
+      renderPlaylistModal();
+    }
+
+    function toggleSelectAllSongs() {
+      if (selectedSongIndices.size === songsList.length) {
+        selectedSongIndices.clear();
+      } else {
+        selectedSongIndices = new Set(songsList.keys());
+      }
+      updateSongBulkBar();
+      renderPlaylistModal();
+    }
+
+    function onSongPressStart(idx) {
+      longPressTriggered = false;
+      clearTimeout(longPressTimer);
+      longPressTimer = setTimeout(() => {
+        longPressTriggered = true;
+        enterSongSelectMode(idx);
+      }, 520);
+    }
+
+    function onSongPressEnd() {
+      clearTimeout(longPressTimer);
+    }
+
+    function onSongRowClick(idx) {
+      if (longPressTriggered) {
+        longPressTriggered = false;
+        return;
+      }
+      if (songSelectMode) {
+        toggleSongSelection(idx);
+      } else {
+        loadSong(idx, true);
+        closePlaylistModal();
+      }
+    }
+
+    async function removeSongsByIndices(indices) {
+      const sorted = Array.from(new Set(indices)).filter(i => i >= 0 && i < songsList.length).sort((a, b) => a - b);
+      if (!sorted.length) return;
+      const storagePaths = sorted.map(i => songsList[i].storagePath).filter(Boolean);
+      const dbIds = sorted.map(i => songsList[i].id).filter(Boolean);
+      if (storagePaths.length) {
+        const { error } = await db.storage.from('diary-media').remove(storagePaths);
+        if (error) {
+          alert('Gagal menghapus file di bucket: ' + error.message);
+          return;
+        }
+      }
+      if (dbIds.length) {
+        try { await db.from('songs').delete().in('id', dbIds); } catch (e) {}
+      }
+      const removedSet = new Set(sorted);
+      const wasPlaying = !audioEl.paused;
+      const currentTarget = songsList[currentSongIdx];
+      songsList = songsList.filter((_, idx) => !removedSet.has(idx));
+      songSelectMode = false;
+      selectedSongIndices.clear();
+      updateSongBulkBar();
+
+      if (!songsList.length) {
+        audioEl.pause();
+        audioEl.removeAttribute('src');
+        currentSongIdx = 0;
+        document.getElementById('song-title').textContent = 'Belum ada lagu';
+        document.getElementById('song-artist').textContent = 'Ketuk untuk buka playlist 📋';
+        updatePlayUI(false);
+        renderPlaylistModal();
+        return;
+      }
+      const nextIdx = currentTarget ? songsList.indexOf(currentTarget) : -1;
+      if (nextIdx >= 0) {
+        currentSongIdx = nextIdx;
+        renderPlaylistModal();
+      } else {
+        loadSong(Math.min(currentSongIdx, songsList.length - 1), wasPlaying);
+      }
+    }
+
+    async function deleteSelectedSongs() {
+      if (!selectedSongIndices.size) return alert('Pilih minimal 1 lagu dulu ya!');
+      const count = selectedSongIndices.size;
+      if (!confirm(`Hapus ${count} lagu terpilih?`)) return;
+      await removeSongsByIndices(Array.from(selectedSongIndices));
+    }
+
+    async function deleteAllSongs() {
+      if (!songsList.length) return;
+      if (!confirm(`Yakin ingin menghapus SEMUA (${songsList.length}) lagu di playlist?`)) return;
+      await removeSongsByIndices(songsList.map((_, i) => i));
+    }
+
     function renderPlaylistModal() {
       const box = document.getElementById('child-song-list');
       document.getElementById('song-count-label').textContent = songsList.length;
-      if (!songsList.length) { box.innerHTML = '<p class="text-xs text-gray-400 text-center py-3">Belum ada lagu.</p>'; return; }
-      box.innerHTML = songsList.map((s, i) => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl ${i === currentSongIdx ? 'bg-purple-100' : 'bg-gray-50'}">
-          <button type="button" onclick="loadSong(${i},true);closePlaylistModal();" class="text-left flex-1 min-w-0 pr-1">
-            <p class="text-xs font-bold text-gray-800 truncate">${i === currentSongIdx ? '▶️ ' : '🎵 '}${escapeHtml(s.title)}</p>
-            <p class="text-[10px] text-gray-500 truncate">${escapeHtml(s.artist || 'Lagu')}</p>
+      if (!songsList.length) {
+        songSelectMode = false;
+        selectedSongIndices.clear();
+        updateSongBulkBar();
+        box.innerHTML = '<p class="text-xs text-gray-400 text-center py-3">Belum ada lagu.</p>';
+        return;
+      }
+      updateSongBulkBar();
+      box.innerHTML = songsList.map((s, i) => {
+        const isChecked = selectedSongIndices.has(i);
+        const rowBg = isChecked ? 'bg-rose-50 border border-rose-200' : (i === currentSongIdx ? 'bg-purple-100' : 'bg-gray-50');
+        return `
+        <div
+          onpointerdown="onSongPressStart(${i})"
+          onpointerup="onSongPressEnd()"
+          onpointerleave="onSongPressEnd()"
+          onpointercancel="onSongPressEnd()"
+          oncontextmenu="event.preventDefault();enterSongSelectMode(${i});"
+          class="flex items-center justify-between gap-2 p-2.5 rounded-2xl select-none ${rowBg}">
+          <button type="button" onclick="onSongRowClick(${i})" class="flex items-center gap-2 text-left flex-1 min-w-0 pr-1">
+            ${songSelectMode ? `<span class="text-sm shrink-0">${isChecked ? '☑️' : '⬜'}</span>` : ''}
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-bold text-gray-800 truncate">${i === currentSongIdx ? '▶️ ' : '🎵 '}${escapeHtml(s.title)}</p>
+              <p class="text-[10px] text-gray-500 truncate">${escapeHtml(s.artist || 'Lagu')}</p>
+            </div>
           </button>
-          <button type="button" onclick="deleteSongAt(${i}, event)" title="Hapus Lagu" class="shrink-0 text-xs px-2 py-1 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 font-bold">
+          ${songSelectMode ? '' : `<button type="button" onclick="deleteSongAt(${i}, event)" title="Hapus Lagu" class="shrink-0 text-xs px-2 py-1 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 font-bold">
             🗑️
-          </button>
-        </div>`).join('');
+          </button>`}
+        </div>`;
+      }).join('');
     }
 
     async function deleteSongAt(idx, ev) {
