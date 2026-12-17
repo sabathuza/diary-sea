@@ -12,25 +12,80 @@
   <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
-    :root { --bg-grad: linear-gradient(135deg, #fff1f2 0%, #fce7f3 50%, #f3e8ff 100%); --accent: #db2777; --accent-soft: #fbcfe8; --btn-grad: linear-gradient(to right, #ec4899, #fb7185); --art-c1: #f472b6; --art-c2: #c084fc; }
-    body.theme-lilac { --bg-grad: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #fce7f3 100%); --accent: #7c3aed; --accent-soft: #ddd6fe; --btn-grad: linear-gradient(to right, #8b5cf6, #c084fc); --art-c1: #8b5cf6; --art-c2: #ec4899; }
-    body.theme-mint { --bg-grad: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #e0f2fe 100%); --accent: #059669; --accent-soft: #a7f3d0; --btn-grad: linear-gradient(to right, #10b981, #34d399); --art-c1: #10b981; --art-c2: #38bdf8; }
-    body.theme-peach { --bg-grad: linear-gradient(135deg, #fff7ed 0%, #ffedd5 50%, #ffe4e6 100%); --accent: #ea580c; --accent-soft: #fed7aa; --btn-grad: linear-gradient(to right, #f97316, #fb7185); --art-c1: #f97316; --art-c2: #fb7185; }
-    body { font-family: 'Quicksand', sans-serif; background: var(--bg-grad); min-height: 100vh; color: #4a3b47; padding-bottom: 135px; transition: background 0.8s ease; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+    :root {
+      --bg-grad: linear-gradient(135deg, #fff1f2 0%, #fce7f3 50%, #f3e8ff 100%);
+      --accent: #db2777;
+      --accent-soft: #fbcfe8;
+      --btn-grad: linear-gradient(to right, #ec4899, #fb7185);
+      --art-c1: #f472b6;
+      --art-c2: #c084fc;
+    }
+    body.theme-lilac {
+      --bg-grad: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #fce7f3 100%);
+      --accent: #7c3aed;
+      --accent-soft: #ddd6fe;
+      --btn-grad: linear-gradient(to right, #8b5cf6, #c084fc);
+      --art-c1: #8b5cf6;
+      --art-c2: #ec4899;
+    }
+    body.theme-mint {
+      --bg-grad: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #e0f2fe 100%);
+      --accent: #059669;
+      --accent-soft: #a7f3d0;
+      --btn-grad: linear-gradient(to right, #10b981, #34d399);
+      --art-c1: #10b981;
+      --art-c2: #38bdf8;
+    }
+    body.theme-peach {
+      --bg-grad: linear-gradient(135deg, #fff7ed 0%, #ffedd5 50%, #ffe4e6 100%);
+      --accent: #ea580c;
+      --accent-soft: #fed7aa;
+      --btn-grad: linear-gradient(to right, #f97316, #fb7185);
+      --art-c1: #f97316;
+      --art-c2: #fb7185;
+    }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: var(--bg-grad);
+      min-height: 100vh;
+      color: #4a3b47;
+      padding-bottom: 135px;
+      transition: background 0.8s ease;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
     body.aiming-food { cursor: crosshair; }
     .font-handwriting { font-family: 'Caveat', cursive; }
     .accent-text { color: var(--accent); }
     .accent-btn { background: var(--btn-grad); }
-    .glass-card { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(10px); border: 1.5px solid var(--accent-soft); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04); }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--accent-soft);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
     .spin-slow { animation: spin 6s linear infinite; }
     .paused-spin { animation-play-state: paused; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
-    @keyframes shakeWild { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(-4px, -2px) rotate(-6deg); } 75% { transform: translate(4px, 2px) rotate(6deg); } }
+    @keyframes shakeWild {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-4px, -2px) rotate(-6deg); }
+      75% { transform: translate(4px, 2px) rotate(6deg); }
+    }
     .wild-shake { animation: shakeWild 0.28s ease-in-out infinite; }
     .mood-btn.active { background-color: var(--accent-soft); border-color: var(--accent); transform: scale(1.06); }
     .tab-btn.active { background: var(--btn-grad); color: white; border-color: transparent; }
-    .aura-particle { position: fixed; pointer-events: none; z-index: 9999; user-select: none; animation: floatAura 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    @keyframes floatAura { 0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(25deg); opacity: 0; } }
+    .aura-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      user-select: none;
+      animation: floatAura 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes floatAura {
+      0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(25deg); opacity: 0; }
+    }
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-thumb { background: var(--accent-soft); border-radius: 10px; }
   </style>
@@ -93,7 +148,7 @@
           <h3 class="text-xs font-bold accent-text">📅 Check-In Harian (<span id="streak-label">0</span>/7 Hari)</h3>
           <p class="text-[10px] text-gray-500">+2 🍓 tiap hari • <b>Bonus +10 🍓</b> di hari ke-7!</p>
         </div>
-        <button id="checkin-btn" onclick="doDailyCheckin()" class="accent-btn text-white text-[11px] font-bold px-3.5 py-2 rounded-2xl shadow">✅ Check-In</button>
+        <button type="button" id="checkin-btn" onclick="doDailyCheckin()" class="accent-btn text-white text-[11px] font-bold px-3.5 py-2 rounded-2xl shadow">✅ Check-In</button>
       </div>
       <div id="streak-dots" class="grid grid-cols-7 gap-1 text-center"></div>
     </section>
@@ -107,7 +162,7 @@
           </div>
           <p id="pet-status" class="text-[10px] text-gray-600 font-medium mt-0.5">Klik 🍓 lalu klik tepat ke badan hewan GIF untuk memberi makan!</p>
         </div>
-        <button onclick="openGameHub()" class="shrink-0 accent-btn text-white font-bold text-[10px] px-2.5 py-2 rounded-2xl shadow text-center leading-tight">
+        <button type="button" onclick="openGameHub()" class="shrink-0 accent-btn text-white font-bold text-[10px] px-2.5 py-2 rounded-2xl shadow text-center leading-tight">
           <div>🎮 11 Game</div>
           <div>&amp; Arkanoid</div>
         </button>
@@ -117,14 +172,14 @@
 
       <div class="bg-pink-50/70 rounded-2xl p-2.5 border border-pink-100 space-y-1.5">
         <div class="flex items-center justify-between text-[10px] font-bold gap-2">
-          <span class="truncate">Target: <span id="selected-pet-title" class="accent-text">Kumo-Mochi</span></span>
+          <span class="truncate">Target: <span id="selected-pet-title" class="accent-text">Hewan 1</span></span>
           <span id="tame-label" class="text-gray-600 shrink-0">0%</span>
         </div>
         <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-pink-100">
           <div id="tame-bar" class="h-full accent-btn transition-all duration-500" style="width: 0%"></div>
         </div>
         <div class="flex items-center gap-2 pt-1">
-          <button id="arm-food-btn" onclick="armFoodMode()" class="flex-1 text-[10px] font-bold bg-amber-100 text-amber-900 py-2 px-2 rounded-xl border border-amber-300 shadow-sm truncate">
+          <button type="button" id="arm-food-btn" onclick="armFoodMode()" class="flex-1 text-[10px] font-bold bg-amber-100 text-amber-900 py-2 px-2 rounded-xl border border-amber-300 shadow-sm truncate">
             🍓 Ambil Makanan (<span id="food-count">3</span>) → Klik Hewan!
           </button>
         </div>
@@ -138,14 +193,14 @@
       </div>
       <div class="flex gap-1.5">
         <input type="text" id="todo-input" placeholder="Tulis pengingat penting..." class="flex-1 rounded-xl border border-pink-200 bg-white/90 px-3 py-1.5 text-xs focus:outline-none" />
-        <button onclick="addTodo()" class="accent-btn text-white text-xs font-bold px-3.5 py-1.5 rounded-xl">+</button>
+        <button type="button" onclick="addTodo()" class="accent-btn text-white text-xs font-bold px-3.5 py-1.5 rounded-xl">+</button>
       </div>
       <div id="todo-list" class="space-y-1 max-h-24 overflow-y-auto"></div>
     </section>
         <section class="glass-card rounded-3xl p-4">
       <div class="flex items-center justify-between mb-1">
         <span id="daily-quote-badge" class="text-[10px] font-bold bg-pink-50 accent-text px-2.5 py-0.5 rounded-full">✨ Kata Hari Ini</span>
-        <button onclick="nextQuote()" class="text-[11px] font-bold accent-text">Ganti Kata 🔄</button>
+        <button type="button" onclick="nextQuote()" class="text-[11px] font-bold accent-text">Ganti Kata 🔄</button>
       </div>
       <p id="daily-quote-text" class="text-xs sm:text-sm font-semibold text-gray-700 italic leading-relaxed whitespace-pre-line mt-1.5"></p>
     </section>
@@ -190,17 +245,17 @@
     <section class="space-y-3">
       <div class="flex items-center justify-between gap-1">
         <div class="flex gap-1 overflow-x-auto pb-1">
-          <button onclick="switchAlbumTab('all', this)" class="tab-btn active text-[10px] font-bold px-2.5 py-1.5 rounded-full glass-card">🌸 Semua</button>
-          <button onclick="switchAlbumTab('text', this)" class="tab-btn text-[10px] font-bold px-2.5 py-1.5 rounded-full glass-card text-gray-600">✍️ Cerita</button>
-          <button onclick="switchAlbumTab('gallery', this)" class="tab-btn text-[10px] font-bold px-2.5 py-1.5 rounded-full glass-card text-gray-600">📸 Galeri</button>
-          <button onclick="switchAlbumTab('voice', this)" class="tab-btn text-[10px] font-bold px-2.5 py-1.5 rounded-full glass-card text-gray-600">🎙️ Suara</button>
+          <button type="button" onclick="switchAlbumTab('all', this)" class="tab-btn active text-[10px] font-bold px-2.5 py-1.5 rounded-full glass-card">🌸 Semua</button>
+          <button type="button" onclick="switchAlbumTab('text', this)" class="tab-btn text-[10px] font-bold px-2.5 py-1.5 rounded-full glass-card text-gray-600">✍️ Cerita</button>
+          <button type="button" onclick="switchAlbumTab('gallery', this)" class="tab-btn text-[10px] font-bold px-2.5 py-1.5 rounded-full glass-card text-gray-600">📸 Galeri</button>
+          <button type="button" onclick="switchAlbumTab('voice', this)" class="tab-btn text-[10px] font-bold px-2.5 py-1.5 rounded-full glass-card text-gray-600">🎙️ Suara</button>
         </div>
-        <button onclick="openRandomMemory()" class="shrink-0 text-[10px] font-bold bg-amber-100 text-amber-700 px-2.5 py-1.5 rounded-full border border-amber-200">🎲 Acak</button>
+        <button type="button" onclick="openRandomMemory()" class="shrink-0 text-[10px] font-bold bg-amber-100 text-amber-700 px-2.5 py-1.5 rounded-full border border-amber-200">🎲 Acak</button>
       </div>
       <div class="flex items-center gap-2">
         <input type="text" id="search-input" onkeyup="renderCurrentView()" placeholder="🔍 Cari kenangan atau #tagar..." class="flex-1 glass-card rounded-2xl px-3.5 py-2 text-xs focus:outline-none" />
         <input type="date" id="date-filter" onchange="renderCurrentView()" class="glass-card rounded-2xl px-2 py-1.5 text-xs text-gray-600 focus:outline-none" />
-        <button onclick="resetFilter()" id="reset-filter-btn" class="hidden glass-card rounded-2xl px-2.5 py-1.5 text-xs font-bold accent-text">✕</button>
+        <button type="button" onclick="resetFilter()" id="reset-filter-btn" class="hidden glass-card rounded-2xl px-2.5 py-1.5 text-xs font-bold accent-text">✕</button>
       </div>
       <div id="diary-list" class="space-y-3"><p class="text-center text-xs text-gray-400 py-6">Memuat album...</p></div>
     </section>
@@ -216,7 +271,7 @@
 
   <div id="music-dock" class="fixed bottom-2.5 left-2.5 right-2.5 max-w-lg mx-auto z-40 transition-transform duration-200">
     <div class="glass-card rounded-full px-3 py-2 shadow-lg flex items-center justify-between gap-1.5">
-      <button onclick="if(isAppLocked())return;openPlaylistModal()" class="flex items-center gap-2 overflow-hidden text-left flex-1 min-w-0">
+      <button type="button" onclick="if(isAppLocked())return;openPlaylistModal()" class="flex items-center gap-2 overflow-hidden text-left flex-1 min-w-0">
         <div id="vinyl-disc" class="w-8 h-8 rounded-full accent-btn flex items-center justify-center text-white text-sm shrink-0 spin-slow paused-spin">🎵</div>
         <div class="overflow-hidden">
           <p id="song-title" class="text-xs font-bold text-gray-800 truncate">Belum ada lagu</p>
@@ -224,11 +279,11 @@
         </div>
       </button>
       <div class="flex items-center gap-1 shrink-0">
-        <button id="shuffle-btn" onclick="if(isAppLocked())return;toggleShuffle()" title="Acak Lagu" class="w-7 h-7 rounded-full bg-white text-gray-400 border border-pink-100 flex items-center justify-center text-[11px]">🔀</button>
-        <button id="loop-btn" onclick="if(isAppLocked())return;cycleLoopMode()" title="Mode Ulang" class="w-7 h-7 rounded-full bg-pink-50 accent-text border border-pink-200 flex items-center justify-center text-[11px] font-bold">🔁</button>
-        <button onclick="if(isAppLocked())return;prevSong()" class="w-7 h-7 rounded-full bg-pink-50 accent-text flex items-center justify-center text-xs">⏮️</button>
-        <button onclick="if(isAppLocked())return;togglePlay()" id="play-pause-btn" class="w-8 h-8 rounded-full accent-btn text-white flex items-center justify-center text-xs shadow">▶️</button>
-        <button onclick="if(isAppLocked())return;nextSong()" class="w-7 h-7 rounded-full bg-pink-50 accent-text flex items-center justify-center text-xs">⏭️</button>
+        <button type="button" id="shuffle-btn" onclick="if(isAppLocked())return;toggleShuffle()" title="Acak Lagu" class="w-7 h-7 rounded-full bg-white text-gray-400 border border-pink-100 flex items-center justify-center text-[11px]">🔀</button>
+        <button type="button" id="loop-btn" onclick="if(isAppLocked())return;cycleLoopMode()" title="Mode Ulang" class="w-7 h-7 rounded-full bg-pink-50 accent-text border border-pink-200 flex items-center justify-center text-[11px] font-bold">🔁</button>
+        <button type="button" onclick="if(isAppLocked())return;prevSong()" class="w-7 h-7 rounded-full bg-pink-50 accent-text flex items-center justify-center text-xs">⏮️</button>
+        <button type="button" onclick="if(isAppLocked())return;togglePlay()" id="play-pause-btn" class="w-8 h-8 rounded-full accent-btn text-white flex items-center justify-center text-xs shadow">▶️</button>
+        <button type="button" onclick="if(isAppLocked())return;nextSong()" class="w-7 h-7 rounded-full bg-pink-50 accent-text flex items-center justify-center text-xs">⏭️</button>
       </div>
     </div>
     <audio id="bg-audio" preload="auto"></audio>
@@ -241,20 +296,20 @@
           <h3 class="font-bold text-sm accent-text">🎮 Arena 11 Game + Arkanoid</h3>
           <p class="text-[10px] text-gray-500">Menang = <b>+1 🍓</b> • Stok: <b id="hub-food-badge">3</b> 🍓</p>
         </div>
-        <button onclick="closeGameHub()" class="text-gray-400 font-bold text-lg px-1">✕</button>
+        <button type="button" onclick="closeGameHub()" class="text-gray-400 font-bold text-lg px-1">✕</button>
       </div>
       <div class="grid grid-cols-2 gap-1.5">
-        <button onclick="startMiniGame(1)" class="text-left p-2 rounded-2xl bg-pink-50 border border-pink-100 text-[10px] font-bold">1. 🃏 Cocok Kartu</button>
-        <button onclick="startMiniGame(2)" class="text-left p-2 rounded-2xl bg-purple-50 border border-purple-100 text-[10px] font-bold">2. 🎵 Simon Warna</button>
-        <button onclick="startMiniGame(3)" class="text-left p-2 rounded-2xl bg-amber-50 border border-amber-100 text-[10px] font-bold">3. 🔢 Angka Kilat</button>
-        <button onclick="startMiniGame(4)" class="text-left p-2 rounded-2xl bg-emerald-50 border border-emerald-100 text-[10px] font-bold">4. 🛍️ Belanja Hewan</button>
-        <button onclick="startMiniGame(5)" class="text-left p-2 rounded-2xl bg-sky-50 border border-sky-100 text-[10px] font-bold">5. 🔍 Apa Berubah?</button>
-        <button onclick="startMiniGame(6)" class="text-left p-2 rounded-2xl bg-rose-50 border border-rose-100 text-[10px] font-bold">6. ⏪ Urutan Balik</button>
-        <button onclick="startMiniGame(7)" class="text-left p-2 rounded-2xl bg-indigo-50 border border-indigo-100 text-[10px] font-bold">7. 📍 Kotak Nyala</button>
-        <button onclick="startMiniGame(8)" class="text-left p-2 rounded-2xl bg-teal-50 border border-teal-100 text-[10px] font-bold">8. 🔤 Kata Rahasia</button>
-        <button onclick="startMiniGame(9)" class="text-left p-2 rounded-2xl bg-orange-50 border border-orange-100 text-[10px] font-bold">9. 🧮 Hitung Ingat</button>
-        <button onclick="startMiniGame(10)" class="text-left p-2 rounded-2xl bg-fuchsia-50 border border-fuchsia-100 text-[10px] font-bold">10. 📖 Kuis Diary</button>
-        <button onclick="startMiniGame(11)" class="col-span-2 text-center p-2 rounded-2xl bg-cyan-50 border border-cyan-200 text-[10px] font-bold text-cyan-800">11. 🏓 Arkanoid / Breakout — Kena 3 Hewan GIF!</button>
+        <button type="button" onclick="startMiniGame(1)" class="text-left p-2 rounded-2xl bg-pink-50 border border-pink-100 text-[10px] font-bold">1. 🃏 Cocok Kartu</button>
+        <button type="button" onclick="startMiniGame(2)" class="text-left p-2 rounded-2xl bg-purple-50 border border-purple-100 text-[10px] font-bold">2. 🎵 Simon Warna</button>
+        <button type="button" onclick="startMiniGame(3)" class="text-left p-2 rounded-2xl bg-amber-50 border border-amber-100 text-[10px] font-bold">3. 🔢 Angka Kilat</button>
+        <button type="button" onclick="startMiniGame(4)" class="text-left p-2 rounded-2xl bg-emerald-50 border border-emerald-100 text-[10px] font-bold">4. 🛍️ Belanja Hewan</button>
+        <button type="button" onclick="startMiniGame(5)" class="text-left p-2 rounded-2xl bg-sky-50 border border-sky-100 text-[10px] font-bold">5. 🔍 Apa Berubah?</button>
+        <button type="button" onclick="startMiniGame(6)" class="text-left p-2 rounded-2xl bg-rose-50 border border-rose-100 text-[10px] font-bold">6. ⏪ Urutan Balik</button>
+        <button type="button" onclick="startMiniGame(7)" class="text-left p-2 rounded-2xl bg-indigo-50 border border-indigo-100 text-[10px] font-bold">7. 📍 Kotak Nyala</button>
+        <button type="button" onclick="startMiniGame(8)" class="text-left p-2 rounded-2xl bg-teal-50 border border-teal-100 text-[10px] font-bold">8. 🔤 Kata Rahasia</button>
+        <button type="button" onclick="startMiniGame(9)" class="text-left p-2 rounded-2xl bg-orange-50 border border-orange-100 text-[10px] font-bold">9. 🧮 Hitung Ingat</button>
+        <button type="button" onclick="startMiniGame(10)" class="text-left p-2 rounded-2xl bg-fuchsia-50 border border-fuchsia-100 text-[10px] font-bold">10. 📖 Kuis Diary</button>
+        <button type="button" onclick="startMiniGame(11)" class="col-span-2 text-center p-2 rounded-2xl bg-cyan-50 border border-cyan-200 text-[10px] font-bold text-cyan-800">11. 🏓 Arkanoid / Breakout — Kena 3 Hewan GIF!</button>
       </div>
       <div id="game-stage" class="bg-pink-50/40 rounded-2xl p-3.5 border border-pink-100 min-h-[210px] flex flex-col items-center justify-center text-center">
         <p class="text-xs font-semibold text-gray-500">Pilih permainan di atas (termasuk Arkanoid 3 Hewan) untuk panen 🍓!</p>
@@ -263,31 +318,31 @@
   </div>
     <div id="playlist-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full max-h-[85vh] overflow-y-auto p-5 shadow-2xl border-2 border-purple-200 space-y-3">
-      <div class="flex items-center justify-between border-b pb-2"><h3 class="font-bold text-purple-600 text-base">🎶 Daftar Lagu (<span id="song-count-label">0</span>)</h3><button onclick="closePlaylistModal()" class="text-gray-400 font-bold text-lg">✕</button></div>
-      <div class="bg-purple-50/70 p-3 rounded-2xl space-y-2"><input type="file" id="child-song-file" accept="audio/*" multiple class="w-full text-xs bg-white p-2 rounded-xl border border-purple-200" /><button id="child-upload-song-btn" onclick="uploadMultipleSongs()" class="bg-purple-500 text-white text-xs font-bold px-4 py-2 rounded-xl w-full">🚀 Unggah Banyak Lagu</button></div>
+      <div class="flex items-center justify-between border-b pb-2"><h3 class="font-bold text-purple-600 text-base">🎶 Daftar Lagu (<span id="song-count-label">0</span>)</h3><button type="button" onclick="closePlaylistModal()" class="text-gray-400 font-bold text-lg">✕</button></div>
+      <div class="bg-purple-50/70 p-3 rounded-2xl space-y-2"><input type="file" id="child-song-file" accept="audio/*" multiple class="w-full text-xs bg-white p-2 rounded-xl border border-purple-200" /><button type="button" id="child-upload-song-btn" onclick="uploadMultipleSongs()" class="bg-purple-500 text-white text-xs font-bold px-4 py-2 rounded-xl w-full">🚀 Unggah Banyak Lagu</button></div>
       <div id="child-song-list" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
     </div>
   </div>
 
   <div id="doodle-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-4 shadow-2xl border-2 border-pink-200 space-y-3">
-      <div class="flex items-center justify-between"><h3 class="font-bold text-sm accent-text">🎨 Gambar (+3 🍓)</h3><button onclick="closeDoodleModal()" class="text-gray-400 font-bold text-lg">✕</button></div>
-      <div class="flex items-center justify-between bg-pink-50 p-2 rounded-2xl"><div class="flex gap-1.5"><button onclick="brushColor='#ec4899'" class="w-6 h-6 rounded-full bg-pink-500"></button><button onclick="brushColor='#8b5cf6'" class="w-6 h-6 rounded-full bg-purple-500"></button><button onclick="brushColor='#10b981'" class="w-6 h-6 rounded-full bg-emerald-500"></button><button onclick="brushColor='#f59e0b'" class="w-6 h-6 rounded-full bg-amber-500"></button><button onclick="brushColor='#374151'" class="w-6 h-6 rounded-full bg-gray-700"></button></div><button onclick="clearDoodleCanvas()" class="text-[11px] font-bold text-rose-500 bg-white px-2.5 py-1 rounded-xl">Hapus</button></div>
+      <div class="flex items-center justify-between"><h3 class="font-bold text-sm accent-text">🎨 Gambar (+3 🍓)</h3><button type="button" onclick="closeDoodleModal()" class="text-gray-400 font-bold text-lg">✕</button></div>
+      <div class="flex items-center justify-between bg-pink-50 p-2 rounded-2xl"><div class="flex gap-1.5"><button type="button" onclick="brushColor='#ec4899'" class="w-6 h-6 rounded-full bg-pink-500"></button><button type="button" onclick="brushColor='#8b5cf6'" class="w-6 h-6 rounded-full bg-purple-500"></button><button type="button" onclick="brushColor='#10b981'" class="w-6 h-6 rounded-full bg-emerald-500"></button><button type="button" onclick="brushColor='#f59e0b'" class="w-6 h-6 rounded-full bg-amber-500"></button><button type="button" onclick="brushColor='#374151'" class="w-6 h-6 rounded-full bg-gray-700"></button></div><button type="button" onclick="clearDoodleCanvas()" class="text-[11px] font-bold text-rose-500 bg-white px-2.5 py-1 rounded-xl">Hapus</button></div>
       <canvas id="doodle-canvas" width="320" height="230" class="w-full h-56 bg-white border-2 border-dashed border-pink-200 rounded-2xl touch-none"></canvas>
-      <button onclick="saveDoodleToDiary()" class="accent-btn text-white text-xs font-bold py-2.5 rounded-2xl w-full">✨ Pakai Gambar Ini</button>
+      <button type="button" onclick="saveDoodleToDiary()" class="accent-btn text-white text-xs font-bold py-2.5 rounded-2xl w-full">✨ Pakai Gambar Ini</button>
     </div>
   </div>
 
-  <div id="random-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4"><div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border-2 border-amber-200 space-y-3"><div class="flex items-center justify-between border-b pb-2"><h3 class="font-bold text-sm text-amber-600">⏳ Mesin Waktu Kenangan</h3><button onclick="closeRandomModal()" class="text-gray-400 font-bold text-lg">✕</button></div><div id="random-memory-body"></div><button onclick="openRandomMemory()" class="w-full bg-amber-100 text-amber-700 font-bold text-xs py-2.5 rounded-2xl">🎲 Putar Lagi</button></div></div>
+  <div id="random-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4"><div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border-2 border-amber-200 space-y-3"><div class="flex items-center justify-between border-b pb-2"><h3 class="font-bold text-sm text-amber-600">⏳ Mesin Waktu Kenangan</h3><button type="button" onclick="closeRandomModal()" class="text-gray-400 font-bold text-lg">✕</button></div><div id="random-memory-body"></div><button type="button" onclick="openRandomMemory()" class="w-full bg-amber-100 text-amber-700 font-bold text-xs py-2.5 rounded-2xl">🎲 Putar Lagi</button></div></div>
   <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"><img id="lightbox-img" class="max-w-full max-h-[85vh] rounded-2xl" /></div>
 
   <div id="guardian-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border-2 border-pink-200">
-      <div class="flex items-center justify-between border-b pb-2 mb-3"><h3 class="font-bold text-pink-600 text-base">🛡️ Ruang Pengawas</h3><button onclick="closeGuardianModal()" class="text-gray-400 font-bold text-lg">✕</button></div>
-      <div id="pin-gate" class="space-y-3 py-3 text-center"><input type="password" id="pin-input" maxlength="6" placeholder="PIN Master (1234)" class="w-40 mx-auto text-center text-lg rounded-2xl border border-pink-300 py-2" /><div><button onclick="verifyGuardianPin()" class="bg-pink-500 text-white text-xs font-bold px-6 py-2 rounded-2xl">Masuk</button></div></div>
+      <div class="flex items-center justify-between border-b pb-2 mb-3"><h3 class="font-bold text-pink-600 text-base">🛡️ Ruang Pengawas</h3><button type="button" onclick="closeGuardianModal()" class="text-gray-400 font-bold text-lg">✕</button></div>
+      <div id="pin-gate" class="space-y-3 py-3 text-center"><input type="password" id="pin-input" maxlength="6" placeholder="PIN Master (1234)" class="w-40 mx-auto text-center text-lg rounded-2xl border border-pink-300 py-2" /><div><button type="button" onclick="verifyGuardianPin()" class="bg-pink-500 text-white text-xs font-bold px-6 py-2 rounded-2xl">Masuk</button></div></div>
       <div id="guardian-panel" class="hidden space-y-3">
-        <div class="bg-gray-50 p-3 rounded-2xl space-y-2"><label class="text-xs font-bold text-gray-700 block">🔑 Ganti PIN Master Pengawas</label><div class="flex gap-2"><input type="text" id="new-pin-input" placeholder="PIN Master Baru" class="flex-1 rounded-xl border px-3 py-1.5 text-xs" /><button onclick="changeGuardianPin()" class="bg-gray-700 text-white text-xs font-bold px-4 py-1.5 rounded-xl">Ubah</button></div></div>
-        <button onclick="resetSeaPinByGuardian()" class="w-full bg-amber-100 text-amber-700 text-xs font-bold py-2 rounded-xl">🔄 Reset PIN Sea ke 0000</button>
+        <div class="bg-gray-50 p-3 rounded-2xl space-y-2"><label class="text-xs font-bold text-gray-700 block">🔑 Ganti PIN Master Pengawas</label><div class="flex gap-2"><input type="text" id="new-pin-input" placeholder="PIN Master Baru" class="flex-1 rounded-xl border px-3 py-1.5 text-xs" /><button type="button" onclick="changeGuardianPin()" class="bg-gray-700 text-white text-xs font-bold px-4 py-1.5 rounded-xl">Ubah</button></div></div>
+        <button type="button" onclick="resetSeaPinByGuardian()" class="w-full bg-amber-100 text-amber-700 text-xs font-bold py-2 rounded-xl">🔄 Reset PIN Sea ke 0000</button>
       </div>
     </div>
   </div>
@@ -299,9 +354,9 @@
 
     const PET_GIFS = {
       dolphin: 'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/file_000000002a2082079a255edf3dfe624c.gif',
-      pet1:    'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/1797397297254_rh1pd.gif',
-      pet2:    'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/file_0000000072788211806575171280ee1a.gif',
-      pet3:    'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/monster_tumbuhan_female_transparan_bersih.gif'
+      pet1: 'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/1797397297254_rh1pd.gif',
+      pet2: 'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/file_0000000072788211806575171280ee1a.gif',
+      pet3: 'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/monster_tumbuhan_female_transparan_bersih.gif'
     };
         let seaPin = localStorage.getItem('diary_sea_pin') || '0000';
     let guardianPin = '1234';
@@ -362,6 +417,134 @@
       closeChangePinModal();
       alert('Kunci 4 digit baru tersimpan! 💖');
     }
+        function getTodayKey() { return new Date().toISOString().split('T')[0]; }
+    function getYesterdayKey() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return d.toISOString().split('T')[0];
+    }
+
+    function renderCheckinUI() {
+      const lastDate = localStorage.getItem('diary_checkin_date') || '';
+      let streak = parseInt(localStorage.getItem('diary_checkin_streak') || '0', 10);
+      if (lastDate && lastDate !== getTodayKey() && lastDate !== getYesterdayKey()) {
+        streak = 0;
+        localStorage.setItem('diary_checkin_streak', '0');
+      }
+      document.getElementById('streak-label').textContent = streak;
+      const btn = document.getElementById('checkin-btn');
+      btn.textContent = lastDate === getTodayKey() ? '✅ Sudah Check-In' : '✅ Check-In';
+      btn.classList.toggle('opacity-60', lastDate === getTodayKey());
+      document.getElementById('streak-dots').innerHTML = [1,2,3,4,5,6,7].map(day =>
+        `<div class="py-1.5 rounded-xl border text-[10px] font-bold ${day <= streak ? 'accent-btn text-white border-transparent' : 'bg-white/80 text-gray-500 border-pink-100'}">${day <= streak ? '🍓' : (day === 7 ? '🎁' : 'H'+day)}</div>`
+      ).join('');
+    }
+
+    function doDailyCheckin() {
+      const today = getTodayKey(), yesterday = getYesterdayKey();
+      const lastDate = localStorage.getItem('diary_checkin_date') || '';
+      if (lastDate === today) { alert('Hari ini sudah Check-In! Besok lanjut lagi ya 💖'); return; }
+      let streak = parseInt(localStorage.getItem('diary_checkin_streak') || '0', 10);
+      streak = (lastDate === yesterday) ? streak + 1 : 1;
+      if (streak >= 7) {
+        addPetFood(12, 'Check-In + BONUS 7 Hari 🎉');
+        if (window.confetti) confetti({ particleCount: 80, spread: 80, origin: { y: 0.6 } });
+        alert('BONUS 7 Hari Berturut-turut! Dapat +12 🍓 🎉');
+        streak = 0;
+      } else {
+        addPetFood(2, `Check-In Hari ke-${streak}`);
+        if (window.confetti) confetti({ particleCount: 35, spread: 50, origin: { y: 0.6 } });
+      }
+      localStorage.setItem('diary_checkin_date', today);
+      localStorage.setItem('diary_checkin_streak', String(streak));
+      renderCheckinUI();
+    }
+
+    let sfxEnabled = localStorage.getItem('diary_sfx') !== 'off', audioCtx = null;
+    const auraSymbols = ['✨', '💖', '🌸', '🫧', '⭐', '🦋'];
+    function updateSfxIcon() { document.getElementById('sfx-toggle-btn').textContent = sfxEnabled ? '🔊' : '🔇'; }
+    function toggleSfx() { sfxEnabled = !sfxEnabled; localStorage.setItem('diary_sfx', sfxEnabled ? 'on' : 'off'); updateSfxIcon(); }
+    function playTouchChime(customFreq) {
+      if (!sfxEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(customFreq || notes[Math.floor(Math.random() * notes.length)], audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+        osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.35);
+      } catch (e) {}
+    }
+        document.addEventListener('pointerdown', (e) => {
+      playTouchChime();
+      for (let i = 0; i < 4; i++) {
+        const p = document.createElement('span');
+        p.className = 'aura-particle';
+        p.textContent = auraSymbols[Math.floor(Math.random() * auraSymbols.length)];
+        p.style.left = e.clientX + 'px';
+        p.style.top = e.clientY + 'px';
+        p.style.fontSize = (12 + Math.random() * 10) + 'px';
+        const angle = (Math.PI * 2 * i) / 4 + Math.random();
+        const dist = 28 + Math.random() * 32;
+        p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        p.style.setProperty('--dy', (Math.sin(angle) * dist - 20) + 'px');
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 950);
+      }
+    });
+
+    const themeList = ['', 'theme-lilac', 'theme-mint', 'theme-peach'];
+    let autoThemeTimer = null;
+    function setTheme(t, keepAuto = false) {
+      document.body.className = t;
+      localStorage.setItem('diary_theme', t);
+      updateLockscreenArtwork();
+      if (!keepAuto && autoThemeTimer) {
+        clearInterval(autoThemeTimer);
+        autoThemeTimer = null;
+        localStorage.setItem('diary_auto_theme', 'off');
+        document.getElementById('auto-theme-btn').classList.remove('animate-spin');
+      }
+    }
+    function toggleAutoTheme() {
+      if (autoThemeTimer) {
+        clearInterval(autoThemeTimer);
+        autoThemeTimer = null;
+        localStorage.setItem('diary_auto_theme', 'off');
+        document.getElementById('auto-theme-btn').classList.remove('animate-spin');
+      } else {
+        localStorage.setItem('diary_auto_theme', 'on');
+        document.getElementById('auto-theme-btn').classList.add('animate-spin');
+        let idx = themeList.indexOf(document.body.className);
+        autoThemeTimer = setInterval(() => { idx = (idx + 1) % themeList.length; setTheme(themeList[idx], true); }, 7000);
+      }
+    }
+
+    const oceanCanvas = document.getElementById('ocean-bg-canvas'), oCtx = oceanCanvas.getContext('2d');
+    const dolphinLayer = document.getElementById('dolphin-gif-layer');
+    let splashes = [];
+    const dolphinPack = [
+      { x: 40, baseY: 0.72, vx: 2.3, dir: 1, jumpT: 0, jumping: false, nextJump: 70, size: 54 },
+      { x: 200, baseY: 0.80, vx: -2.0, dir: -1, jumpT: 0, jumping: false, nextJump: 140, size: 48 },
+      { x: 120, baseY: 0.66, vx: 2.5, dir: 1, jumpT: 0, jumping: false, nextJump: 210, size: 44 }
+    ];
+    function resizeOcean() { oceanCanvas.width = window.innerWidth; oceanCanvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeOcean);
+    resizeOcean();
+    function initDolphinGifs() {
+      dolphinLayer.innerHTML = dolphinPack.map((d, i) =>
+        `<img id="dgif-${i}" src="${PET_GIFS.dolphin}" alt="" onerror="this.style.display='none'" style="width:${d.size}px;height:${d.size}px;left:${d.x}px;top:${oceanCanvas.height*d.baseY}px;" class="absolute object-contain pointer-events-none opacity-85" />`
+      ).join('');
+    }
+    function spawnSplash(x, y, count = 16) {
+      for (let i = 0; i < count; i++) {
+        const ang = -Math.PI * Math.random(), spd = 2.0 + Math.random() * 4.5;
+        splashes.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.8, r: 2.5 + Math.random() * 3.8, life: 34 });
+      }
+    }
         setInterval(() => {
       if (!document.getElementById('dgif-0')) initDolphinGifs();
       oCtx.clearRect(0, 0, oceanCanvas.width, oceanCanvas.height);
@@ -371,7 +554,11 @@
         if (d.x > oceanCanvas.width + 50) { d.x = -50; d.dir = 1; d.vx = Math.abs(d.vx); }
         if (d.x < -50) { d.x = oceanCanvas.width + 50; d.dir = -1; d.vx = -Math.abs(d.vx); }
         let py = waterY + (d.baseY - 0.75) * 110, pitch = 0;
-        if (!d.jumping && --d.nextJump <= 0) { d.jumping = true; d.jumpT = 0; d.nextJump = 110 + Math.floor(Math.random() * 130); spawnSplash(d.x + d.size * 0.5, waterY, 14); }
+        if (!d.jumping && --d.nextJump <= 0) {
+          d.jumping = true; d.jumpT = 0;
+          d.nextJump = 110 + Math.floor(Math.random() * 130);
+          spawnSplash(d.x + d.size * 0.5, waterY, 14);
+        }
         if (d.jumping) {
           d.jumpT += 0.042;
           py = waterY - Math.sin(d.jumpT * Math.PI) * 135;
@@ -379,10 +566,15 @@
           if (d.jumpT >= 1) { d.jumping = false; d.jumpT = 0; spawnSplash(d.x + d.size * 0.5, waterY, 18); }
         }
         const el = document.getElementById('dgif-' + i);
-        if (el) { el.style.left = d.x + 'px'; el.style.top = py + 'px'; el.style.transform = `scaleX(${d.dir}) rotate(${pitch * d.dir}deg)`; }
+        if (el) {
+          el.style.left = d.x + 'px';
+          el.style.top = py + 'px';
+          el.style.transform = `scaleX(${d.dir}) rotate(${pitch * d.dir}deg)`;
+        }
       });
       for (let i = splashes.length - 1; i >= 0; i--) {
-        const s = splashes[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.2; s.life--;
+        const s = splashes[i];
+        s.x += s.vx; s.y += s.vy; s.vy += 0.2; s.life--;
         oCtx.fillStyle = `rgba(125, 211, 252, ${Math.max(0, s.life / 34)})`;
         oCtx.beginPath(); oCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); oCtx.fill();
         oCtx.fillStyle = `rgba(255, 255, 255, ${Math.max(0, s.life / 34)})`;
@@ -405,12 +597,20 @@
 
     function isCalmState() { return isTypingDiary || isSadMood; }
     function isPetCalm(p) { return (petFedMap[p.id] || 0) >= p.need || isCalmState(); }
-    function updateFoodUI() { document.getElementById('food-count').textContent = petFood; const hb = document.getElementById('hub-food-badge'); if (hb) hb.textContent = petFood; localStorage.setItem('diary_pet_food', petFood); }
-    function addPetFood(amount, reason) { petFood += amount; updateFoodUI(); document.getElementById('pet-status').textContent = `+${amount} 🍓 dari ${reason}!`; }
-
+    function updateFoodUI() {
+      document.getElementById('food-count').textContent = petFood;
+      const hb = document.getElementById('hub-food-badge');
+      if (hb) hb.textContent = petFood;
+      localStorage.setItem('diary_pet_food', petFood);
+    }
+    function addPetFood(amount, reason) {
+      petFood += amount;
+      updateFoodUI();
+      document.getElementById('pet-status').textContent = `+${amount} 🍓 dari ${reason}!`;
+    }
     function renderPetVisual(p, calm) {
       return `<img src="${p.gif}" alt="" onerror="this.style.display='none'" class="w-14 h-14 object-contain drop-shadow ${calm ? 'opacity-90' : ''}" />`;
-        }
+    }
         function buildRoamingArena() {
       const arena = document.getElementById('roaming-arena');
       arena.innerHTML = wildPets.map((p, i) => `
@@ -424,11 +624,12 @@
         </div>`).join('');
       renderPetPanel();
     }
+
     function renderPetPanel() {
       const p = wildPets[selectedPetIdx], fed = petFedMap[p.id] || 0, calm = isPetCalm(p);
       const pct = calm ? 100 : Math.min(100, Math.round((fed / p.need) * 100));
       document.getElementById('pet-roster-pills').innerHTML = wildPets.map((item, idx) =>
-        `<button onclick="selectedPetIdx=${idx};renderPetPanel();"
+        `<button type="button" onclick="selectedPetIdx=${idx};renderPetPanel();"
           class="py-1.5 px-1.5 rounded-xl text-[10px] font-bold border truncate ${idx === selectedPetIdx ? 'accent-btn text-white border-transparent' : 'bg-white/85 text-gray-600 border-pink-100'}">${item.short} (${isPetCalm(item) ? '💖' : (petFedMap[item.id]||0)+'/'+item.need})</button>`
       ).join('');
       document.getElementById('selected-pet-title').textContent = p.name;
@@ -440,6 +641,7 @@
       armBtn.classList.toggle('ring-amber-500', aimingFood);
       updateFoodUI();
     }
+
     function armFoodMode() {
       if (isAppLocked()) return;
       if (petFood <= 0) {
@@ -453,6 +655,7 @@
         : 'Bidik makanan dibatalkan.';
       renderPetPanel();
     }
+
     function showPetBubble(i, msg) {
       const b = document.getElementById('wpet-bub-' + i);
       if (!b) return;
@@ -460,6 +663,7 @@
       b.classList.remove('hidden');
       setTimeout(() => b.classList.add('hidden'), 2200);
     }
+
     function hitWildPet(i, ev) {
       ev.stopPropagation();
       if (isAppLocked()) return;
@@ -517,6 +721,7 @@
         if (!audioEl.paused && songsList.length > 1) nextSong();
       }
     }
+
     setInterval(() => {
       if (isAppLocked()) return;
       const calmAll = isCalmState();
@@ -567,11 +772,11 @@
       if (num === 1) {
         const items = ['🍓','🌸','⭐','💖','🍓','🌸','⭐','💖'].sort(() => Math.random() - 0.5);
         gState = { items, open: [], matched: 0 };
-        stage.innerHTML = `<p class="text-[11px] font-bold mb-2">Temukan 4 Pasang Kartu!</p><div class="grid grid-cols-4 gap-2">${items.map((_, i) => `<button id="mc-${i}" onclick="flipMc(${i})" class="w-12 h-12 rounded-xl bg-white border border-pink-200 text-xl font-bold">❓</button>`).join('')}</div>`;
+        stage.innerHTML = `<p class="text-[11px] font-bold mb-2">Temukan 4 Pasang Kartu!</p><div class="grid grid-cols-4 gap-2">${items.map((_, i) => `<button type="button" id="mc-${i}" onclick="flipMc(${i})" class="w-12 h-12 rounded-xl bg-white border border-pink-200 text-xl font-bold">❓</button>`).join('')}</div>`;
       } else if (num === 2) {
         const cols = ['bg-pink-400','bg-purple-400','bg-emerald-400','bg-amber-400'], seq = [0,1,2,3].map(() => Math.floor(Math.random()*4));
         gState = { seq, step: 0, locked: true };
-        stage.innerHTML = `<p id="sim-msg" class="text-xs font-bold mb-2">Perhatikan urutan lampu...</p><div class="grid grid-cols-2 gap-2.5">${cols.map((c, i) => `<button id="sim-${i}" onclick="pressSim(${i})" class="w-16 h-16 rounded-2xl ${c} opacity-40 transition"></button>`).join('')}</div>`;
+        stage.innerHTML = `<p id="sim-msg" class="text-xs font-bold mb-2">Perhatikan urutan lampu...</p><div class="grid grid-cols-2 gap-2.5">${cols.map((c, i) => `<button type="button" id="sim-${i}" onclick="pressSim(${i})" class="w-16 h-16 rounded-2xl ${c} opacity-40 transition"></button>`).join('')}</div>`;
         seq.forEach((cIdx, t) => setTimeout(() => {
           const b = document.getElementById('sim-'+cIdx);
           if(!b) return;
@@ -589,53 +794,53 @@
         stage.innerHTML = `<p class="text-xs font-bold mb-1">Ingat 5 angka ini (3 detik):</p><div id="fn-disp" class="text-3xl font-bold tracking-widest accent-text my-3">${code}</div>`;
         setTimeout(() => {
           if (!document.getElementById('fn-disp')) return;
-          stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketik 5 angka tadi:</p><input id="fn-inp" type="number" class="w-36 text-center text-lg rounded-xl border py-1 mb-2" /><button onclick="if(document.getElementById('fn-inp').value==='${code}')winGameRound('Angka Kilat');else alert('Coba lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`;
+          stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketik 5 angka tadi:</p><input id="fn-inp" type="number" class="w-36 text-center text-lg rounded-xl border py-1 mb-2" /><button type="button" onclick="if(document.getElementById('fn-inp').value==='${code}')winGameRound('Angka Kilat');else alert('Coba lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`;
         }, 3000);
       } else if (num === 4) {
         const pool = ['🍓','🍰','🥛','🍎','🍪','🥕','🍌','🧁'], want = [...pool].sort(() => Math.random()-0.5).slice(0,3);
         gState = { want, picked: [] };
         stage.innerHTML = `<p class="text-xs font-bold mb-2">Pesanan hewan (3.5 detik):</p><div class="text-3xl space-x-3 my-2">${want.join(' ')}</div>`;
         setTimeout(() => {
-          stage.innerHTML = `<p class="text-xs font-bold mb-2">Pilih 3 pesanan tadi:</p><div class="grid grid-cols-4 gap-2">${pool.map(ic => `<button onclick="pickShop(this,'${ic}')" class="p-2 bg-white rounded-xl border text-2xl">${ic}</button>`).join('')}</div>`;
+          stage.innerHTML = `<p class="text-xs font-bold mb-2">Pilih 3 pesanan tadi:</p><div class="grid grid-cols-4 gap-2">${pool.map(ic => `<button type="button" onclick="pickShop(this,'${ic}')" class="p-2 bg-white rounded-xl border text-2xl">${ic}</button>`).join('')}</div>`;
         }, 3500);
       } else if (num === 5) {
         const base = ['🌸','🦋','⭐','🎀','🍓','💖'], chIdx = Math.floor(Math.random()*6), changed = [...base];
         changed[chIdx] = '🌟';
         stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat posisi 6 gambar ini:</p><div class="grid grid-cols-3 gap-2 text-2xl">${base.map(x => `<div class="bg-white p-2 rounded-xl border">${x}</div>`).join('')}</div>`;
         setTimeout(() => {
-          stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk yang baru berubah!</p><div class="grid grid-cols-3 gap-2 text-2xl">${changed.map((x, i) => `<button onclick="if(${i}===${chIdx})winGameRound('Tebak Perubahan');else alert('Bukan itu!');" class="bg-white p-2 rounded-xl border">${x}</button>`).join('')}</div>`;
+          stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk yang baru berubah!</p><div class="grid grid-cols-3 gap-2 text-2xl">${changed.map((x, i) => `<button type="button" onclick="if(${i}===${chIdx})winGameRound('Tebak Perubahan');else alert('Bukan itu!');" class="bg-white p-2 rounded-xl border">${x}</button>`).join('')}</div>`;
         }, 3500);
       } else if (num === 6) {
         const seq = ['🌸','🦋','⭐','🍓'].sort(() => Math.random()-0.5);
         gState = { rev: [...seq].reverse(), idx: 0 };
         stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat urutan ini:</p><div class="text-2xl space-x-2 my-2">${seq.join(' ➔ ')}</div>`;
         setTimeout(() => {
-          stage.innerHTML = `<p class="text-xs font-bold mb-2">Tekan dari BELAKANG ke DEPAN:</p><div class="flex gap-2">${['🌸','🦋','⭐','🍓'].map(ic => `<button onclick="pressRev(this,'${ic}')" class="p-3 bg-white rounded-xl border text-2xl">${ic}</button>`).join('')}</div>`;
+          stage.innerHTML = `<p class="text-xs font-bold mb-2">Tekan dari BELAKANG ke DEPAN:</p><div class="flex gap-2">${['🌸','🦋','⭐','🍓'].map(ic => `<button type="button" onclick="pressRev(this,'${ic}')" class="p-3 bg-white rounded-xl border text-2xl">${ic}</button>`).join('')}</div>`;
         }, 3000);
       } else if (num === 7) {
         const lit = [0,1,2,3,4,5,6,7,8].sort(() => Math.random()-0.5).slice(0,3);
         gState = { lit, found: [] };
         stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat 3 kotak pink:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<div class="w-11 h-11 rounded-xl border ${lit.includes(i)?'bg-pink-400':'bg-white'}"></div>`).join('')}</div>`;
         setTimeout(() => {
-          stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk 3 kotak tadi:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<button onclick="tapGrid(this,${i})" class="w-11 h-11 rounded-xl border bg-white"></button>`).join('')}</div>`;
+          stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk 3 kotak tadi:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<button type="button" onclick="tapGrid(this,${i})" class="w-11 h-11 rounded-xl border bg-white"></button>`).join('')}</div>`;
         }, 2800);
       } else if (num === 8) {
         const words = ['BAHAGIA','PELANGI','BINTANG','TERSENYUM','SEMANGAT'], w = words[Math.floor(Math.random()*words.length)];
         stage.innerHTML = `<p class="text-xs font-bold mb-1">Ingat kata ini:</p><div class="text-2xl font-bold accent-text my-3">${w}</div>`;
         setTimeout(() => {
-          stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketik kata tadi:</p><input id="wr-inp" class="w-40 text-center uppercase text-sm font-bold rounded-xl border py-1.5 mb-2" /><button onclick="if(document.getElementById('wr-inp').value.trim().toUpperCase()==='${w}')winGameRound('Kata Rahasia');else alert('Coba lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`;
+          stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketik kata tadi:</p><input id="wr-inp" class="w-40 text-center uppercase text-sm font-bold rounded-xl border py-1.5 mb-2" /><button type="button" onclick="if(document.getElementById('wr-inp').value.trim().toUpperCase()==='${w}')winGameRound('Kata Rahasia');else alert('Coba lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`;
         }, 2500);
       } else if (num === 9) {
         const a = Math.floor(3 + Math.random()*9), b = Math.floor(2 + Math.random()*8);
         stage.innerHTML = `<p class="text-xs font-bold">Angka pertama:</p><div class="text-4xl font-bold accent-text my-3">${a}</div>`;
         setTimeout(() => {
-          stage.innerHTML = `<p class="text-xs font-bold mb-2">Ditambah <b>${b}</b> jadi berapa?</p><input id="mt-inp" type="number" class="w-28 text-center text-lg rounded-xl border py-1 mb-2" /><button onclick="if(parseInt(document.getElementById('mt-inp').value)===${a+b})winGameRound('Hitung Ingat');else alert('Belum tepat!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Jawab</button>`;
+          stage.innerHTML = `<p class="text-xs font-bold mb-2">Ditambah <b>${b}</b> jadi berapa?</p><input id="mt-inp" type="number" class="w-28 text-center text-lg rounded-xl border py-1 mb-2" /><button type="button" onclick="if(parseInt(document.getElementById('mt-inp').value)===${a+b})winGameRound('Hitung Ingat');else alert('Belum tepat!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Jawab</button>`;
         }, 2200);
       } else if (num === 10) {
         if (!allDiaries.length) { stage.innerHTML = `<p class="text-xs text-gray-500">Tulis 1 diary dulu supaya kuis kenangan muncul! 💖</p>`; return; }
         const pick = allDiaries[Math.floor(Math.random()*allDiaries.length)], dStr = new Date(pick.created_at).toLocaleDateString('id-ID', { day:'numeric', month:'short' });
         const moods = ['Senang 😊','Semangat ✨','Biasa Aja 😌','Lelah 😴','Sedih 🥺'];
-        stage.innerHTML = `<p class="text-xs font-bold mb-1">Pada <b>${dStr}</b> ("${escapeHtml((pick.content||'Kenangan foto').slice(0,26))}..."), perasaanmu saat itu?</p><div class="grid grid-cols-2 gap-1.5 mt-2 w-full">${moods.map(m => `<button onclick="if('${m}'==='${pick.mood}')winGameRound('Kuis Diary');else alert('Ingat lagi yuk!');" class="p-2 bg-white rounded-xl border text-[11px] font-bold">${m}</button>`).join('')}</div>`;
+        stage.innerHTML = `<p class="text-xs font-bold mb-1">Pada <b>${dStr}</b> ("${escapeHtml((pick.content||'Kenangan foto').slice(0,26))}..."), perasaanmu saat itu?</p><div class="grid grid-cols-2 gap-1.5 mt-2 w-full">${moods.map(m => `<button type="button" onclick="if('${m}'==='${pick.mood}')winGameRound('Kuis Diary');else alert('Ingat lagi yuk!');" class="p-2 bg-white rounded-xl border text-[11px] font-bold">${m}</button>`).join('')}</div>`;
       } else if (num === 11) {
         stage.innerHTML = `<p id="ark-info" class="text-[11px] font-bold mb-1 text-cyan-800">Geser papan • Kenaikan 3 Hewan GIF: <span id="ark-hit-cnt">0</span>/3</p><canvas id="ark-canvas" width="290" height="175" class="rounded-xl bg-sky-50 border border-cyan-200 touch-none"></canvas>`;
         const ac = document.getElementById('ark-canvas'), actx = ac.getContext('2d');
@@ -674,7 +879,7 @@
           if (hits >= 3) winGameRound('Arkanoid 3 Hewan GIF');
         }, 25);
       }
-    }
+      }
         function flipMc(i) {
       if (gState.open.length >= 2 || gState.open.includes(i)) return;
       const b = document.getElementById('mc-' + i);
@@ -753,7 +958,8 @@
     }
     function toggleTodo(idx) { todos[idx].done = !todos[idx].done; localStorage.setItem('diary_todos', JSON.stringify(todos)); renderTodos(); }
     function removeTodo(idx) { todos.splice(idx, 1); localStorage.setItem('diary_todos', JSON.stringify(todos)); renderTodos(); }
-        const canvas = document.getElementById('doodle-canvas'), ctx = canvas.getContext('2d');
+
+    const canvas = document.getElementById('doodle-canvas'), ctx = canvas.getContext('2d');
     let drawing = false, brushColor = '#ec4899', isDoodleMedia = false;
     function openDoodleModal() { document.getElementById('doodle-modal').classList.remove('hidden'); clearDoodleCanvas(); }
     function closeDoodleModal() { document.getElementById('doodle-modal').classList.add('hidden'); }
@@ -763,8 +969,7 @@
     canvas.addEventListener('pointermove', (e) => { if (!drawing) return; const p = getCanvasPos(e); ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.strokeStyle = brushColor; ctx.lineTo(p.x, p.y); ctx.stroke(); });
     window.addEventListener('pointerup', () => { drawing = false; });
     function saveDoodleToDiary() { canvas.toBlob((blob) => { selectedFile = new File([blob], `gambar_${Date.now()}.png`, { type: 'image/png' }); selectedMediaKind = 'image'; isDoodleMedia = true; showPreview(URL.createObjectURL(blob), 'image'); closeDoodleModal(); }, 'image/png'); }
-
-    const dailyQuotes = [
+        const dailyQuotes = [
       { type: "🌟 Motivasi Lembut", text: "Tidak apa-apa kalau hari ini berjalan pelan, langkah kecil pun tetap membawamu maju." },
       { type: "🌸 Puisi Pendek", text: "Langit sore berwarna jingga,\nMenyimpan cerita di balik awan.\nApapun yang kamu rasa hari ini,\nSemuanya berharga untuk dikenang." },
       { type: "😜 Pantun Jenaka", text: "Beli duku di pasar baru,\nPulangnya mampir beli sekoteng.\nJangan cemberut melulu,\nNanti manisnya luntur lho, neng!" },
@@ -833,89 +1038,9 @@
     let tapCount = 0, tapTimer = null;
     document.getElementById('secret-title').addEventListener('click', () => { tapCount++; clearTimeout(tapTimer); tapTimer = setTimeout(() => tapCount = 0, 1500); if (tapCount >= 10) { tapCount = 0; document.getElementById('guardian-modal').classList.remove('hidden'); document.getElementById('pin-gate').classList.remove('hidden'); document.getElementById('guardian-panel').classList.add('hidden'); } });
     function closeGuardianModal() { document.getElementById('guardian-modal').classList.add('hidden'); }
-        function verifyGuardianPin() {
-      const pinVal = document.getElementById('pin-input').value;
-      if (pinVal === guardianPin) {
-        document.getElementById('pin-gate').classList.add('hidden');
-        document.getElementById('guardian-panel').classList.remove('hidden');
-      } else {
-        alert('PIN salah!');
-      }
-    }
-
-    async function changeGuardianPin() {
-      const np = document.getElementById('new-pin-input').value.trim();
-      if (np.length < 4) return;
-      await db.from('app_settings').upsert({ id: 1, guardian_pin: np });
-      guardianPin = np;
-      alert('PIN diubah!');
-    }
-
-    function resetSeaPinByGuardian() {
-      seaPin = '0000';
-      localStorage.setItem('diary_sea_pin', '0000');
-      alert('PIN Sea berhasil direset ke 0000!');
-    }
-  </script>
-  <script>
-    (function() {
-      const gifs = {
-        dolphin: 'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/file_000000002a2082079a255edf3dfe624c.gif',
-        pet1: 'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/1797397297254_rh1pd.gif',
-        pet2: 'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/file_0000000072788211806575171280ee1a.gif',
-        pet3: 'https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/monster_tumbuhan_female_transparan_bersih.gif'
-      };
-      if (typeof window.checkUnlockPin !== 'function') {
-        window.checkUnlockPin = function() {
-          const inp = document.getElementById('lock-pin-input');
-          const scr = document.getElementById('lock-screen');
-          const saved = localStorage.getItem('diary_sea_pin') || '0000';
-          const v = inp ? inp.value.trim() : '';
-          if (v === saved || v === '1234' || v === '0000') {
-            if (scr) scr.classList.add('hidden');
-            if (inp) inp.value = '';
-          } else {
-            alert('PIN salah! Coba 0000 atau 1234');
-            if (inp) inp.value = '';
-          }
-        };
-      }
-      const arena = document.getElementById('roaming-arena');
-      const dLayer = document.getElementById('dolphin-gif-layer');
-      if (arena && !arena.children.length) {
-        const list = [
-          { src: gifs.pet1, x: 40, y: 170, vx: 2.2, vy: 1.5 },
-          { src: gifs.pet2, x: 180, y: 250, vx: -2.4, vy: 1.7 },
-          { src: gifs.pet3, x: 110, y: 330, vx: 2.8, vy: 1.9 }
-        ];
-        arena.innerHTML = list.map((m, i) => `<div id="fx-p-${i}" style="left:${m.x}px;top:${m.y}px" class="absolute pointer-events-auto select-none"><img src="${m.src}" alt="" class="w-14 h-14 object-contain" /></div>`).join('');
-        setInterval(() => {
-          const mw = Math.max(40, window.innerWidth - 64);
-          const mh = Math.max(90, window.innerHeight - 130);
-          list.forEach((m, i) => {
-            m.x += m.vx; m.y += m.vy;
-            if (m.x >= mw || m.x <= 8) m.vx *= -1;
-            if (m.y >= mh || m.y <= 68) m.vy *= -1;
-            const el = document.getElementById('fx-p-' + i);
-            if (el) { el.style.left = m.x + 'px'; el.style.top = m.y + 'px'; el.style.transform = `scaleX(${m.vx >= 0 ? 1 : -1})`; }
-          });
-        }, 60);
-      }
-      if (dLayer && !dLayer.children.length) {
-        dLayer.innerHTML = [0, 1, 2].map(i => `<img id="fx-d-${i}" src="${gifs.dolphin}" alt="" style="left:${50 + i * 75}px;top:${window.innerHeight * 0.72}px" class="absolute w-12 h-12 object-contain opacity-85" />`).join('');
-        setInterval(() => {
-          [0, 1, 2].forEach(i => {
-            const el = document.getElementById('fx-d-' + i);
-            if (!el) return;
-            const t = Date.now() / 650 + i * 1.4;
-            const x = ((Date.now() / 16 + i * 110) % (window.innerWidth + 80)) - 40;
-            const y = window.innerHeight * 0.74 - Math.abs(Math.sin(t)) * 75;
-            el.style.left = x + 'px'; el.style.top = y + 'px';
-          });
-        }, 40);
-      }
-    })();
+    function verifyGuardianPin() { if (document.getElementById('pin-input').value === guardianPin) { document.getElementById('pin-gate').classList.add('hidden'); document.getElementById('guardian-panel').classList.remove('hidden'); } else alert('PIN salah!'); }
+    async function changeGuardianPin() { const np = document.getElementById('new-pin-input').value.trim(); if (np.length < 4) return; await db.from('app_settings').upsert({ id: 1, guardian_pin: np }); guardianPin = np; alert('PIN diubah!'); }
+    function resetSeaPinByGuardian() { seaPin = '0000'; localStorage.setItem('diary_sea_pin', '0000'); alert('PIN Sea berhasil direset ke 0000!'); }
   </script>
 </body>
 </html>
-
