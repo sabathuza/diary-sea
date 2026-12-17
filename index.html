@@ -1670,11 +1670,17 @@
       b.textContent = loopMode === 'one' ? '🔂' : (loopMode === 'off' ? '➡️' : '🔁');
     }
     function formatAudioTitle(rawName) {
-      const clean = String(rawName || '')
-        .replace(/\.[^/.]+$/, '')
-        .replace(/^song_\d+(_\d+)?/i, 'Lagu ')
-        .replace(/[_-]+/g, ' ')
-        .trim();
+      let decoded = String(rawName || '');
+      try { decoded = decodeURIComponent(decoded); } catch (e) {}
+      const noExt = decoded.replace(/\.[^/.]+$/, '').trim();
+      const idMatch = noExt.match(/^song_(\d+)(_\d+)?[\s_-]*(.*)$/i);
+      if (idMatch) {
+        const ts = idMatch[1];
+        const part = idMatch[2] ? ` #${idMatch[2].slice(1)}` : '';
+        const extra = (idMatch[3] || '').replace(/[_-]+/g, ' ').trim();
+        return extra ? `${extra}${part}` : `Lagu #${ts.slice(-6)}${part}`;
+      }
+      const clean = noExt.replace(/[_-]+/g, ' ').trim();
       return clean || 'Lagu Favorit';
     }
     async function loadSongs() {
@@ -1695,7 +1701,12 @@
           const url = pub && pub.data ? pub.data.publicUrl : '';
           if (url && !seenUrls.has(url)) {
             seenUrls.add(url);
-            merged.push({ title: formatAudioTitle(f.name), artist: 'Bucket', file_url: url });
+            merged.push({
+              title: formatAudioTitle(f.name),
+              artist: 'Bucket',
+              file_url: url,
+              storagePath: f.name
+            });
           }
         }
       } catch (e) {}
@@ -1767,7 +1778,51 @@
       const box = document.getElementById('child-song-list');
       document.getElementById('song-count-label').textContent = songsList.length;
       if (!songsList.length) { box.innerHTML = '<p class="text-xs text-gray-400 text-center py-3">Belum ada lagu.</p>'; return; }
-      box.innerHTML = songsList.map((s, i) => `<div class="flex items-center justify-between p-2.5 rounded-2xl ${i === currentSongIdx ? 'bg-purple-100' : 'bg-gray-50'}"><button type="button" onclick="loadSong(${i},true);closePlaylistModal();" class="text-left flex-1 truncate pr-2"><p class="text-xs font-bold text-gray-800 truncate">${i === currentSongIdx ? '▶️ ' : '🎵 '}${escapeHtml(s.title)}</p><p class="text-[10px] text-gray-500">${escapeHtml(s.artist || 'Lagu')}</p></button></div>`).join('');
+      box.innerHTML = songsList.map((s, i) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl ${i === currentSongIdx ? 'bg-purple-100' : 'bg-gray-50'}">
+          <button type="button" onclick="loadSong(${i},true);closePlaylistModal();" class="text-left flex-1 min-w-0 pr-1">
+            <p class="text-xs font-bold text-gray-800 truncate">${i === currentSongIdx ? '▶️ ' : '🎵 '}${escapeHtml(s.title)}</p>
+            <p class="text-[10px] text-gray-500 truncate">${escapeHtml(s.artist || 'Lagu')}</p>
+          </button>
+          <button type="button" onclick="deleteSongAt(${i}, event)" title="Hapus Lagu" class="shrink-0 text-xs px-2 py-1 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 font-bold">
+            🗑️
+          </button>
+        </div>`).join('');
+    }
+
+    async function deleteSongAt(idx, ev) {
+      if (ev) ev.stopPropagation();
+      const target = songsList[idx];
+      if (!target) return;
+      if (!confirm(`Hapus "${target.title}" dari daftar lagu?`)) return;
+      if (target.storagePath) {
+        const { error } = await db.storage.from('diary-media').remove([target.storagePath]);
+        if (error) {
+          alert('Gagal menghapus file di bucket: ' + error.message);
+          return;
+        }
+      }
+      if (target.id) {
+        try { await db.from('songs').delete().eq('id', target.id); } catch (e) {}
+      }
+      const wasPlaying = !audioEl.paused;
+      const wasCurrent = idx === currentSongIdx;
+      songsList.splice(idx, 1);
+      if (!songsList.length) {
+        audioEl.pause();
+        audioEl.removeAttribute('src');
+        document.getElementById('song-title').textContent = 'Belum ada lagu';
+        document.getElementById('song-artist').textContent = 'Ketuk untuk buka playlist 📋';
+        updatePlayUI(false);
+        renderPlaylistModal();
+        return;
+      }
+      if (idx < currentSongIdx) currentSongIdx--;
+      if (wasCurrent) {
+        loadSong(Math.min(currentSongIdx, songsList.length - 1), wasPlaying);
+      } else {
+        renderPlaylistModal();
+      }
     }
     let todos = JSON.parse(localStorage.getItem('diary_todos') || '[]');
     function saveTodos() { localStorage.setItem('diary_todos', JSON.stringify(todos)); renderTodos(); }
