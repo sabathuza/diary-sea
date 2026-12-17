@@ -529,28 +529,28 @@
       </div>
     </section>
 
-    <section id="bottom-fruit-tree-box" class="glass-card rounded-3xl p-3.5 space-y-2">
-      <div class="flex items-center justify-between gap-2">
-        <div>
+    <section id="bottom-fruit-tree-box" class="pt-2 space-y-1.5 select-none">
+      <div class="flex items-center justify-between gap-2 px-1">
+        <div class="min-w-0">
           <h3 class="text-xs font-bold accent-text">🌳 Pohon Keajaiban Berbunga</h3>
-          <p id="tree-status-text" class="text-[10px] text-gray-600 font-medium">
+          <p id="tree-status-text" class="text-[10px] text-gray-600 font-medium leading-snug">
             Buah siap panen! Tantangan: 60 tap / 10 detik = +100 🍓
           </p>
         </div>
-        <span id="tree-water-badge" class="text-[9px] font-bold bg-sky-100 text-sky-800 px-2 py-1 rounded-full shrink-0">
+        <span id="tree-water-badge" class="text-[9px] font-bold text-sky-900 bg-white/60 px-2 py-0.5 rounded-full shrink-0">
           💧 0/101 • Jam: 0/5
         </span>
       </div>
       <div
         id="magic-tree-stage"
         onclick="onTreeStageClick(event)"
-        class="relative w-full h-56 rounded-2xl bg-white/50 border border-pink-100 overflow-hidden cursor-pointer select-none flex items-end justify-center"
+        class="relative w-full h-60 overflow-visible cursor-pointer select-none flex items-end justify-center"
       >
         <img
           id="magic-tree-gif"
           src="https://icxeicgdlorasehkpkaj.supabase.co/storage/v1/object/public/diary-media/pohon_keajaiban_mini_squirrel_lights_kompres_fix.gif"
           alt="Pohon Keajaiban"
-          class="h-52 w-auto object-contain magic-tree-sway pointer-events-none"
+          class="h-56 w-auto object-contain magic-tree-sway pointer-events-none drop-shadow-sm"
         />
         <div id="tree-fruits-layer" class="absolute inset-0 pointer-events-none"></div>
         <canvas id="tree-water-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
@@ -658,9 +658,9 @@
     >
       <div class="flex items-center justify-between border-b border-pink-100 pb-2">
         <div>
-          <h3 class="font-bold text-sm accent-text">🎮 Arena 11 Game + Arkanoid</h3>
+          <h3 class="font-bold text-sm accent-text">🎮 Arena 15 Game (LV 1–10)</h3>
           <p class="text-[10px] text-gray-500">
-            Menang = <b>+1 🍓</b> • Stok: <b id="hub-food-badge">3</b> 🍓
+            Selesai 1 ronde = naik level (10 → 1) &amp; <b>+1 🍓</b> • Stok: <b id="hub-food-badge">3</b> 🍓
           </p>
         </div>
         <button
@@ -671,27 +671,13 @@
           ✕
         </button>
       </div>
-      <div class="grid grid-cols-2 gap-1.5">
-        <button type="button" onclick="startMiniGame(1)" class="text-left p-2 rounded-2xl bg-pink-50 border border-pink-100 text-[10px] font-bold">1. 🃏 Cocok Kartu</button>
-        <button type="button" onclick="startMiniGame(2)" class="text-left p-2 rounded-2xl bg-purple-50 border border-purple-100 text-[10px] font-bold">2. 🎵 Simon Warna</button>
-        <button type="button" onclick="startMiniGame(3)" class="text-left p-2 rounded-2xl bg-amber-50 border border-amber-100 text-[10px] font-bold">3. 🔢 Angka Kilat</button>
-        <button type="button" onclick="startMiniGame(4)" class="text-left p-2 rounded-2xl bg-emerald-50 border border-emerald-100 text-[10px] font-bold">4. 🛍️ Belanja Hewan</button>
-        <button type="button" onclick="startMiniGame(5)" class="text-left p-2 rounded-2xl bg-sky-50 border border-sky-100 text-[10px] font-bold">5. 🔍 Apa Berubah?</button>
-        <button type="button" onclick="startMiniGame(6)" class="text-left p-2 rounded-2xl bg-rose-50 border border-rose-100 text-[10px] font-bold">6. ⏪ Urutan Balik</button>
-        <button type="button" onclick="startMiniGame(7)" class="text-left p-2 rounded-2xl bg-indigo-50 border border-indigo-100 text-[10px] font-bold">7. 📍 Kotak Nyala</button>
-        <button type="button" onclick="startMiniGame(8)" class="text-left p-2 rounded-2xl bg-teal-50 border border-teal-100 text-[10px] font-bold">8. 🔤 Kata Rahasia</button>
-        <button type="button" onclick="startMiniGame(9)" class="text-left p-2 rounded-2xl bg-orange-50 border border-orange-100 text-[10px] font-bold">9. 🧮 Hitung Ingat</button>
-        <button type="button" onclick="startMiniGame(10)" class="text-left p-2 rounded-2xl bg-fuchsia-50 border border-fuchsia-100 text-[10px] font-bold">10. 📖 Kuis Diary</button>
-        <button type="button" onclick="startMiniGame(11)" class="col-span-2 text-center p-2 rounded-2xl bg-cyan-50 border border-cyan-200 text-[10px] font-bold text-cyan-800">
-          11. 🏓 Arkanoid / Breakout — Kena 4 Hewan GIF!
-        </button>
-      </div>
+      <div id="game-menu-grid" class="grid grid-cols-2 gap-1.5 max-h-40 overflow-y-auto pr-0.5"></div>
       <div
         id="game-stage"
-        class="bg-pink-50/40 rounded-2xl p-3.5 border border-pink-100 min-h-[210px] flex flex-col items-center justify-center text-center"
+        class="bg-pink-50/40 rounded-2xl p-3.5 border border-pink-100 min-h-[220px] flex flex-col items-center justify-center text-center"
       >
         <p class="text-xs font-semibold text-gray-500">
-          Pilih permainan di atas (termasuk Arkanoid 4 Hewan) untuk panen 🍓!
+          Pilih salah satu dari 15 game di atas! Tiap selesai bermain otomatis lanjut ke level berikutnya (LV 1 → 10 → 1).
         </p>
       </div>
     </div>
@@ -1015,9 +1001,11 @@
     const dolphinLayer = document.getElementById('dolphin-gif-layer');
     let splashes = [];
     const dolphinPack = [
-      { x: 60, y: 180, vx: 1.5, vy: 1.0, spdMul: 0.7, targetSpd: 1.5, need: 4, full: 0, size: 52, cooldown: 40 },
-      { x: 210, y: 420, vx: -1.8, vy: -1.1, spdMul: 1.2, targetSpd: 0.6, need: 4, full: 0, size: 46, cooldown: 65 },
-      { x: 130, y: 680, vx: 1.2, vy: -1.4, spdMul: 0.5, targetSpd: 1.7, need: 4, full: 0, size: 42, cooldown: 50 }
+      { x: 60,  y: 180, vx: 1.5,  vy: 1.0,  spdMul: 0.7, targetSpd: 1.5, need: 4, full: 0, size: 52, cooldown: 40, colorFilter: 'hue-rotate(0deg) saturate(1.4)',   jumping: false, jumpCooldown: 120, jumpVy: 0, jumpBaseY: 0 },
+      { x: 210, y: 420, vx: -1.8, vy: -1.1, spdMul: 1.2, targetSpd: 0.6, need: 4, full: 0, size: 46, cooldown: 65, colorFilter: 'hue-rotate(110deg) saturate(1.8)', jumping: false, jumpCooldown: 170, jumpVy: 0, jumpBaseY: 0 },
+      { x: 130, y: 680, vx: 1.2,  vy: -1.4, spdMul: 0.5, targetSpd: 1.7, need: 4, full: 0, size: 42, cooldown: 50, colorFilter: 'hue-rotate(200deg) saturate(1.7)', jumping: false, jumpCooldown: 210, jumpVy: 0, jumpBaseY: 0 },
+      { x: 260, y: 280, vx: -1.3, vy: 1.2,  spdMul: 0.9, targetSpd: 1.4, need: 4, full: 0, size: 48, cooldown: 55, colorFilter: 'hue-rotate(260deg) saturate(1.8)', jumping: false, jumpCooldown: 145, jumpVy: 0, jumpBaseY: 0 },
+      { x: 90,  y: 540, vx: 1.7,  vy: 0.9,  spdMul: 1.0, targetSpd: 1.3, need: 4, full: 0, size: 44, cooldown: 70, colorFilter: 'hue-rotate(60deg) saturate(1.9)',  jumping: false, jumpCooldown: 195, jumpVy: 0, jumpBaseY: 0 }
     ];
 
     function getDocHeight() {
@@ -1049,7 +1037,7 @@
         const tf = getDolphinTransform(d);
         return `<img id="dgif-${i}" src="${PET_GIFS.dolphin}" alt=""
           onerror="this.style.display='none'"
-          style="width:${d.size}px;height:${d.size}px;left:${d.x}px;top:${sy}px;transform:${tf};"
+          style="width:${d.size}px;height:${d.size}px;left:${d.x}px;top:${sy}px;transform:${tf};filter:${d.colorFilter};"
           class="absolute object-contain pointer-events-auto cursor-pointer opacity-90"
           onclick="feedDolphin(${i},event)" />`;
       }).join('');
@@ -1117,12 +1105,33 @@
           }
           d.spdMul += (d.targetSpd - d.spdMul) * 0.05;
           const kFactor = getFullnessFactor(d.full, d.need);
-          d.x += d.vx * d.spdMul * kFactor * 1.6;
-          d.y += d.vy * d.spdMul * kFactor * 1.6;
+          if (d.jumping) {
+            d.x += d.vx * 1.9;
+            d.y += d.jumpVy;
+            d.jumpVy += 0.38;
+            if (d.y >= d.jumpBaseY) {
+              d.y = d.jumpBaseY;
+              d.jumping = false;
+              d.jumpVy = 0;
+              spawnSplash(d.x + d.size * 0.5, d.y - window.scrollY + d.size * 0.5, 10);
+            }
+          } else {
+            d.x += d.vx * d.spdMul * kFactor * 1.6;
+            d.y += d.vy * d.spdMul * kFactor * 1.6;
+            if (kFactor > 0.25 && --d.jumpCooldown <= 0) {
+              d.jumping = true;
+              d.jumpBaseY = d.y;
+              d.jumpVy = -7.2 - Math.random() * 2.2;
+              d.jumpCooldown = 140 + Math.floor(Math.random() * 140);
+              spawnSplash(d.x + d.size * 0.5, d.y - window.scrollY + d.size * 0.5, 8);
+            }
+          }
           if (d.x >= maxX) { d.x = maxX; d.vx = -Math.abs(d.vx); }
           if (d.x <= 6) { d.x = 6; d.vx = Math.abs(d.vx); }
-          if (d.y >= maxY) { d.y = maxY; d.vy = -Math.abs(d.vy); }
-          if (d.y <= 64) { d.y = 64; d.vy = Math.abs(d.vy); }
+          if (!d.jumping) {
+            if (d.y >= maxY) { d.y = maxY; d.vy = -Math.abs(d.vy); }
+            if (d.y <= 64) { d.y = 64; d.vy = Math.abs(d.vy); }
+          }
         }
         const el = document.getElementById('dgif-' + i);
         if (el) {
@@ -1562,33 +1571,229 @@
     }, 50);
 
     let arkTimer = null;
-    function stopArkanoid() { if (arkTimer) { clearInterval(arkTimer); arkTimer = null; } }
-    function openGameHub() { updateFoodUI(); document.getElementById('game-hub-modal').classList.remove('hidden'); }
-    function closeGameHub() { stopArkanoid(); document.getElementById('game-hub-modal').classList.add('hidden'); }
-    function winGameRound(name) {
-      stopArkanoid(); addPetFood(1, name);
-      if (window.confetti) confetti({ particleCount: 35, spread: 50, origin: { y: 0.6 } });
-      document.getElementById('game-stage').innerHTML = `<div class="space-y-2"><div class="text-4xl">🎉🍓</div><p class="text-sm font-bold accent-text">Hebat! Target Selesai!</p><p class="text-xs text-gray-600">Dapat <b>+1 Makanan 🍓</b></p></div>`;
+    let gameTimeoutIds = [];
+    function clearGameTimers() {
+      if (arkTimer) { clearInterval(arkTimer); arkTimer = null; }
+      gameTimeoutIds.forEach(id => clearTimeout(id));
+      gameTimeoutIds = [];
     }
+    function scheduleGameTimeout(fn, ms) {
+      const id = setTimeout(fn, ms);
+      gameTimeoutIds.push(id);
+      return id;
+    }
+
+    const GAMES_CATALOG = [
+      { id: 1, name: 'Cocok Kartu', icon: '🃏', cls: 'bg-pink-50 border-pink-100' },
+      { id: 2, name: 'Simon Warna', icon: '🎵', cls: 'bg-purple-50 border-purple-100' },
+      { id: 3, name: 'Angka Kilat', icon: '🔢', cls: 'bg-amber-50 border-amber-100' },
+      { id: 4, name: 'Belanja Hewan', icon: '🛍️', cls: 'bg-emerald-50 border-emerald-100' },
+      { id: 5, name: 'Apa Berubah?', icon: '🔍', cls: 'bg-sky-50 border-sky-100' },
+      { id: 6, name: 'Urutan Balik', icon: '⏪', cls: 'bg-rose-50 border-rose-100' },
+      { id: 7, name: 'Kotak Nyala', icon: '📍', cls: 'bg-indigo-50 border-indigo-100' },
+      { id: 8, name: 'Kata Rahasia', icon: '🔤', cls: 'bg-teal-50 border-teal-100' },
+      { id: 9, name: 'Hitung Ingat', icon: '🧮', cls: 'bg-orange-50 border-orange-100' },
+      { id: 10, name: 'Kuis Diary', icon: '📖', cls: 'bg-fuchsia-50 border-fuchsia-100' },
+      { id: 11, name: 'Arkanoid Hewan', icon: '🏓', cls: 'bg-cyan-50 border-cyan-200' },
+      { id: 12, name: 'Tebak Emoji', icon: '🧩', cls: 'bg-lime-50 border-lime-200' },
+      { id: 13, name: 'Refleks Bintang', icon: '⚡', cls: 'bg-yellow-50 border-yellow-200' },
+      { id: 14, name: 'Arah Panah', icon: '🧭', cls: 'bg-violet-50 border-violet-200' },
+      { id: 15, name: 'Hitung Cepat', icon: '➕', cls: 'bg-rose-50 border-rose-200' }
+    ];
+
+    let gameLevels = JSON.parse(localStorage.getItem('diary_game_levels') || '{}');
+    let activeGameId = null;
+
+    function getGameLevel(id) {
+      const lv = parseInt(gameLevels[String(id)] || '1', 10);
+      return lv >= 1 && lv <= 10 ? lv : 1;
+    }
+
+    function advanceGameLevel(id) {
+      const cur = getGameLevel(id);
+      const next = cur >= 10 ? 1 : cur + 1;
+      gameLevels[String(id)] = next;
+      localStorage.setItem('diary_game_levels', JSON.stringify(gameLevels));
+      return { prev: cur, next };
+    }
+
+    function renderGameMenuGrid() {
+      const grid = document.getElementById('game-menu-grid');
+      if (!grid) return;
+      grid.innerHTML = GAMES_CATALOG.map(g => {
+        const lv = getGameLevel(g.id);
+        const sel = activeGameId === g.id ? 'ring-2 ring-pink-400' : '';
+        return `<button type="button" onclick="startMiniGame(${g.id})" class="text-left p-2 rounded-2xl border text-[10px] font-bold flex items-center justify-between gap-1 ${g.cls} ${sel}">
+          <span class="truncate">${g.id}. ${g.icon} ${g.name}</span>
+          <span class="shrink-0 px-1.5 py-0.5 rounded-full bg-white/90 text-[9px] text-gray-700 border border-black/5">LV ${lv}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function openGameHub() {
+      updateFoodUI();
+      renderGameMenuGrid();
+      document.getElementById('game-hub-modal').classList.remove('hidden');
+    }
+    function closeGameHub() {
+      clearGameTimers();
+      document.getElementById('game-hub-modal').classList.add('hidden');
+    }
+
+    function winGameRound(name, gameId) {
+      clearGameTimers();
+      addPetFood(1, `${name} (LV ${getGameLevel(gameId)})`);
+      const step = advanceGameLevel(gameId);
+      renderGameMenuGrid();
+      if (window.confetti) confetti({ particleCount: 35, spread: 50, origin: { y: 0.6 } });
+      const loopNote = step.prev === 10
+        ? 'Sudah LV 10! Kembali mengulang ke <b>LV 1</b>.'
+        : `Level naik otomatis ke <b>LV ${step.next}</b>!`;
+      document.getElementById('game-stage').innerHTML = `
+        <div class="space-y-2">
+          <div class="text-4xl">🎉🍓</div>
+          <p class="text-sm font-bold accent-text">Selesai LV ${step.prev}!</p>
+          <p class="text-xs text-gray-600">Dapat <b>+1 Makanan 🍓</b> • ${loopNote}</p>
+          <button type="button" onclick="startMiniGame(${gameId})" class="accent-btn text-white text-xs font-bold px-4 py-2 rounded-2xl shadow mt-1">
+            Main Lagi (LV ${step.next}) ▶️
+          </button>
+        </div>`;
+    }
+
     let gState = {};
+
     function startMiniGame(num) {
-      stopArkanoid(); const stage = document.getElementById('game-stage');
-      if (num === 1) { const items = ['🍓','🌸','⭐','💖','🍓','🌸','⭐','💖'].sort(() => Math.random() - 0.5); gState = { items, open: [], matched: 0 }; stage.innerHTML = `<p class="text-[11px] font-bold mb-2">Temukan 4 Pasang Kartu!</p><div class="grid grid-cols-4 gap-2">${items.map((_, i) => `<button type="button" id="mc-${i}" onclick="flipMc(${i})" class="w-12 h-12 rounded-xl bg-white border border-pink-200 text-xl font-bold">❓</button>`).join('')}</div>`; }
-      else if (num === 2) { const cols = ['bg-pink-400','bg-purple-400','bg-emerald-400','bg-amber-400'], seq = [0,1,2,3].map(() => Math.floor(Math.random()*4)); gState = { seq, step: 0, locked: true }; stage.innerHTML = `<p id="sim-msg" class="text-xs font-bold mb-2">Perhatikan urutan lampu...</p><div class="grid grid-cols-2 gap-2.5">${cols.map((c, i) => `<button type="button" id="sim-${i}" onclick="pressSim(${i})" class="w-16 h-16 rounded-2xl ${c} opacity-40 transition"></button>`).join('')}</div>`; seq.forEach((cIdx, t) => setTimeout(() => { const b = document.getElementById('sim-'+cIdx); if(!b) return; b.classList.remove('opacity-40'); playTouchChime(440 + cIdx*110); setTimeout(() => b.classList.add('opacity-40'), 450); if (t === seq.length - 1) setTimeout(() => { gState.locked = false; const m = document.getElementById('sim-msg'); if(m) m.textContent = 'Ulangi urutannya!'; }, 550); }, (t + 1) * 750)); }
-      else if (num === 3) { const code = String(Math.floor(10000 + Math.random() * 90000)); stage.innerHTML = `<p class="text-xs font-bold mb-1">Ingat 5 angka ini (3 detik):</p><div id="fn-disp" class="text-3xl font-bold tracking-widest accent-text my-3">${code}</div>`; setTimeout(() => { if (!document.getElementById('fn-disp')) return; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketik 5 angka tadi:</p><input id="fn-inp" type="number" class="w-36 text-center text-lg rounded-xl border py-1 mb-2" /><button type="button" onclick="if(document.getElementById('fn-inp').value==='${code}')winGameRound('Angka Kilat');else alert('Coba lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`; }, 3000); }
-      else if (num === 4) { const pool = ['🍓','🍰','🥛','🍎','🍪','🥕','🍌','🧁'], want = [...pool].sort(() => Math.random()-0.5).slice(0,3); gState = { want, picked: [] }; stage.innerHTML = `<p class="text-xs font-bold mb-2">Pesanan hewan (3.5 detik):</p><div class="text-3xl space-x-3 my-2">${want.join(' ')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Pilih 3 pesanan tadi:</p><div class="grid grid-cols-4 gap-2">${pool.map(ic => `<button type="button" onclick="pickShop(this,'${ic}')" class="p-2 bg-white rounded-xl border text-2xl">${ic}</button>`).join('')}</div>`; }, 3500); }
-      else if (num === 5) { const base = ['🌸','🦋','⭐','🎀','🍓','💖'], chIdx = Math.floor(Math.random()*6), changed = [...base]; changed[chIdx] = '🌟'; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat posisi 6 gambar ini:</p><div class="grid grid-cols-3 gap-2 text-2xl">${base.map(x => `<div class="bg-white p-2 rounded-xl border">${x}</div>`).join('')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk yang baru berubah!</p><div class="grid grid-cols-3 gap-2 text-2xl">${changed.map((x, i) => `<button type="button" onclick="if(${i}===${chIdx})winGameRound('Tebak Perubahan');else alert('Bukan itu!');" class="bg-white p-2 rounded-xl border">${x}</button>`).join('')}</div>`; }, 3500); }
-      else if (num === 6) { const seq = ['🌸','🦋','⭐','🍓'].sort(() => Math.random()-0.5); gState = { rev: [...seq].reverse(), idx: 0 }; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat urutan ini:</p><div class="text-2xl space-x-2 my-2">${seq.join(' ➔ ')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Tekan dari BELAKANG ke DEPAN:</p><div class="flex gap-2">${['🌸','🦋','⭐','🍓'].map(ic => `<button type="button" onclick="pressRev(this,'${ic}')" class="p-3 bg-white rounded-xl border text-2xl">${ic}</button>`).join('')}</div>`; }, 3000); }
-      else if (num === 7) { const lit = [0,1,2,3,4,5,6,7,8].sort(() => Math.random()-0.5).slice(0,3); gState = { lit, found: [] }; stage.innerHTML = `<p class="text-xs font-bold mb-2">Ingat 3 kotak pink:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<div class="w-11 h-11 rounded-xl border ${lit.includes(i)?'bg-pink-400':'bg-white'}"></div>`).join('')}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketuk 3 kotak tadi:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<button type="button" onclick="tapGrid(this,${i})" class="w-11 h-11 rounded-xl border bg-white"></button>`).join('')}</div>`; }, 2800); }
-      else if (num === 8) { const words = ['BAHAGIA','PELANGI','BINTANG','TERSENYUM','SEMANGAT'], w = words[Math.floor(Math.random()*words.length)]; stage.innerHTML = `<p class="text-xs font-bold mb-1">Ingat kata ini:</p><div class="text-2xl font-bold accent-text my-3">${w}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ketik kata tadi:</p><input id="wr-inp" class="w-40 text-center uppercase text-sm font-bold rounded-xl border py-1.5 mb-2" /><button type="button" onclick="if(document.getElementById('wr-inp').value.trim().toUpperCase()==='${w}')winGameRound('Kata Rahasia');else alert('Coba lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`; }, 2500); }
-      else if (num === 9) { const a = Math.floor(3 + Math.random()*9), b = Math.floor(2 + Math.random()*8); stage.innerHTML = `<p class="text-xs font-bold">Angka pertama:</p><div class="text-4xl font-bold accent-text my-3">${a}</div>`; setTimeout(() => { stage.innerHTML = `<p class="text-xs font-bold mb-2">Ditambah <b>${b}</b> jadi berapa?</p><input id="mt-inp" type="number" class="w-28 text-center text-lg rounded-xl border py-1 mb-2" /><button type="button" onclick="if(parseInt(document.getElementById('mt-inp').value)===${a+b})winGameRound('Hitung Ingat');else alert('Belum tepat!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Jawab</button>`; }, 2200); }
-      else if (num === 10) { if (!allDiaries.length) { stage.innerHTML = `<p class="text-xs text-gray-500">Tulis 1 diary dulu supaya kuis kenangan muncul! 💖</p>`; return; } const pick = allDiaries[Math.floor(Math.random()*allDiaries.length)], dStr = new Date(pick.created_at).toLocaleDateString('id-ID', { day:'numeric', month:'short' }); const moods = ['Senang 😊','Semangat ✨','Biasa Aja 😌','Lelah 😴','Sedih 🥺']; stage.innerHTML = `<p class="text-xs font-bold mb-1">Pada <b>${dStr}</b> ("${escapeHtml((pick.content||'Kenangan foto').slice(0,26))}..."), perasaanmu saat itu?</p><div class="grid grid-cols-2 gap-1.5 mt-2 w-full">${moods.map(m => `<button type="button" onclick="if('${m}'==='${pick.mood}')winGameRound('Kuis Diary');else alert('Ingat lagi yuk!');" class="p-2 bg-white rounded-xl border text-[11px] font-bold">${m}</button>`).join('')}</div>`; }
-      else if (num === 11) {
-        stage.innerHTML = `<p id="ark-info" class="text-[11px] font-bold mb-1 text-cyan-800">Geser papan • Kenaikan 4 Hewan GIF: <span id="ark-hit-cnt">0</span>/4</p><canvas id="ark-canvas" width="290" height="175" class="rounded-xl bg-sky-50 border border-cyan-200 touch-none"></canvas>`;
+      clearGameTimers();
+      activeGameId = num;
+      renderGameMenuGrid();
+      const meta = GAMES_CATALOG.find(x => x.id === num) || GAMES_CATALOG[0];
+      const lv = getGameLevel(num);
+      const stage = document.getElementById('game-stage');
+      const hdr = `<div class="w-full flex items-center justify-between text-[10px] font-bold mb-2 pb-1 border-b border-pink-100">
+        <span class="accent-text">${meta.icon} ${meta.name}</span>
+        <span class="px-2 py-0.5 rounded-full bg-pink-100 text-pink-700">LV ${lv}/10</span>
+      </div>`;
+
+      if (num === 1) {
+        const pairCount = lv >= 8 ? 6 : (lv >= 4 ? 5 : 4);
+        const pool = ['🍓','🌸','⭐','💖','🦋','🍰'].slice(0, pairCount);
+        const items = [...pool, ...pool].sort(() => Math.random() - 0.5);
+        gState = { items, open: [], matched: 0, targetPairs: pairCount, gameId: num };
+        const colsClass = pairCount === 6 ? 'grid-cols-4' : (pairCount === 5 ? 'grid-cols-5' : 'grid-cols-4');
+        stage.innerHTML = `${hdr}<p class="text-[11px] font-bold mb-2">Temukan ${pairCount} Pasang Kartu!</p><div class="grid ${colsClass} gap-1.5">${items.map((_, i) => `<button type="button" id="mc-${i}" onclick="flipMc(${i})" class="w-11 h-11 rounded-xl bg-white border border-pink-200 text-lg font-bold">❓</button>`).join('')}</div>`;
+      } else if (num === 2) {
+        const cols = ['bg-pink-400','bg-purple-400','bg-emerald-400','bg-amber-400'];
+        const len = Math.min(8, 3 + Math.ceil(lv * 0.5));
+        const speedMs = Math.max(380, 760 - lv * 35);
+        const seq = Array.from({ length: len }, () => Math.floor(Math.random() * 4));
+        gState = { seq, step: 0, locked: true, gameId: num };
+        stage.innerHTML = `${hdr}<p id="sim-msg" class="text-xs font-bold mb-2">Ingat ${len} urutan lampu...</p><div class="grid grid-cols-2 gap-2.5">${cols.map((c, i) => `<button type="button" id="sim-${i}" onclick="pressSim(${i})" class="w-14 h-14 rounded-2xl ${c} opacity-40 transition"></button>`).join('')}</div>`;
+        seq.forEach((cIdx, t) => {
+          scheduleGameTimeout(() => {
+            const b = document.getElementById('sim-' + cIdx);
+            if (!b) return;
+            b.classList.remove('opacity-40');
+            playTouchChime(440 + cIdx * 110);
+            scheduleGameTimeout(() => {
+              b.classList.add('opacity-40');
+              if (t === seq.length - 1) {
+                scheduleGameTimeout(() => {
+                  gState.locked = false;
+                  const m = document.getElementById('sim-msg');
+                  if (m) m.textContent = 'Ulangi urutannya!';
+                }, 260);
+              }
+            }, Math.max(220, speedMs * 0.55));
+          }, (t + 1) * speedMs);
+        });
+      } else if (num === 3) {
+        const digits = Math.min(8, 4 + Math.floor((lv + 1) / 3));
+        const showMs = Math.max(1500, 3200 - lv * 150);
+        const minV = Math.pow(10, digits - 1);
+        const code = String(Math.floor(minV + Math.random() * (minV * 9 - 1)));
+        stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-1">Ingat ${digits} angka ini:</p><div id="fn-disp" class="text-2xl font-bold tracking-widest accent-text my-3">${code}</div>`;
+        scheduleGameTimeout(() => {
+          if (!document.getElementById('fn-disp')) return;
+          stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-2">Ketik ${digits} angka tadi:</p><input id="fn-inp" type="number" class="w-40 text-center text-lg rounded-xl border py-1 mb-2" /><button type="button" onclick="if(document.getElementById('fn-inp').value==='${code}')winGameRound('Angka Kilat',${num});else alert('Coba lagi ya!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`;
+        }, showMs);
+      } else if (num === 4) {
+        const pool = ['🍓','🍰','🥛','🍎','🍪','🥕','🍌','🧁'];
+        const pickCount = lv >= 7 ? 4 : 3;
+        const showMs = Math.max(1800, 3500 - lv * 150);
+        const want = [...pool].sort(() => Math.random() - 0.5).slice(0, pickCount);
+        gState = { want, picked: [], gameId: num };
+        stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-2">Pesanan hewan (${pickCount} item):</p><div class="text-2xl space-x-2 my-2">${want.join(' ')}</div>`;
+        scheduleGameTimeout(() => {
+          stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-2">Pilih ${pickCount} pesanan tadi:</p><div class="grid grid-cols-4 gap-2">${pool.map(ic => `<button type="button" onclick="pickShop(this,'${ic}')" class="p-2 bg-white rounded-xl border text-xl">${ic}</button>`).join('')}</div>`;
+        }, showMs);
+      } else if (num === 5) {
+        const base = ['🌸','🦋','⭐','🎀','🍓','💖','🍀','🌙','🧸'].slice(0, lv >= 6 ? 9 : 6);
+        const chIdx = Math.floor(Math.random() * base.length);
+        const changed = [...base];
+        changed[chIdx] = '🌟';
+        const showMs = Math.max(1800, 3500 - lv * 150);
+        stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-2">Ingat posisi gambar:</p><div class="grid grid-cols-3 gap-1.5 text-xl">${base.map(x => `<div class="bg-white p-1.5 rounded-xl border">${x}</div>`).join('')}</div>`;
+        scheduleGameTimeout(() => {
+          stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-2">Ketuk gambar yang baru berubah!</p><div class="grid grid-cols-3 gap-1.5 text-xl">${changed.map((x, i) => `<button type="button" onclick="if(${i}===${chIdx})winGameRound('Tebak Perubahan',${num});else alert('Bukan itu!');" class="bg-white p-1.5 rounded-xl border">${x}</button>`).join('')}</div>`;
+        }, showMs);
+      } else if (num === 6) {
+        const len = lv >= 6 ? 5 : 4;
+        const allIc = ['🌸','🦋','⭐','🍓','🍀'];
+        const seq = [...allIc].slice(0, len).sort(() => Math.random() - 0.5);
+        gState = { rev: [...seq].reverse(), idx: 0, gameId: num };
+        stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-2">Ingat urutan (${len} item):</p><div class="text-xl space-x-1.5 my-2">${seq.join(' ➔ ')}</div>`;
+        scheduleGameTimeout(() => {
+          stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-2">Tekan dari BELAKANG ke DEPAN:</p><div class="flex flex-wrap justify-center gap-2">${[...allIc].slice(0, len).map(ic => `<button type="button" onclick="pressRev(this,'${ic}')" class="p-2.5 bg-white rounded-xl border text-xl">${ic}</button>`).join('')}</div>`;
+        }, Math.max(1800, 3100 - lv * 120));
+      } else if (num === 7) {
+        const litCount = Math.min(6, 2 + Math.ceil(lv * 0.4));
+        const lit = [0,1,2,3,4,5,6,7,8].sort(() => Math.random() - 0.5).slice(0, litCount);
+        gState = { lit, found: [], target: litCount, gameId: num };
+        stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-2">Ingat ${litCount} kotak pink:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<div class="w-10 h-10 rounded-xl border ${lit.includes(i) ? 'bg-pink-400' : 'bg-white'}"></div>`).join('')}</div>`;
+        scheduleGameTimeout(() => {
+          stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-2">Ketuk ${litCount} kotak tadi:</p><div class="grid grid-cols-3 gap-1.5">${[0,1,2,3,4,5,6,7,8].map(i => `<button type="button" onclick="tapGrid(this,${i})" class="w-10 h-10 rounded-xl border bg-white"></button>`).join('')}</div>`;
+        }, Math.max(1600, 2900 - lv * 120));
+      } else if (num === 8) {
+        const bank = lv >= 5
+          ? ['PELANGI','BINTANG','TERSENYUM','SEMANGAT','KEBAHAGIAAN','PETUALANGAN']
+          : ['BAHAGIA','PELANGI','BINTANG','SEMANGAT','MANIS'];
+        const w = bank[Math.floor(Math.random() * bank.length)];
+        stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-1">Ingat kata ini:</p><div class="text-xl font-bold accent-text my-3">${w}</div>`;
+        scheduleGameTimeout(() => {
+          stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-2">Ketik kata tadi:</p><input id="wr-inp" class="w-44 text-center uppercase text-sm font-bold rounded-xl border py-1.5 mb-2" /><button type="button" onclick="if(document.getElementById('wr-inp').value.trim().toUpperCase()==='${w}')winGameRound('Kata Rahasia',${num});else alert('Coba lagi ya!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Cek</button>`;
+        }, Math.max(1500, 2600 - lv * 100));
+      } else if (num === 9) {
+        const a = Math.floor(2 + lv * 2 + Math.random() * 6);
+        const b = Math.floor(2 + lv + Math.random() * 6);
+        stage.innerHTML = `${hdr}<p class="text-xs font-bold">Angka pertama:</p><div class="text-3xl font-bold accent-text my-3">${a}</div>`;
+        scheduleGameTimeout(() => {
+          stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-2">Ditambah <b>${b}</b> jadi berapa?</p><input id="mt-inp" type="number" class="w-28 text-center text-lg rounded-xl border py-1 mb-2" /><button type="button" onclick="if(parseInt(document.getElementById('mt-inp').value)===${a + b})winGameRound('Hitung Ingat',${num});else alert('Belum tepat!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Jawab</button>`;
+        }, Math.max(1300, 2300 - lv * 90));
+      } else if (num === 10) {
+        if (!allDiaries.length) {
+          stage.innerHTML = `${hdr}<p class="text-xs text-gray-500">Tulis 1 diary dulu supaya kuis kenangan muncul! 💖</p>`;
+          return;
+        }
+        const pick = allDiaries[Math.floor(Math.random() * allDiaries.length)];
+        const dStr = new Date(pick.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+        const moods = ['Senang 😊','Semangat ✨','Biasa Aja 😌','Lelah 😴','Sedih 🥺'];
+        const snipLen = Math.max(12, 34 - lv * 2);
+        stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-1">Pada <b>${dStr}</b> ("${escapeHtml((pick.content || 'Kenangan foto').slice(0, snipLen))}..."), perasaanmu saat itu?</p><div class="grid grid-cols-2 gap-1.5 mt-2 w-full">${moods.map(m => `<button type="button" onclick="if('${m}'==='${pick.mood}')winGameRound('Kuis Diary',${num});else alert('Ingat lagi yuk!');" class="p-2 bg-white rounded-xl border text-[11px] font-bold">${m}</button>`).join('')}</div>`;
+      } else if (num === 11) {
+        const goalHits = Math.min(6, 3 + Math.ceil(lv * 0.35));
+        const spdScale = 1 + (lv - 1) * 0.08;
+        stage.innerHTML = `${hdr}<p id="ark-info" class="text-[11px] font-bold mb-1 text-cyan-800">Geser papan • Kenaikan Hewan GIF: <span id="ark-hit-cnt">0</span>/${goalHits}</p><canvas id="ark-canvas" width="290" height="170" class="rounded-xl bg-sky-50 border border-cyan-200 touch-none"></canvas>`;
         const ac = document.getElementById('ark-canvas'), actx = ac.getContext('2d');
         const imgs = wildPets.map(wp => { const im = new Image(); im.src = wp.gif; return im; });
-        const targets = [{ x: 42, y: 34, vx: 1.5, r: 16, hit: false, idx: 0 }, { x: 112, y: 50, vx: -1.7, r: 16, hit: false, idx: 1 }, { x: 182, y: 34, vx: 1.8, r: 16, hit: false, idx: 2 }, { x: 246, y: 52, vx: -1.9, r: 16, hit: false, idx: 3 }];
-        let padX = 115, padW = 64, ball = { x: 145, y: 122, vx: 2.3, vy: -2.5, r: 6 }, hits = 0;
+        const targets = Array.from({ length: goalHits }, (_, idx) => ({
+          x: 35 + ((idx * 52) % 225),
+          y: 28 + (idx % 2) * 20,
+          vx: (idx % 2 === 0 ? 1.5 : -1.6) * spdScale,
+          r: Math.max(12, 16 - Math.floor(lv / 4)),
+          hit: false,
+          idx: idx % imgs.length
+        }));
+        let padX = 115, padW = Math.max(46, 68 - lv * 2), ball = { x: 145, y: 120, vx: 2.2 * spdScale, vy: -2.4 * spdScale, r: 6 }, hits = 0;
         const movePad = (ev) => { const rect = ac.getBoundingClientRect(), cx = ev.touches ? ev.touches[0].clientX : ev.clientX; padX = Math.max(0, Math.min(ac.width - padW, cx - rect.left - padW / 2)); };
         ac.addEventListener('pointermove', movePad); ac.addEventListener('touchmove', movePad, { passive: true });
         arkTimer = setInterval(() => {
@@ -1596,7 +1801,7 @@
           if (ball.x - ball.r < 0 || ball.x + ball.r > ac.width) ball.vx *= -1;
           if (ball.y - ball.r < 0) ball.vy *= -1;
           if (ball.y + ball.r >= ac.height - 14 && ball.y - ball.r <= ac.height - 6 && ball.x >= padX && ball.x <= padX + padW && ball.vy > 0) ball.vy = -Math.abs(ball.vy);
-          if (ball.y > ac.height + 10) { ball.x = padX + padW / 2; ball.y = ac.height - 24; ball.vy = -2.4; }
+          if (ball.y > ac.height + 10) { ball.x = padX + padW / 2; ball.y = ac.height - 24; ball.vy = -2.3 * spdScale; }
           targets.forEach(t => {
             t.x += t.vx; if (t.x - t.r < 4 || t.x + t.r > ac.width - 4) t.vx *= -1;
             if (!t.hit && Math.hypot(ball.x - t.x, ball.y - t.y) < ball.r + t.r) { t.hit = true; hits++; ball.vy *= -1; playTouchChime(780); const hc = document.getElementById('ark-hit-cnt'); if (hc) hc.textContent = hits; }
@@ -1607,8 +1812,69 @@
           });
           actx.fillStyle = '#db2777'; actx.beginPath(); actx.roundRect(padX, ac.height - 14, padW, 7, 4); actx.fill();
           actx.fillStyle = '#0284c7'; actx.beginPath(); actx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); actx.fill();
-          if (hits >= 4) winGameRound('Arkanoid 4 Hewan GIF');
+          if (hits >= goalHits) winGameRound('Arkanoid Hewan GIF', num);
         }, 25);
+      } else if (num === 12) {
+        const cluePool = [
+          { clue: '🍓 + 🍰 + 🍓', ans: '🍓', opts: ['🍓','🍰','🥛','🍎'] },
+          { clue: '🌸 + ⭐ + 🌸', ans: '🌸', opts: ['🌸','⭐','🦋','💖'] },
+          { clue: '🦋 + 🦋 + 💖', ans: '🦋', opts: ['🦋','💖','🍓','🍀'] },
+          { clue: '⭐ + 🍀 + ⭐', ans: '⭐', opts: ['⭐','🍀','🍰','🌙'] }
+        ];
+        const q = cluePool[(lv + Math.floor(Math.random() * cluePool.length)) % cluePool.length];
+        stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-1">Emoji mana yang paling sering muncul?</p><div class="text-2xl my-2">${q.clue}</div><div class="grid grid-cols-2 gap-2 w-full">${q.opts.map(o => `<button type="button" onclick="if('${o}'==='${q.ans}')winGameRound('Tebak Emoji',${num});else alert('Coba perhatikan lagi!');" class="p-2 bg-white rounded-xl border text-xl">${o}</button>`).join('')}</div>`;
+      } else if (num === 13) {
+        const targetTaps = 3 + Math.ceil(lv * 0.5);
+        gState = { hits: 0, need: targetTaps, gameId: num };
+        stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-2">Tap bintang bergerak <span id="ref-cnt">0</span>/${targetTaps} kali!</p><div id="ref-box" class="relative w-full h-32 rounded-2xl bg-white border border-yellow-200 overflow-hidden"><button type="button" id="ref-star" onclick="tapRefStar()" class="absolute text-2xl transition-all duration-150" style="left:45%;top:40%;">⭐</button></div>`;
+        const moveStar = () => {
+          const st = document.getElementById('ref-star');
+          if (!st) return;
+          st.style.left = (10 + Math.random() * 75) + '%';
+          st.style.top = (10 + Math.random() * 70) + '%';
+        };
+        const iv = setInterval(moveStar, Math.max(420, 1050 - lv * 60));
+        gameTimeoutIds.push(iv);
+      } else if (num === 14) {
+        const dirs = [
+          { icon: '⬆️', label: 'ATAS' },
+          { icon: '⬇️', label: 'BAWAH' },
+          { icon: '⬅️', label: 'KIRI' },
+          { icon: '➡️', label: 'KANAN' }
+        ];
+        const len = Math.min(6, 2 + Math.ceil(lv * 0.4));
+        const seq = Array.from({ length: len }, () => dirs[Math.floor(Math.random() * dirs.length)]);
+        gState = { seq, idx: 0, gameId: num };
+        stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-1">Ingat arah panah:</p><div class="text-2xl my-2">${seq.map(d => d.icon).join(' ')}</div>`;
+        scheduleGameTimeout(() => {
+          stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-2">Tekan arah berurutan:</p><div class="grid grid-cols-2 gap-2 w-full">${dirs.map(d => `<button type="button" onclick="pressDir('${d.icon}')" class="p-2 bg-white rounded-xl border text-xs font-bold">${d.icon} ${d.label}</button>`).join('')}</div>`;
+        }, Math.max(1400, 2600 - lv * 110));
+      } else if (num === 15) {
+        const x = Math.floor(2 + lv + Math.random() * 7);
+        const y = Math.floor(2 + lv + Math.random() * 7);
+        const z = Math.floor(1 + Math.random() * 5);
+        const ans = x + y - z;
+        stage.innerHTML = `${hdr}<p class="text-xs font-bold mb-2">Hitung cepat:</p><div class="text-xl font-bold accent-text my-2">${x} + ${y} - ${z} = ?</div><input id="hc-inp" type="number" class="w-28 text-center text-lg rounded-xl border py-1 mb-2" /><button type="button" onclick="if(parseInt(document.getElementById('hc-inp').value)===${ans})winGameRound('Hitung Cepat',${num});else alert('Coba hitung lagi!');" class="accent-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl">Jawab</button>`;
+      }
+    }
+
+    function tapRefStar() {
+      gState.hits++;
+      playTouchChime(820);
+      const c = document.getElementById('ref-cnt');
+      if (c) c.textContent = gState.hits;
+      if (gState.hits >= gState.need) winGameRound('Refleks Bintang', gState.gameId);
+    }
+
+    function pressDir(ic) {
+      if (!gState.seq) return;
+      if (ic === gState.seq[gState.idx].icon) {
+        gState.idx++;
+        playTouchChime(580 + gState.idx * 60);
+        if (gState.idx >= gState.seq.length) winGameRound('Arah Panah', gState.gameId);
+      } else {
+        alert('Arah kurang tepat, ulangi lagi ya!');
+        startMiniGame(gState.gameId);
       }
     }
 
@@ -1620,39 +1886,39 @@
         const [a, c] = gState.open, ba = document.getElementById('mc-' + a), bc = document.getElementById('mc-' + c);
         if (gState.items[a] === gState.items[c]) {
           ba.dataset.done = '1'; bc.dataset.done = '1'; gState.matched++; gState.open = [];
-          if (gState.matched === 4) winGameRound('Cocok Kartu');
+          if (gState.matched === gState.targetPairs) winGameRound('Cocok Kartu', gState.gameId);
         } else {
-          setTimeout(() => { ba.textContent = '❓'; bc.textContent = '❓'; gState.open = []; }, 650);
+          scheduleGameTimeout(() => { ba.textContent = '❓'; bc.textContent = '❓'; gState.open = []; }, 600);
         }
       }
     }
     function pressSim(i) {
       if (gState.locked) return;
       const b = document.getElementById('sim-' + i);
-      if (b) { b.classList.remove('opacity-40'); setTimeout(() => b.classList.add('opacity-40'), 220); }
+      if (b) { b.classList.remove('opacity-40'); scheduleGameTimeout(() => b.classList.add('opacity-40'), 220); }
       playTouchChime(440 + i * 110);
-      if (i === gState.seq[gState.step]) { gState.step++; if (gState.step === gState.seq.length) winGameRound('Simon Warna'); }
-      else { alert('Urutan kurang tepat, ulangi lagi ya!'); startMiniGame(2); }
+      if (i === gState.seq[gState.step]) { gState.step++; if (gState.step === gState.seq.length) winGameRound('Simon Warna', gState.gameId); }
+      else { alert('Urutan kurang tepat, ulangi lagi ya!'); startMiniGame(gState.gameId); }
     }
     function pickShop(btn, ic) {
       if (gState.picked.includes(ic)) return;
       if (gState.want.includes(ic)) {
         btn.classList.add('bg-emerald-100', 'border-emerald-400'); gState.picked.push(ic);
-        if (gState.picked.length === 3) winGameRound('Belanja Hewan');
-      } else { alert('Itu bukan pesanan tadi, coba lagi!'); startMiniGame(4); }
+        if (gState.picked.length === gState.want.length) winGameRound('Belanja Hewan', gState.gameId);
+      } else { alert('Itu bukan pesanan tadi, coba lagi!'); startMiniGame(gState.gameId); }
     }
     function pressRev(btn, ic) {
       if (ic === gState.rev[gState.idx]) {
         btn.classList.add('bg-pink-100', 'border-pink-400'); gState.idx++;
-        if (gState.idx === gState.rev.length) winGameRound('Urutan Balik');
-      } else { alert('Bukan urutan balik yang ini, coba lagi!'); startMiniGame(6); }
+        if (gState.idx === gState.rev.length) winGameRound('Urutan Balik', gState.gameId);
+      } else { alert('Bukan urutan balik yang ini, coba lagi!'); startMiniGame(gState.gameId); }
     }
     function tapGrid(btn, i) {
       if (gState.found.includes(i)) return;
       if (gState.lit.includes(i)) {
         btn.classList.add('bg-pink-400'); gState.found.push(i);
-        if (gState.found.length === 3) winGameRound('Kotak Nyala');
-      } else { alert('Kotak ini tidak menyala tadi!'); startMiniGame(7); }
+        if (gState.found.length === gState.target) winGameRound('Kotak Nyala', gState.gameId);
+      } else { alert('Kotak ini tidak menyala tadi!'); startMiniGame(gState.gameId); }
     }
 
     let songsList = [], currentSongIdx = 0, isShuffle = false, loopMode = 'all';
@@ -1673,12 +1939,13 @@
       let decoded = String(rawName || '');
       try { decoded = decodeURIComponent(decoded); } catch (e) {}
       const noExt = decoded.replace(/\.[^/.]+$/, '').trim();
-      const idMatch = noExt.match(/^song_(\d+)(_\d+)?[\s_-]*(.*)$/i);
-      if (idMatch) {
-        const ts = idMatch[1];
-        const part = idMatch[2] ? ` #${idMatch[2].slice(1)}` : '';
-        const extra = (idMatch[3] || '').replace(/[_-]+/g, ' ').trim();
-        return extra ? `${extra}${part}` : `Lagu #${ts.slice(-6)}${part}`;
+      const idMatch = noExt.match(/^song_\d+(_\d+)?[\s_-]+(.+)$/i);
+      if (idMatch && idMatch[2]) {
+        return idMatch[2].replace(/[_-]+/g, ' ').trim();
+      }
+      const pureId = noExt.match(/^song_(\d+)(_\d+)?$/i);
+      if (pureId) {
+        return `Lagu #${pureId[1].slice(-6)}${pureId[2] ? ' #' + pureId[2].slice(1) : ''}`;
       }
       const clean = noExt.replace(/[_-]+/g, ' ').trim();
       return clean || 'Lagu Favorit';
@@ -1767,7 +2034,9 @@
       if (!files.length) return alert('Pilih minimal 1 file lagu dulu ya!');
       const btn = document.getElementById('child-upload-song-btn'); btn.disabled = true;
       for (let i = 0; i < files.length; i++) {
-        const f = files[i], clean = f.name.replace(/[^a-zA-Z0-9._-]/g, '_'), path = `song_${Date.now()}_${i}_${clean}`;
+        const f = files[i];
+        const clean = f.name.replace(/[^a-zA-Z0-9._ -]/g, '_').replace(/\s+/g, '_');
+        const path = `song_${Date.now()}_${i}_${clean}`;
         btn.textContent = `⏳ Mengunggah ${i + 1}/${files.length}...`;
         await db.storage.from('diary-media').upload(path, f);
       }
