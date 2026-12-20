@@ -671,6 +671,30 @@
           ✕
         </button>
       </div>
+      <!-- Koneksi ke APEX HUB Arena (Mabar / PvP Lintas Website) -->
+      <div class="rounded-2xl p-3 bg-gradient-to-r from-pink-100/90 via-purple-100/90 to-sky-100/90 border border-purple-200 shadow-sm space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-extrabold text-purple-800 leading-tight">⚔️ Main Bareng di APEX Arena</p>
+            <p class="text-[9.5px] text-purple-600/90">Terhubung langsung • Data diary tetap pribadi</p>
+          </div>
+          <button type="button" onclick="apexOpenArena()"
+             class="shrink-0 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 text-white text-[10px] font-extrabold shadow active:scale-95 transition">
+            Buka Arena ↗
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <input id="apex-room-input" type="text" maxlength="8" placeholder="Kode Room"
+                 class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-white/90 border border-purple-200 text-[10.5px] font-bold text-purple-900 placeholder:text-purple-300 uppercase focus:outline-none focus:ring-2 focus:ring-purple-300" />
+          <button type="button" onclick="apexGenRoom()" class="px-2 py-1.5 rounded-xl bg-white border border-purple-200 text-[10px] font-bold text-purple-700 active:scale-95" title="Acak Kode">🎲</button>
+          <button type="button" onclick="apexCopyInvite()" class="px-2 py-1.5 rounded-xl bg-white border border-purple-200 text-[10px] font-bold text-purple-700 active:scale-95" title="Salin Link Room">📋</button>
+          <button type="button" onclick="apexJoinRoom()" class="px-2.5 py-1.5 rounded-xl bg-purple-600 text-white text-[10px] font-extrabold shadow active:scale-95">Gas Mabar</button>
+        </div>
+        <div id="apex-link-fallback" class="hidden rounded-xl bg-white/90 border border-purple-200 p-2 text-left space-y-1">
+          <p class="text-[9.5px] font-bold text-purple-700">Jika tab baru diblokir preview, salin link ini atau buka langsung di browser:</p>
+          <input id="apex-link-url" type="text" readonly class="w-full px-2 py-1 rounded-lg bg-purple-50 border border-purple-100 text-[9.5px] text-purple-900 font-semibold" />
+        </div>
+      </div>
       <div id="game-menu-grid" class="grid grid-cols-2 gap-1.5 max-h-40 overflow-y-auto pr-0.5"></div>
       <div
         id="game-stage"
@@ -2451,6 +2475,53 @@ ${tags}` : content) : tags, mood: selectedMood, media_url: mediaUrl, media_type:
       const c1 = getComputedStyle(document.body).getPropertyValue('--art-c1').trim() || '#f472b6', c2 = getComputedStyle(document.body).getPropertyValue('--art-c2').trim() || '#c084fc';
       const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='${c1}'/><stop offset='100%' stop-color='${c2}'/></linearGradient></defs><rect width='512' height='512' rx='96' fill='url(#g)'/><circle cx='256' cy='218' r='92' fill='rgba(255,255,255,0.25)'/><text x='256' y='248' text-anchor='middle' font-size='112'>🎀</text><text x='256' y='356' text-anchor='middle' font-size='40' font-family='sans-serif' font-weight='bold' fill='#ffffff'>My Sweet Diary</text></svg>`;
       if ('mediaSession' in navigator && navigator.mediaSession) navigator.mediaSession.metadata = new MediaMetadata({ title: document.getElementById('song-title').textContent || 'My Sweet Diary', artist: 'Vardomseas', album: 'Sweet Diary', artwork: [{ src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg), sizes: '512x512', type: 'image/svg+xml' }] });
+    }
+    // === Koneksi ke APEX HUB Arena (URL Parameter + Room PvP) ===
+    const APEX_HUB_BASE = 'https://sabathuza.github.io/apex-hub/';
+    function apexGetRoomUrl(roomCode) {
+      const code = String(roomCode || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const base = `${APEX_HUB_BASE}?mode=games&theme=pastel`;
+      return code ? `${base}&room=${encodeURIComponent(code)}` : base;
+    }
+    function apexGenRoom() {
+      const code = String(Math.floor(1000 + Math.random() * 9000));
+      const inp = document.getElementById('apex-room-input');
+      if (inp) inp.value = code;
+      return code;
+    }
+    function apexCopyInvite() {
+      const inp = document.getElementById('apex-room-input');
+      let code = inp ? inp.value.trim() : '';
+      if (!code) code = apexGenRoom();
+      const url = apexGetRoomUrl(code);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => alert(`Link Room ${code} disalin!\n${url}`)).catch(() => prompt('Salin link ini:', url));
+      } else {
+        prompt('Salin link ini:', url);
+      }
+    }
+    function apexLaunchUrl(url) {
+      let opened = null;
+      try { opened = window.open(url, '_blank', 'noopener,noreferrer'); } catch (e) {}
+      if (!opened) {
+        const box = document.getElementById('apex-link-fallback');
+        const out = document.getElementById('apex-link-url');
+        if (box && out) {
+          out.value = url;
+          box.classList.remove('hidden');
+          try { out.select(); } catch (e) {}
+        }
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url); } catch (e) {}
+      }
+    }
+    function apexOpenArena() {
+      apexLaunchUrl(apexGetRoomUrl(''));
+    }
+    function apexJoinRoom() {
+      const inp = document.getElementById('apex-room-input');
+      let code = inp ? inp.value.trim() : '';
+      if (!code) code = apexGenRoom();
+      apexLaunchUrl(apexGetRoomUrl(code));
     }
     function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
     document.getElementById('today-date').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
