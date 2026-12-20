@@ -564,6 +564,81 @@
     </footer>
   </main>
 
+  <!-- Floating Controls Modal (Monster & Ikan Melayang) -->
+  <div id="float-cfg-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border-2 border-sky-200 space-y-3">
+      <div class="flex items-center justify-between border-b border-sky-100 pb-2">
+        <h3 class="font-bold text-sm text-sky-700">🫧 Atur Monster &amp; Ikan Melayang</h3>
+        <button type="button" onclick="document.getElementById('float-cfg-modal').classList.add('hidden')" class="text-gray-400 font-bold text-lg">✕</button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div class="flex items-center justify-between bg-sky-50 px-3 py-2 rounded-xl">
+          <span class="font-bold text-sky-800">🐬 Ikan / Lumba-Lumba</span>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input id="cfg-fish-on" type="checkbox" checked onchange="saveFloatCfg()" class="accent-sky-500 w-4 h-4" />
+            <span class="text-[10px] font-bold">ON</span>
+          </label>
+        </div>
+        <div class="px-1">
+          <div class="flex justify-between text-[10px] font-bold text-gray-600">
+            <span>Jumlah Ikan</span><span id="cfg-fish-cnt-lbl">5</span>
+          </div>
+          <input id="cfg-fish-cnt" type="range" min="0" max="5" value="5" oninput="saveFloatCfg()" class="w-full accent-sky-500" />
+        </div>
+        <div class="pt-1 border-t border-gray-100 space-y-1.5">
+          <p class="text-[10px] font-bold text-gray-500 uppercase">Pilih Monster Melayang</p>
+          <div id="cfg-monster-list" class="grid grid-cols-2 gap-1.5"></div>
+        </div>
+        <div class="px-1">
+          <div class="flex justify-between text-[10px] font-bold text-gray-600">
+            <span>Maksimal Monster Aktif</span><span id="cfg-mon-cnt-lbl">4</span>
+          </div>
+          <input id="cfg-mon-cnt" type="range" min="0" max="4" value="4" oninput="saveFloatCfg()" class="w-full accent-pink-500" />
+        </div>
+      </div>
+      <button type="button" onclick="document.getElementById('float-cfg-modal').classList.add('hidden')" class="w-full accent-btn text-white text-xs font-bold py-2 rounded-2xl shadow">Simpan &amp; Tutup</button>
+    </div>
+  </div>
+
+  <!-- Relaxation Sound Mixer Modal (Background-Friendly with MediaSession) -->
+  <div id="relax-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border-2 border-indigo-200 space-y-3">
+      <div class="flex items-center justify-between border-b border-indigo-100 pb-2">
+        <div>
+          <h3 class="font-bold text-sm text-indigo-700">🌙 Suara Relaksasi</h3>
+          <p class="text-[10px] text-gray-500">Dirancang tetap jalan saat layar mati (MediaSession)</p>
+        </div>
+        <button type="button" onclick="document.getElementById('relax-modal').classList.add('hidden')" class="text-gray-400 font-bold text-lg">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <button type="button" data-relax="rain" onclick="toggleRelaxSound('rain')" class="relax-btn px-3 py-2.5 rounded-2xl border border-indigo-200 bg-indigo-50/70 font-bold text-indigo-800">🌧️ Hujan Lembut</button>
+        <button type="button" data-relax="wave" onclick="toggleRelaxSound('wave')" class="relax-btn px-3 py-2.5 rounded-2xl border border-sky-200 bg-sky-50/70 font-bold text-sky-800">🌊 Ombak Tenang</button>
+        <button type="button" data-relax="wind" onclick="toggleRelaxSound('wind')" class="relax-btn px-3 py-2.5 rounded-2xl border border-emerald-200 bg-emerald-50/70 font-bold text-emerald-800">🍃 Angin Malam</button>
+        <button type="button" data-relax="lullaby" onclick="toggleRelaxSound('lullaby')" class="relax-btn px-3 py-2.5 rounded-2xl border border-purple-200 bg-purple-50/70 font-bold text-purple-800">✨ Lullaby Hangat</button>
+      </div>
+      <div class="space-y-1">
+        <div class="flex justify-between text-[10px] font-bold text-gray-600">
+          <span>Volume</span><span id="relax-vol-lbl">60%</span>
+        </div>
+        <input id="relax-vol" type="range" min="0" max="100" value="60" oninput="setRelaxVol(this.value)" class="w-full accent-indigo-500" />
+      </div>
+      <div class="flex items-center justify-between gap-1.5 text-[10px]">
+        <span class="font-bold text-gray-500">Timer Tidur:</span>
+        <button type="button" onclick="setRelaxTimer(15)" class="px-2 py-1 rounded-lg bg-gray-100 font-bold text-gray-700">15m</button>
+        <button type="button" onclick="setRelaxTimer(30)" class="px-2 py-1 rounded-lg bg-gray-100 font-bold text-gray-700">30m</button>
+        <button type="button" onclick="setRelaxTimer(60)" class="px-2 py-1 rounded-lg bg-gray-100 font-bold text-gray-700">60m</button>
+        <button type="button" onclick="stopAllRelax()" class="px-2.5 py-1 rounded-lg bg-rose-100 font-bold text-rose-600">Stop</button>
+      </div>
+      <p id="relax-status" class="text-[10px] text-center font-semibold text-indigo-600">Pilih suara untuk mulai bersantai</p>
+    </div>
+  </div>
+
+  <!-- Quick Floating Dock Buttons (Atur Monster/Ikan & Suara Relaksasi) -->
+  <div class="fixed right-2.5 bottom-20 z-40 flex flex-col gap-1.5">
+    <button type="button" onclick="if(isAppLocked())return;openRelaxModal()" title="Suara Relaksasi" class="w-10 h-10 rounded-full bg-indigo-500/90 text-white shadow-lg border border-white/70 flex items-center justify-center text-base active:scale-95">🌙</button>
+    <button type="button" onclick="if(isAppLocked())return;openFloatCfgModal()" title="Atur Monster & Ikan" class="w-10 h-10 rounded-full bg-sky-500/90 text-white shadow-lg border border-white/70 flex items-center justify-center text-base active:scale-95">🫧</button>
+  </div>
+
   <div
     id="ocean-overlay-wrap"
     class="fixed inset-0 z-10 pointer-events-none overflow-hidden"
@@ -682,6 +757,16 @@
              class="shrink-0 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 text-white text-[10px] font-extrabold shadow active:scale-95 transition">
             Buka Arena ↗
           </button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-[9.5px] font-bold text-purple-700 shrink-0">Hero:</span>
+          <select id="apex-hero-select" class="flex-1 min-w-0 px-2 py-1 rounded-xl bg-white/90 border border-purple-200 text-[10px] font-bold text-purple-900 focus:outline-none">
+            <option value="mochi">🦋 Mochi Kepak</option>
+            <option value="pipi">🔥 Pipi Api</option>
+            <option value="bunga">🌸 Bunga Peri</option>
+            <option value="kiki">✨ Kiki Ceria</option>
+            <option value="dolphin">🐬 Lumba-Lumba</option>
+          </select>
         </div>
         <div class="flex items-center gap-1.5">
           <input id="apex-room-input" type="text" maxlength="8" placeholder="Kode Room"
@@ -820,6 +905,14 @@
             <button type="button" onclick="changeGuardianPin()" class="bg-gray-700 text-white text-xs font-bold px-4 py-1.5 rounded-xl">Ubah</button>
           </div>
         </div>
+        <div class="bg-pink-50/70 p-3 rounded-2xl border border-pink-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-gray-700">🕒 Riwayat Kunjungan &amp; Durasi</span>
+            <button type="button" onclick="clearVisitLogs()" class="text-[10px] font-bold text-rose-500 underline">Hapus</button>
+          </div>
+          <p id="visit-summary" class="text-[10px] text-gray-500">Memuat riwayat...</p>
+          <div id="visit-log-list" class="max-h-36 overflow-y-auto space-y-1 pr-1 text-[10px]"></div>
+        </div>
         <button type="button" onclick="resetSeaPinByGuardian()" class="w-full bg-amber-100 text-amber-700 text-xs font-bold py-2 rounded-xl">
           🔄 Reset PIN Sea ke 0000
         </button>
@@ -841,7 +934,7 @@
     };
 
     let seaPin = localStorage.getItem('diary_sea_pin') || '0000';
-    let guardianPin = '1234';
+    let guardianPin = localStorage.getItem('diary_guardian_pin') || '1234';
 
     function isAppLocked() {
       const el = document.getElementById('lock-screen');
@@ -1968,14 +2061,26 @@
       } else { alert('Kotak ini tidak menyala tadi!'); startMiniGame(gState.gameId); }
     }
 
-    let songsList = [], currentSongIdx = 0, isShuffle = false, loopMode = 'all';
+    let songsList = [], currentSongIdx = 0, isShuffle = (localStorage.getItem('diary_music_shuffle') === '1'), loopMode = 'all';
     const audioEl = document.getElementById('bg-audio');
     function openPlaylistModal() { document.getElementById('playlist-modal').classList.remove('hidden'); renderPlaylistModal(); }
     function closePlaylistModal() { document.getElementById('playlist-modal').classList.add('hidden'); }
+    function applyShuffleBtnUI() {
+      const b = document.getElementById('shuffle-btn');
+      if (!b) return;
+      b.classList.remove('bg-white', 'bg-pink-100', 'bg-pink-500', 'text-white', 'text-gray-400', 'accent-text', 'ring-2', 'ring-pink-300', 'border-pink-500', 'border-pink-100', 'shadow');
+      if (isShuffle) {
+        b.classList.add('bg-pink-500', 'text-white', 'border-pink-500', 'ring-2', 'ring-pink-300', 'shadow');
+        b.title = 'Acak Lagu: AKTIF';
+      } else {
+        b.classList.add('bg-white', 'text-gray-400', 'border-pink-100');
+        b.title = 'Acak Lagu: NONAKTIF';
+      }
+    }
     function toggleShuffle() {
       isShuffle = !isShuffle;
-      const b = document.getElementById('shuffle-btn');
-      b.classList.toggle('bg-pink-100', isShuffle); b.classList.toggle('accent-text', isShuffle); b.classList.toggle('text-gray-400', !isShuffle);
+      localStorage.setItem('diary_music_shuffle', isShuffle ? '1' : '0');
+      applyShuffleBtnUI();
     }
     function cycleLoopMode() {
       loopMode = loopMode === 'all' ? 'one' : (loopMode === 'one' ? 'off' : 'all');
@@ -2073,7 +2178,7 @@
     }
     audioEl.addEventListener('ended', () => {
       if (loopMode === 'one') { audioEl.currentTime = 0; audioEl.play().catch(() => {}); }
-      else if (loopMode === 'all') { nextSong(); }
+      else if (loopMode === 'all' || isShuffle) { nextSong(); }
       else { updatePlayUI(false); }
     });
     async function uploadMultipleSongs() {
@@ -2466,10 +2571,23 @@ ${tags}` : content) : tags, mood: selectedMood, media_url: mediaUrl, media_type:
     });
     function closeGuardianModal() { document.getElementById('guardian-modal').classList.add('hidden'); }
     function verifyGuardianPin() {
-      if (document.getElementById('pin-input').value === guardianPin) { document.getElementById('pin-gate').classList.add('hidden'); document.getElementById('guardian-panel').classList.remove('hidden'); }
-      else alert('PIN Master salah!');
+      const master = String(localStorage.getItem('diary_guardian_pin') || guardianPin || '1234').trim();
+      const val = String(document.getElementById('pin-input').value || '').trim();
+      if (val === master) {
+        guardianPin = master;
+        document.getElementById('pin-gate').classList.add('hidden');
+        document.getElementById('guardian-panel').classList.remove('hidden');
+        renderVisitLogs();
+      } else alert('PIN Master salah!');
     }
-    function changeGuardianPin() { const np = document.getElementById('new-pin-input').value.trim(); if (!np) return; guardianPin = np; alert('PIN Master diubah!'); }
+    function changeGuardianPin() {
+      const np = document.getElementById('new-pin-input').value.trim();
+      if (!/^\d{4,6}$/.test(np)) return alert('PIN Master harus 4-6 digit angka ya!');
+      guardianPin = np;
+      localStorage.setItem('diary_guardian_pin', np);
+      document.getElementById('new-pin-input').value = '';
+      alert('PIN Master baru berhasil disimpan!');
+    }
     function resetSeaPinByGuardian() { seaPin = '0000'; localStorage.setItem('diary_sea_pin', '0000'); alert('PIN Sea direset ke 0000'); }
     function updateLockscreenArtwork() {
       const c1 = getComputedStyle(document.body).getPropertyValue('--art-c1').trim() || '#f472b6', c2 = getComputedStyle(document.body).getPropertyValue('--art-c2').trim() || '#c084fc';
@@ -2480,8 +2598,15 @@ ${tags}` : content) : tags, mood: selectedMood, media_url: mediaUrl, media_type:
     const APEX_HUB_BASE = 'https://sabathuza.github.io/apex-hub/';
     function apexGetRoomUrl(roomCode) {
       const code = String(roomCode || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-      const base = `${APEX_HUB_BASE}?mode=games&theme=pastel`;
-      return code ? `${base}&room=${encodeURIComponent(code)}` : base;
+      const sel = document.getElementById('apex-hero-select');
+      const heroKey = sel ? sel.value : 'mochi';
+      const heroObj = (typeof wildPets !== 'undefined' ? wildPets.find(p => p.id === heroKey) : null) || null;
+      const heroName = heroObj ? heroObj.name : (heroKey === 'dolphin' ? 'Lumba-Lumba' : 'Mochi Kepak');
+      const heroGif = (typeof PET_GIFS !== 'undefined' && PET_GIFS[heroKey]) ? PET_GIFS[heroKey] : '';
+      let url = `${APEX_HUB_BASE}?mode=games&theme=pastel`;
+      if (code) url += `&room=${encodeURIComponent(code)}`;
+      if (heroGif) url += `&heroName=${encodeURIComponent(heroName)}&heroGif=${encodeURIComponent(heroGif)}`;
+      return url;
     }
     function apexGenRoom() {
       const code = String(Math.floor(1000 + Math.random() * 9000));
@@ -2527,7 +2652,214 @@ ${tags}` : content) : tags, mood: selectedMood, media_url: mediaUrl, media_type:
     document.getElementById('today-date').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
     setTheme(localStorage.getItem('diary_theme') || '', true);
     if (localStorage.getItem('diary_auto_theme') === 'on') toggleAutoTheme();
-    updateSfxIcon(); nextQuote(); renderTodos(); renderCheckinUI(); updateFoodUI(); initDolphinGifs(); buildRoamingArena(); renderTreeFruits(); loadDiaries(); loadSongs();
+    // === Riwayat Kunjungan & Durasi (di dalam Panel PIN Master) ===
+    const VISIT_LOG_KEY = 'diary_visit_logs';
+    let visitLogs = [];
+    try { visitLogs = JSON.parse(localStorage.getItem(VISIT_LOG_KEY) || '[]'); } catch (e) { visitLogs = []; }
+    const currentVisitId = Date.now();
+    const currentVisit = {
+      id: currentVisitId,
+      at: new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+      sec: 0
+    };
+    visitLogs.unshift(currentVisit);
+    if (visitLogs.length > 30) visitLogs = visitLogs.slice(0, 30);
+    localStorage.setItem(VISIT_LOG_KEY, JSON.stringify(visitLogs));
+    function fmtDur(sec) {
+      const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+      return m > 0 ? `${m}m ${s}d` : `${s}d`;
+    }
+    function renderVisitLogs() {
+      const sum = document.getElementById('visit-summary');
+      const list = document.getElementById('visit-log-list');
+      if (!sum || !list) return;
+      const totalSec = visitLogs.reduce((a, b) => a + (Number(b.sec) || 0), 0);
+      sum.textContent = `Total ${visitLogs.length} kunjungan • Total durasi ${fmtDur(totalSec)}`;
+      list.innerHTML = visitLogs.map((v, i) =>
+        `<div class="flex justify-between items-center bg-white rounded-lg px-2 py-1 border border-pink-100">
+          <span class="font-semibold text-gray-700">${i === 0 ? '🟢 ' : ''}${escapeHtml(v.at)}</span>
+          <span class="font-bold text-pink-600">${fmtDur(v.sec || 0)}</span>
+        </div>`
+      ).join('');
+    }
+    function clearVisitLogs() {
+      if (!confirm('Hapus semua riwayat kunjungan?')) return;
+      visitLogs = [currentVisit];
+      localStorage.setItem(VISIT_LOG_KEY, JSON.stringify(visitLogs));
+      renderVisitLogs();
+    }
+    setInterval(() => {
+      if (!document.hidden) {
+        currentVisit.sec += 5;
+        localStorage.setItem(VISIT_LOG_KEY, JSON.stringify(visitLogs));
+      }
+    }, 5000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) localStorage.setItem(VISIT_LOG_KEY, JSON.stringify(visitLogs));
+    });
+
+    // === Pengaturan Monster & Ikan Melayang (ON/OFF + Jumlah) ===
+    const FLOAT_CFG_KEY = 'diary_float_cfg';
+    let floatCfg = { fishOn: true, fishCount: 5, monCount: 4, enabledMons: { mochi: true, pipi: true, bunga: true, kiki: true } };
+    try {
+      const saved = JSON.parse(localStorage.getItem(FLOAT_CFG_KEY) || '{}');
+      if (typeof saved.fishOn === 'boolean') floatCfg.fishOn = saved.fishOn;
+      if (typeof saved.fishCount === 'number') floatCfg.fishCount = saved.fishCount;
+      if (typeof saved.monCount === 'number') floatCfg.monCount = saved.monCount;
+      if (saved.enabledMons && typeof saved.enabledMons === 'object') floatCfg.enabledMons = { ...floatCfg.enabledMons, ...saved.enabledMons };
+    } catch (e) {}
+    function applyFloatCfg() {
+      const layer = document.getElementById('dolphin-gif-layer');
+      if (layer) {
+        const imgs = layer.querySelectorAll('img');
+        imgs.forEach((im, idx) => {
+          im.style.display = (floatCfg.fishOn && idx < floatCfg.fishCount) ? '' : 'none';
+        });
+      }
+      if (typeof wildPets !== 'undefined') {
+        let shown = 0;
+        wildPets.forEach((p, idx) => {
+          const wrap = document.getElementById(`wpet-wrap-${idx}`);
+          if (!wrap) return;
+          const allow = Boolean(floatCfg.enabledMons[p.id]) && shown < floatCfg.monCount;
+          if (allow) shown++;
+          wrap.style.display = allow ? '' : 'none';
+        });
+      }
+    }
+    function openFloatCfgModal() {
+      document.getElementById('cfg-fish-on').checked = floatCfg.fishOn;
+      document.getElementById('cfg-fish-cnt').value = floatCfg.fishCount;
+      document.getElementById('cfg-fish-cnt-lbl').textContent = floatCfg.fishCount;
+      document.getElementById('cfg-mon-cnt').value = floatCfg.monCount;
+      document.getElementById('cfg-mon-cnt-lbl').textContent = floatCfg.monCount;
+      const list = document.getElementById('cfg-monster-list');
+      if (list && typeof wildPets !== 'undefined') {
+        list.innerHTML = wildPets.map(p => `
+          <label class="flex items-center justify-between bg-pink-50 px-2.5 py-1.5 rounded-xl cursor-pointer">
+            <span class="font-bold text-gray-700 truncate text-[10px]">${escapeHtml(p.short || p.name)}</span>
+            <input type="checkbox" ${floatCfg.enabledMons[p.id] ? 'checked' : ''} onchange="floatCfg.enabledMons['${p.id}']=this.checked;saveFloatCfg()" class="accent-pink-500 w-3.5 h-3.5" />
+          </label>
+        `).join('');
+      }
+      document.getElementById('float-cfg-modal').classList.remove('hidden');
+    }
+    function saveFloatCfg() {
+      floatCfg.fishOn = document.getElementById('cfg-fish-on').checked;
+      floatCfg.fishCount = parseInt(document.getElementById('cfg-fish-cnt').value, 10) || 0;
+      floatCfg.monCount = parseInt(document.getElementById('cfg-mon-cnt').value, 10) || 0;
+      document.getElementById('cfg-fish-cnt-lbl').textContent = floatCfg.fishCount;
+      document.getElementById('cfg-mon-cnt-lbl').textContent = floatCfg.monCount;
+      localStorage.setItem(FLOAT_CFG_KEY, JSON.stringify(floatCfg));
+      applyFloatCfg();
+    }
+
+    // === Suara Relaksasi (Web Audio + MediaSession agar tetap jalan saat layar mati) ===
+    let relaxCtx = null, relaxMaster = null, relaxActive = null, relaxNodes = [], relaxTimerId = null, relaxKeepAudio = null;
+    function openRelaxModal() { document.getElementById('relax-modal').classList.remove('hidden'); }
+    function ensureRelaxCtx() {
+      if (!relaxCtx) {
+        relaxCtx = new (window.AudioContext || window.webkitAudioContext)();
+        relaxMaster = relaxCtx.createGain();
+        relaxMaster.gain.value = 0.6;
+        relaxMaster.connect(relaxCtx.destination);
+      }
+      if (relaxCtx.state === 'suspended') relaxCtx.resume().catch(() => {});
+      if (!relaxKeepAudio) {
+        try {
+          relaxKeepAudio = document.createElement('audio');
+          relaxKeepAudio.loop = true;
+          relaxKeepAudio.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+          relaxKeepAudio.volume = 0.01;
+          document.body.appendChild(relaxKeepAudio);
+        } catch (e) {}
+      }
+      return relaxCtx;
+    }
+    function makeNoiseBuffer(ctx, pink) {
+      const len = ctx.sampleRate * 3;
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        if (pink) { b0 = 0.997 * b0 + w * 0.029; b1 = 0.985 * b1 + w * 0.032; b2 = 0.950 * b2 + w * 0.048; data[i] = (b0 + b1 + b2 + w * 0.18) * 0.7; }
+        else data[i] = w * 0.5;
+      }
+      return buf;
+    }
+    function stopAllRelax() {
+      relaxNodes.forEach(n => { try { n.stop && n.stop(); n.disconnect && n.disconnect(); } catch (e) {} });
+      relaxNodes = [];
+      relaxActive = null;
+      if (relaxTimerId) { clearTimeout(relaxTimerId); relaxTimerId = null; }
+      if (relaxKeepAudio) { try { relaxKeepAudio.pause(); } catch (e) {} }
+      document.querySelectorAll('.relax-btn').forEach(b => b.classList.remove('ring-2', 'ring-indigo-400', 'bg-indigo-600', 'text-white'));
+      const st = document.getElementById('relax-status');
+      if (st) st.textContent = 'Suara relaksasi dihentikan';
+      try { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
+    }
+    function toggleRelaxSound(kind) {
+      if (relaxActive === kind) return stopAllRelax();
+      stopAllRelax();
+      const ctx = ensureRelaxCtx();
+      relaxActive = kind;
+      if (relaxKeepAudio) relaxKeepAudio.play().catch(() => {});
+      const labels = { rain: 'Hujan Lembut', wave: 'Ombak Tenang', wind: 'Angin Malam', lullaby: 'Lullaby Hangat' };
+      if (kind === 'rain' || kind === 'wave' || kind === 'wind') {
+        const src = ctx.createBufferSource();
+        src.buffer = makeNoiseBuffer(ctx, kind !== 'rain');
+        src.loop = true;
+        const flt = ctx.createBiquadFilter();
+        flt.type = kind === 'wind' ? 'bandpass' : 'lowpass';
+        flt.frequency.value = kind === 'rain' ? 1100 : (kind === 'wave' ? 420 : 650);
+        if (kind === 'wave') {
+          const lfo = ctx.createOscillator(), lfoG = ctx.createGain();
+          lfo.frequency.value = 0.14; lfoG.gain.value = 220;
+          lfo.connect(lfoG); lfoG.connect(flt.frequency); lfo.start();
+          relaxNodes.push(lfo, lfoG);
+        }
+        src.connect(flt); flt.connect(relaxMaster); src.start();
+        relaxNodes.push(src, flt);
+      } else {
+        const notes = [261.63, 329.63, 392.00, 329.63];
+        let step = 0;
+        const iv = setInterval(() => {
+          if (relaxActive !== 'lullaby') return clearInterval(iv);
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.value = notes[step % notes.length]; step++;
+          g.gain.setValueAtTime(0.001, ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.35);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 2.2);
+          osc.connect(g); g.connect(relaxMaster); osc.start(); osc.stop(ctx.currentTime + 2.3);
+        }, 2300);
+        relaxNodes.push({ stop: () => clearInterval(iv) });
+      }
+      document.querySelectorAll('.relax-btn').forEach(b => {
+        if (b.dataset.relax === kind) b.classList.add('ring-2', 'ring-indigo-400', 'bg-indigo-600', 'text-white');
+      });
+      const st = document.getElementById('relax-status');
+      if (st) st.textContent = `Memutar: ${labels[kind]} (tetap jalan saat layar mati)`;
+      try {
+        if ('mediaSession' in navigator) {
+          navigator.mediaSession.metadata = new MediaMetadata({ title: labels[kind], artist: 'Suara Relaksasi', album: 'My Sweet Diary' });
+          navigator.mediaSession.playbackState = 'playing';
+        }
+      } catch (e) {}
+    }
+    function setRelaxVol(v) {
+      document.getElementById('relax-vol-lbl').textContent = `${v}%`;
+      if (relaxMaster) relaxMaster.gain.value = (Number(v) || 0) / 100;
+    }
+    function setRelaxTimer(mins) {
+      if (relaxTimerId) clearTimeout(relaxTimerId);
+      relaxTimerId = setTimeout(stopAllRelax, mins * 60 * 1000);
+      const st = document.getElementById('relax-status');
+      if (st) st.textContent = `Timer tidur aktif: berhenti dalam ${mins} menit`;
+    }
+
+    applyShuffleBtnUI();
+    updateSfxIcon(); nextQuote(); renderTodos(); renderCheckinUI(); updateFoodUI(); initDolphinGifs(); buildRoamingArena(); renderTreeFruits(); loadDiaries(); loadSongs(); applyFloatCfg();
   </script>
 </body>
 </html>
