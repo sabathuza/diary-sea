@@ -729,6 +729,15 @@
         </button>
         <button
           type="button"
+          id="music-timer-btn"
+          onclick="if(isAppLocked())return;cycleMusicTimer()"
+          title="Timer Tidur Musik"
+          class="h-7 px-1.5 rounded-full bg-pink-50 accent-text border border-pink-200 flex items-center justify-center gap-0.5 text-[10px] font-bold whitespace-nowrap"
+        >
+          ⏰<span id="music-timer-lbl" class="hidden text-[9px]"></span>
+        </button>
+        <button
+          type="button"
           onclick="if(isAppLocked())return;prevSong()"
           class="w-7 h-7 rounded-full bg-pink-50 accent-text flex items-center justify-center text-xs"
         >
@@ -2193,15 +2202,17 @@
       if (songsList.length > 0 && !audioEl.src) loadSong(0, false);
       renderPlaylistModal();
     }
-    function loadSong(idx, autoPlay = true) {
+    function loadSong(idx, autoPlay = true, allowWhenHidden = false) {
       if (!songsList.length) return;
       currentSongIdx = (idx + songsList.length) % songsList.length;
       const s = songsList[currentSongIdx];
       document.getElementById('song-title').textContent = s.title;
       document.getElementById('song-artist').textContent = s.artist || 'Lagu Favorit';
       audioEl.src = s.file_url;
-      if (autoPlay && !isScreenOffOrBlocked()) {
-        audioEl.play().then(() => updatePlayUI(true)).catch(() => {});
+      audioEl.volume = 1;
+      try { updateLockscreenArtwork(); } catch (e) {}
+      if (autoPlay && (allowWhenHidden || !isAppLocked())) {
+        audioEl.play().then(() => updatePlayUI(true)).catch(() => updatePlayUI(false));
       }
       renderPlaylistModal();
     }
@@ -2211,15 +2222,56 @@
       if (audioEl.paused) { audioEl.play().then(() => updatePlayUI(true)).catch(() => {}); }
       else { audioEl.pause(); updatePlayUI(false); }
     }
-    function nextSong() {
+    function nextSong(allowWhenHidden = false) {
       if (!songsList.length) return;
       if (isShuffle && songsList.length > 1) {
         let r = Math.floor(Math.random() * songsList.length);
         if (r === currentSongIdx) r = (r + 1) % songsList.length;
-        loadSong(r, true);
-      } else { loadSong(currentSongIdx + 1, true); }
+        loadSong(r, true, allowWhenHidden);
+      } else { loadSong(currentSongIdx + 1, true, allowWhenHidden); }
     }
-    function prevSong() { if (songsList.length) loadSong(currentSongIdx - 1, true); }
+    function prevSong(allowWhenHidden = false) { if (songsList.length) loadSong(currentSongIdx - 1, true, allowWhenHidden); }
+
+    // Music Player Sleep Timer (Off -> 15m -> 30m -> 60m -> 90m -> Off, with 8s smooth fade-out)
+    const MUSIC_TIMER_STEPS = [0, 15, 30, 60, 90];
+    let musicTimerMins = 0, musicTimerEndsAt = 0, musicTimerIv = null;
+    function clearMusicTimer() {
+      if (musicTimerIv) { clearInterval(musicTimerIv); musicTimerIv = null; }
+      musicTimerMins = 0; musicTimerEndsAt = 0;
+      if (audioEl) audioEl.volume = 1;
+      const btn = document.getElementById('music-timer-btn');
+      const lbl = document.getElementById('music-timer-lbl');
+      if (lbl) { lbl.textContent = ''; lbl.classList.add('hidden'); }
+      if (btn) { btn.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-500'); btn.classList.add('bg-pink-50', 'accent-text', 'border-pink-200'); }
+    }
+    function cycleMusicTimer() {
+      const curIdx = MUSIC_TIMER_STEPS.indexOf(musicTimerMins);
+      const nextMins = MUSIC_TIMER_STEPS[(curIdx + 1) % MUSIC_TIMER_STEPS.length];
+      clearMusicTimer();
+      if (nextMins === 0) return;
+      musicTimerMins = nextMins;
+      musicTimerEndsAt = Date.now() + nextMins * 60 * 1000;
+      const btn = document.getElementById('music-timer-btn');
+      const lbl = document.getElementById('music-timer-lbl');
+      if (btn) { btn.classList.remove('bg-pink-50', 'accent-text', 'border-pink-200'); btn.classList.add('bg-indigo-600', 'text-white', 'border-indigo-500'); }
+      if (lbl) lbl.classList.remove('hidden');
+      const tick = () => {
+        const remMs = musicTimerEndsAt - Date.now();
+        if (remMs <= 0) {
+          audioEl.pause();
+          updatePlayUI(false);
+          clearMusicTimer();
+          return;
+        }
+        const remSec = Math.ceil(remMs / 1000);
+        const mm = Math.floor(remSec / 60), ss = remSec % 60;
+        if (lbl) lbl.textContent = `${mm}:${String(ss).padStart(2, '0')}`;
+        if (remMs <= 8000) audioEl.volume = Math.max(0, remMs / 8000);
+        else audioEl.volume = 1;
+      };
+      tick();
+      musicTimerIv = setInterval(tick, 1000);
+    }
     function updatePlayUI(playing) {
       document.getElementById('play-pause-btn').textContent = playing ? '⏸️' : '▶️';
       document.getElementById('vinyl-disc').classList.toggle('paused-spin', !playing);
@@ -2232,7 +2284,7 @@
     }
     audioEl.addEventListener('ended', () => {
       if (loopMode === 'one') { audioEl.currentTime = 0; audioEl.play().catch(() => {}); }
-      else if (loopMode === 'all' || isShuffle) { nextSong(); }
+      else if (loopMode === 'all' || isShuffle) { nextSong(true); }
       else { updatePlayUI(false); }
     });
     async function uploadMultipleSongs() {
@@ -2670,16 +2722,16 @@ ${tags}` : content) : tags, mood: selectedMood, media_url: mediaUrl, media_type:
       try {
         navigator.mediaSession.setActionHandler('play', () => {
           if (audioEl.src) audioEl.play().then(() => updatePlayUI(true)).catch(() => {});
-          else if (songsList.length) loadSong(currentSongIdx || 0, true);
+          else if (songsList.length) loadSong(currentSongIdx || 0, true, true);
         });
         navigator.mediaSession.setActionHandler('pause', () => {
           audioEl.pause(); updatePlayUI(false);
         });
         navigator.mediaSession.setActionHandler('previoustrack', () => {
-          if (songsList.length) prevSong();
+          if (songsList.length) prevSong(true);
         });
         navigator.mediaSession.setActionHandler('nexttrack', () => {
-          if (songsList.length) nextSong();
+          if (songsList.length) nextSong(true);
         });
       } catch (e) {}
     }
@@ -2956,7 +3008,7 @@ ${tags}` : content) : tags, mood: selectedMood, media_url: mediaUrl, media_type:
       }
       const st = document.getElementById('relax-status');
       if (st) st.textContent = hasAny ? `Memutar ${ids.length} suara aktif (tetap jalan saat layar mati)` : 'Suara relaksasi berhenti';
-      if ('mediaSession' in navigator) {
+      if ('mediaSession' in navigator && (!audioEl || audioEl.paused)) {
         try {
           if (hasAny) {
             navigator.mediaSession.metadata = new MediaMetadata({
